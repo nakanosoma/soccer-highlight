@@ -235,12 +235,32 @@ function buildMatches(): MatchView[] {
     const k = `${m.week}|${m.competitionId}|${m.season}`;
     byWeekComp.set(k, [...(byWeekComp.get(k) ?? []), m]);
   }
+  // 節ごとの「本来の週」= その節の試合が最も多い週（同数なら早い週）
+  const byRound = new Map<string, MatchView[]>();
+  for (const m of out) {
+    if (m.round.num === null) continue;
+    const k = `${m.competitionId}|${m.season}|${m.round.num}`;
+    byRound.set(k, [...(byRound.get(k) ?? []), m]);
+  }
+  const homeWeek = new Map<string, string>();
+  for (const [k, list] of byRound) {
+    const c = new Map<string, number>();
+    for (const m of list) c.set(m.week, (c.get(m.week) ?? 0) + 1);
+    homeWeek.set(k, [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0]);
+  }
   for (const list of byWeekComp.values()) {
     const main = mainRound(list);
-    if (main === null) continue;
     for (const m of list) {
-      if (m.round.num === null || m.round.num === main) continue;
-      m.shift = m.round.num > main ? 'pre' : 'post';
+      if (m.round.num === null) continue;
+      const k = `${m.competitionId}|${m.season}|${m.round.num}`;
+      if ((byRound.get(k)?.length ?? 0) >= 3) {
+        // 試合数が十分ある節: 本来の週と比べる（週に 2 節ある過密日程でも誤判定しない）
+        const home = homeWeek.get(k)!;
+        if (m.week !== home) m.shift = m.week < home ? 'pre' : 'post';
+      } else if (main !== null && m.round.num !== main) {
+        // 日本人所属クラブの試合だけ上がるリーグなど、試合数が少ない節: 週の主な節と比べる
+        m.shift = m.round.num > main ? 'pre' : 'post';
+      }
     }
   }
 
@@ -342,6 +362,30 @@ export function roundsFor(competitionId: string, season: string): { label: strin
     map.set(m.round.label, r);
   }
   return [...map.values()].sort((a, b) => a.order - b.order);
+}
+
+/**
+ * 全節表示: シーズンの全試合を時系列に、節ごとのまとまりで並べる。
+ * 前倒し・延期の試合は実施した週の位置に「第10節（前倒し）」「第1節（延期分）」として別のまとまりにする。
+ */
+export function allRoundsFor(competitionId: string, season: string): { label: string; shift: MatchView['shift']; matches: MatchView[] }[] {
+  const ms = MATCHES.filter((m) => m.competitionId === competitionId && m.season === season);
+  const weeks = [...new Set(ms.map((m) => m.week))].sort();
+  const out: { label: string; shift: MatchView['shift']; matches: MatchView[] }[] = [];
+  for (const w of weeks) {
+    const inWeek = ms.filter((m) => m.week === w).sort((a, b) => a.round.order - b.round.order || a.publishedAt.localeCompare(b.publishedAt));
+    // その週の本来の節 → 前倒し → 延期分 の順
+    for (const kind of [null, 'pre', 'post'] as const) {
+      for (const m of inWeek.filter((x) => x.shift === kind)) {
+        const label = m.round.label + (kind === 'pre' ? '（前倒し）' : kind === 'post' ? '（延期分）' : '');
+        const last = out[out.length - 1];
+        if (last && last.label === label && last.shift === kind) last.matches.push(m);
+        else out.push({ label, shift: kind, matches: [m] });
+      }
+    }
+  }
+  for (const g of out) g.matches.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+  return out;
 }
 
 // ---- 日本人選手一覧 ----

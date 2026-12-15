@@ -19,15 +19,18 @@ const showJp = !competitionById(league)?.noJpBadge;
 const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
 ---
 <Layout title={`${name} 順位表 ${s.season}`}>
+  <div class="sticky-bar">
   <Tabs active={league} href={(t) => (STANDINGS_TABS.includes(t) ? `/s/${t}/` : null)} />
   <div class="toolbar">
     <div class="seg" role="group" aria-label="表示単位">
       <a class="seg-link" href={`${weekUrl(week)}#${league}`}>週ごと</a>
       {season && <a class="seg-link" href={`/r/${league}/${seasonSlug(season.season)}/`}>節ごと</a>}
+      {season && <a class="seg-link" href={`/a/${league}/${seasonSlug(season.season)}/`}>全節</a>}
       <span class="seg-on">順位表</span>
     </div>
     <div class="week-label"><strong>{name} {s.season}</strong></div>
     <span class="week-sub">出典: <a href={s.source} target="_blank" rel="noopener">{s.source.includes('football-data') ? 'football-data.org' : 'Wikipedia'}</a>{s.updated && `（${s.updated}）`}</span>
+  </div>
   </div>
   <div class="table-wrap">
     <table class="standings">

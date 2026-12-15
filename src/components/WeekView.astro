@@ -18,6 +18,7 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
 };
 ---
 <section class="week-view" data-default-tab={defaultTab}>
+  <div class="sticky-bar">
   <nav class="tabs" aria-label="大会">
     {isTop
       ? <button type="button" class="tab has tab-new" data-tab="new" data-latest={LATEST[0]?.publishedAt ?? ''} aria-controls="panel-new">新着</button>
@@ -30,7 +31,7 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
   <div class="toolbar">
     <div class="seg" role="group" aria-label="表示単位">
       <span class="seg-on">週ごと</span>
-      {tabs.map((t) => { const u = roundUrl(t.id, sectionsForWeek(week, t.id)[0]?.competitionId, sectionsForWeek(week, t.id)[0]?.season); return u && <a class="seg-link" data-for-tab={t.id} href={u}>節ごと</a>; })}
+      {tabs.map((t) => { const u = roundUrl(t.id, sectionsForWeek(week, t.id)[0]?.competitionId, sectionsForWeek(week, t.id)[0]?.season); return u && <><a class="seg-link" data-for-tab={t.id} href={u}>節ごと</a><a class="seg-link" data-for-tab={t.id} href={u.replace(/^\/r\//, '/a/')}>全節</a></>; })}
       {STANDINGS_TABS.map((id) => <a class="seg-link" data-for-tab={id} href={`/s/${id}/`}>順位表</a>)}
     </div>
     <div class="week-nav">
@@ -42,6 +43,7 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
       </div>
       <a class="icon-btn" id="weekNext" href={newer ? weekUrl(newer) : undefined} aria-label="次の週">›</a>
     </div>
+  </div>
   </div>
 
   {isTop && (

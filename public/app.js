@@ -6,6 +6,17 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
   };
 
+  // ---- 固定表示: ヘッダーの高さを CSS 変数へ（画面幅で変わるため） ----
+  const header = $('.site-header');
+  const setHeights = () => {
+    document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+    const bar = $('.sticky-bar');
+    if (bar) document.documentElement.style.setProperty('--bar-h', `${bar.offsetHeight}px`);
+  };
+  setHeights();
+  if (window.ResizeObserver) new ResizeObserver(setHeights).observe(header);
+  addEventListener('resize', setHeights);
+
   // ---- 日本人所属チームのみ ----
   const jp = $('#jpOnly');
   const applyJp = () => {

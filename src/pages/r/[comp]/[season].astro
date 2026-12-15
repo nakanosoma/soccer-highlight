@@ -18,6 +18,7 @@ const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
 ---
 <Layout title={`${ref.competitionName} ${ref.season}`}>
   <section class="round-view" data-default-round={latest}>
+    <div class="sticky-bar">
     <nav class="tabs" aria-label="大会">
       {TABS.map((t) => {
         const s = SEASONS.find((x) => x.tab === t.id);
@@ -28,6 +29,7 @@ const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
       <div class="seg" role="group" aria-label="表示単位">
         <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>
         <span class="seg-on">節ごと</span>
+        <a class="seg-link" href={`/a/${ref.competitionId}/${seasonSlug(ref.season)}/`}>全節</a>
         {STANDINGS_TABS.includes(ref.competitionId) && <a class="seg-link" href={`/s/${ref.competitionId}/`}>順位表</a>}
       </div>
       <div class="week-nav">
@@ -50,6 +52,7 @@ const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
           {seasons.map((s) => <option value={`/r/${s.competitionId}/${s.slug}/`} selected={s.season === ref.season}>{s.season}</option>)}
         </select>
       </div>
+    </div>
     </div>
     {rounds.map((r, i) => (
       <div class="panel round-panel" data-round={i} data-label={r.label} hidden>
