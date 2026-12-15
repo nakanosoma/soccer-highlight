@@ -14,6 +14,8 @@ const fmt = (iso: string) => iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOS
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 週・節の表示はスクリプトでタブや節を選んでから見せる（切り替え前の状態が一瞬見えるのを防ぐ。3 秒で必ず表示） -->
+    <script is:inline>document.documentElement.classList.add('js-loading');setTimeout(function(){document.documentElement.classList.remove('js-loading')},3000);</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

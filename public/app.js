@@ -111,4 +111,5 @@
     if (a === 'play' && card) play(card);
     if (a === 'sort') sortGroup(btn);
   });
+  document.documentElement.classList.remove('js-loading');
 })();

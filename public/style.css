@@ -1,3 +1,4 @@
+.js-loading .week-view, .js-loading .round-view { visibility: hidden; }
 :root {
   --bg: #f6f6f4; --surface: #fff; --text: #1d1d1b; --text-2: #63625d; --text-3: #8b8a84; --off: #b9b8b2;
   --border: rgba(0,0,0,.1); --border-strong: rgba(0,0,0,.2); --fill: rgba(0,0,0,.05); --fill-2: rgba(0,0,0,.09);
