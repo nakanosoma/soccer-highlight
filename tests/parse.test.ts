@@ -136,5 +136,6 @@ test('その他タブの種類分け: プレシーズンマッチ（親善試合
   assert.equal(v('【ジローナ v アーセナル｜ハイライト】プレシーズンマッチ 2026/27')?.competitionId, 'preseason');
   assert.equal(v('【チェルシー×ミラン｜ハイライト】親善試合｜2026-27シーズン')?.competitionId, 'preseason');
   assert.equal(v('【アーセナル v マンチェスター・C｜ショートハイライト】2026 FAコミュニティ・シールド')?.competitionId, 'supercup');
+  assert.equal(v('【アーセナル v マンチェスター・C｜ショートハイライト】2026 FAコミュニティ・シールド')?.season, '2026/27');
   assert.equal(v('【PSVアイントホーフェン v AZアルクマール｜ハイライト】ヨハン・クライフ・スハール 2026/27')?.competitionId, 'supercup');
 });

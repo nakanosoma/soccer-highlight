@@ -20,6 +20,7 @@ const weekUrl = (w: string) => `/w/${w}/`;
   <section class="round-view" data-default-round={latest}>
     <div class="sticky-bar">
     <nav class="tabs" aria-label="大会">
+      <a class="tab has tab-new" href="/">新着</a>
       {TABS.map((t) => {
         const s = SEASONS.find((x) => x.tab === t.id);
         return s ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={`/r/${s.competitionId}/${seasonSlug(s.season)}/`}>{t.name}</a> : <span class="tab off">{t.name}</span>;

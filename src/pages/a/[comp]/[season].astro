@@ -2,28 +2,37 @@
 // 全節表示: シーズンの全ハイライトを節ごとのまとまりで時系列に（前倒し・延期分は実施した位置に別のまとまりで）
 import Layout from '../../../layouts/Layout.astro';
 import MatchCard from '../../../components/MatchCard.astro';
-import { SEASONS, allRoundsFor, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
+import { SEASONS, allRoundsFor, type RoundGroup, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
 import { TABS } from '../../../lib/config';
 
 export function getStaticPaths() {
   return SEASONS.map((s) => ({ params: { comp: s.competitionId, season: s.slug }, props: { ref: s } }));
 }
 const { ref } = Astro.props;
-const groups = allRoundsFor(ref.competitionId, ref.season);
-const total = groups.reduce((n, g) => n + g.matches.length, 0);
-const seasons = SEASONS.filter((s) => s.competitionId === ref.competitionId);
-const sameTab = [...new Map(SEASONS.filter((s) => s.tab === ref.tab).map((s) => [s.competitionId, s])).values()];
 const tabName = TABS.find((t) => t.id === ref.tab)?.name ?? '';
+// その他タブは種類（プレシーズンマッチ・スーパーカップなど）をまとめて 1 ページに。大会ごとのまとまりを最初の試合順に
+const merged = ref.tab === 'other';
+const groups: RoundGroup[] = merged
+  ? SEASONS.filter((s) => s.tab === 'other' && s.season === ref.season)
+      .flatMap((s) => allRoundsFor(s.competitionId, s.season).map((g) => ({ ...g, label: g.label === s.competitionName ? g.label : `${s.competitionName} ${g.label}` })))
+      .reduce<RoundGroup[]>((acc, g) => { const same = acc.find((x) => x.label === g.label); if (same) same.matches.push(...g.matches); else acc.push({ ...g, matches: [...g.matches] }); return acc; }, [])
+      .sort((a, b) => a.matches[0].publishedAt.localeCompare(b.matches[0].publishedAt))
+  : allRoundsFor(ref.competitionId, ref.season);
+const pageTitle = merged ? tabName : ref.competitionName;
+const total = groups.reduce((n, g) => n + g.matches.length, 0);
+const seasons = merged ? [...new Map(SEASONS.filter((s) => s.tab === 'other').map((s) => [s.season, s])).values()] : SEASONS.filter((s) => s.competitionId === ref.competitionId);
+const sameTab = [...new Map(SEASONS.filter((s) => s.tab === ref.tab).map((s) => [s.competitionId, s])).values()];
 const backWeek = latestWeekForTab(ref.tab) ?? WEEKS[0];
 const weekUrl = (w: string) => `/w/${w}/`;
 const slug = seasonSlug(ref.season);
 // 各まとまりに番号を振り、元の節の見出しから同じ節の前倒し・延期分へリンクする
 const gid = (i: number) => `g${i}`;
 ---
-<Layout title={`${ref.competitionName} ${ref.season} 全節`}>
+<Layout title={`${pageTitle} ${ref.season} 全節`}>
   <section class="all-view">
     <div class="sticky-bar">
       <nav class="tabs" aria-label="大会">
+        <a class="tab has tab-new" href="/">新着</a>
         {TABS.map((t) => {
           const s = SEASONS.find((x) => x.tab === t.id);
           return s ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={`/a/${s.competitionId}/${seasonSlug(s.season)}/`}>{t.name}</a> : <span class="tab off">{t.name}</span>;
@@ -37,18 +46,18 @@ const gid = (i: number) => `g${i}`;
           {STANDINGS_TABS.includes(ref.competitionId) && <a class="seg-link" href={`/s/${ref.competitionId}/`}>順位表</a>}
         </div>
         <div class="week-label">
-          <strong>{ref.competitionName} {ref.season}</strong>
+          <strong>{pageTitle} {ref.season}</strong>
           <span class="week-sub">全{total}試合</span>
         </div>
         <div class="selects">
-          {sameTab.length > 1 && (
+          {!merged && sameTab.length > 1 && (
             <select data-action="navigate" aria-label={`${tabName}の大会`}>
               {sameTab.map((s) => <option value={`/a/${s.competitionId}/${s.slug}/`} selected={s.competitionId === ref.competitionId}>{s.competitionName}</option>)}
             </select>
           )}
-          <select data-action="navigate" aria-label="シーズン">
+          {!merged && <select data-action="navigate" aria-label="シーズン">
             {seasons.map((s) => <option value={`/a/${s.competitionId}/${s.slug}/`} selected={s.season === ref.season}>{s.season}</option>)}
-          </select>
+          </select>}
         </div>
       </div>
       {/* 節へ移動するボタン（今見ている節は app.js が強調） */}

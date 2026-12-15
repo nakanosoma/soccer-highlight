@@ -118,7 +118,8 @@ export function parseSeason(text: string, comp: CompetitionConfig, publishedAt: 
   const t = normalizeText(text);
   const m = t.match(/(20\d{2})\s?[\/\-–]\s?(\d{2})(?!\d)/);
   if (m) return `${m[1]}/${m[2]}`;
-  if (comp.type === 'cup') {
+  // プレシーズンマッチ・スーパーカップはクラブのシーズン（2026/27）の始まりの試合なので、年だけの表記でもシーズンで数える
+  if (comp.type === 'cup' && comp.id !== 'preseason' && comp.id !== 'supercup') {
     const y = t.match(/(20\d{2})/);
     if (y) return y[1];
     return String(new Date(publishedAt).getUTCFullYear());
