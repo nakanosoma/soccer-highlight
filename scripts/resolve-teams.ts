@@ -79,7 +79,7 @@ async function searchWikipedia(name: string, women: boolean): Promise<Candidate 
 
 let lastLogoCall = 0;
 const LOGO_INTERVAL_MS = 4000;
-const MAX_TEAMS_PER_RUN = Number(process.env.MAX_TEAMS_PER_RUN ?? 40);
+const MAX_TEAMS_PER_RUN = Number(process.env.MAX_TEAMS_PER_RUN ?? 120);
 export async function findLogo(en: string, women: boolean): Promise<string | null> {
   const base = en
     .replace(/&/g, 'and')
