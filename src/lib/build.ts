@@ -438,6 +438,17 @@ export function shiftedLinks(groups: RoundGroup[], g: RoundGroup): { group: Roun
 export const PLAYERS_UPDATED = players.updatedAt;
 
 /** 対象リーグ（Wikipedia の国・リーグ区分）に所属する日本人と、動画に登場するクラブの日本人 */
+/**
+ * 日本人選手一覧のリーグ表示。対象リーグのクラブは順位表のリーグ名（Wikipedia の一覧の区分は
+ * 「1部」「その他の1部」のように分かりにくいため）、それ以外は Wikipedia の区分のまま。
+ */
+function leagueLabel(m: Membership): string {
+  const lg = m.clubQid ? leagueOfQid.get(m.clubQid) : undefined;
+  if (lg) return competitionById(lg)?.name ?? m.league;
+  if (/^(その他の)?\d部$/.test(m.league)) return `${m.country} ${m.league.replace('その他の', '')}`;
+  return m.league;
+}
+
 export function currentPlayersByCountry() {
   const videoClubs = new Set(Object.values(teams).map((t) => t.qid).filter(Boolean));
   const TOP = /^プレミアリーグ$|プリメーラ・ディビシオン|ラ・リーガ|男子1部|ブンデスリーガ$|セリエA$|リーグ・アン|エールディヴィジ$|^1部|その他の1部|ウィメンズ・スーパーリーグ|リーガF|女子1部|フラウエン・エールディヴィジ/;
@@ -454,7 +465,13 @@ export function currentPlayersByCountry() {
     .sort(([a], [b]) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99))
     .map(([country, clubs]) => ({
       country,
-      clubs: [...clubs].map(([, ms]) => ({ club: ms[0].clubName + (/女子|ウィメン|フラウエン|リーガF|プルミエール/.test(ms[0].league) && !/女子|ウィメン|WFC|LFC/.test(ms[0].clubName) ? '（女子）' : ''), league: ms[0].league, logo: Object.values(teams).find((t) => t.qid === ms[0].clubQid)?.logo ?? null, players: ms.map((m) => m.player) })),
+      clubs: [...clubs].map(([, ms]) => ({
+        club: ms[0].clubName + (/女子|ウィメン|フラウエン|リーガF|プルミエール/.test(ms[0].league) && !/女子|ウィメン|WFC|LFC/.test(ms[0].clubName) ? '（女子）' : ''),
+        league: leagueLabel(ms[0]),
+        // ロゴ: 順位表・手動指定のロゴ（crestByQid）→ 動画に出たチームのロゴ
+        logo: (ms[0].clubQid && crestByQid.get(ms[0].clubQid)) || Object.values(teams).find((t) => t.qid === ms[0].clubQid)?.logo || null,
+        players: ms.map((m) => m.player),
+      })),
     }));
 }
 
