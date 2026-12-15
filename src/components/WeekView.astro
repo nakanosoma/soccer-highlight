@@ -58,7 +58,7 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
           const gid = (i: number) => `${t.id}-${si}-g${i}`;
           return (
             <section class="comp-section">
-              {sections.length > 1 && <h2 class="comp-head">{s.competitionName}</h2>}
+              {sections.length > 1 && !(groups.length === 1 && groups[0].label === s.competitionName) && <h2 class="comp-head">{s.competitionName}</h2>}
               {groups.map((g, gi) => (
                 <div class="round-group" id={gid(gi)}>
                   <h3 class={`round-head${g.shift ? ` shift-${g.shift}` : ''}`}>{g.label}<span class="count">{g.matches.length}試合</span>

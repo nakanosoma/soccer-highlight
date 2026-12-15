@@ -217,7 +217,8 @@ function buildMatches(): MatchView[] {
       competitionName: comp?.name ?? 'その他',
       tab: comp?.tab ?? 'other',
       season: primary.season,
-      round: primary.round,
+      // 節のない大会は、まとまりの見出しを大会名に（「その他」ではなく「プレシーズンマッチ」など）
+      round: primary.round.num === null && primary.round.label === 'その他' ? { ...primary.round, label: comp?.name ?? 'その他' } : primary.round,
       shift: null,
       home,
       away,
