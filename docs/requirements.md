@@ -27,7 +27,7 @@
 | 表示する試合 | チャンネルに**アップされた試合のみ**表示（全日程の網羅はしない）。プレミア・ラ・リーガ・J1 はほぼ全試合、他リーグは日本人活躍試合など一部のみ上がる想定 |
 | 除外する動画 | 試合ハイライト以外（ゴール集・プレー集・インタビュー・プレビュー等）、国内カップ戦（FAカップ・ルヴァン等） |
 | 動画ソース | 指定の 3 チャンネルのみ（追加なし） |
-| ドメイン | 無料の xxx.vercel.app（独自ドメインは後から追加可） |
+| ドメイン | www.soccer-highlights.com（Xserver で取得、DNS は Xserver。soccer-highlights.com は www へ転送。soccer-highlight.vercel.app も引き続き有効） |
 | リポジトリ | GitHub パブリックリポジトリ。YouTube Data API キーを GitHub Secrets に設定 |
 | 技術スタック | Astro（静的サイト生成）＋ TypeScript |
 | 日本人表示対象 | 対象 8 リーグ＋CL/EL 等出場クラブに所属する日本人 |
