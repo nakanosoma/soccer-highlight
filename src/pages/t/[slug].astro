@@ -2,11 +2,25 @@
 import Layout from '../../layouts/Layout.astro';
 import MatchCard from '../../components/MatchCard.astro';
 import { TEAM_PAGES } from '../../lib/build';
+import { TABS, competitionById } from '../../lib/config';
 
 export function getStaticPaths() {
   return [...TEAM_PAGES.values()].map((t) => ({ params: { slug: t.slug }, props: { team: t } }));
 }
 const { team } = Astro.props;
+
+// 大会ごとにまとめ、リーグ戦とそれ以外（CL・EL・カップ戦・代表戦など）に分ける
+type M = (typeof team.matches)[number];
+const groups = new Map<string, M[]>();
+for (const m of team.matches) groups.set(m.competitionId, [...(groups.get(m.competitionId) ?? []), m]);
+const tabOrder = (id: string) => TABS.findIndex((t) => t.id === competitionById(id)?.tab);
+const sorted = [...groups.entries()]
+  .map(([id, ms]) => ({ id, name: ms[0].competitionName, matches: ms, league: competitionById(id)?.type === 'league' }))
+  .sort((a, b) => tabOrder(a.id) - tabOrder(b.id));
+const parts = [
+  { title: 'リーグ戦', groups: sorted.filter((g) => g.league) },
+  { title: 'リーグ戦以外', groups: sorted.filter((g) => !g.league) },
+].filter((p) => p.groups.length);
 ---
 <Layout title={`${team.name} のハイライト`}>
   <section class="team-page">
@@ -20,9 +34,17 @@ const { team } = Astro.props;
         {team.players.length > 0 && <ul class="jp-list">{team.players.map((p) => <li class="jp">{p}</li>)}</ul>}
       </div>
     </header>
-    <h2 class="section-title">ハイライト（新しい順・{team.matches.length}試合）</h2>
-    {team.matches.length
-      ? <div class="grid">{team.matches.map((m) => <MatchCard match={m} showCompetition />)}</div>
-      : <p class="empty">まだハイライトがありません。</p>}
+    {team.matches.length === 0 && <p class="empty">まだハイライトがありません。</p>}
+    {parts.map((p) => (
+      <section class="team-part">
+        <h2 class="part-title">{p.title}</h2>
+        {p.groups.map((g) => (
+          <>
+            <h3 class="section-title">{g.name}<span class="count">{g.matches.length}試合・新しい順</span></h3>
+            <div class="grid">{g.matches.map((m) => <MatchCard match={m} />)}</div>
+          </>
+        ))}
+      </section>
+    ))}
   </section>
 </Layout>
