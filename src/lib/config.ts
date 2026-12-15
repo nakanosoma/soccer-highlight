@@ -72,8 +72,8 @@ export const COMPETITIONS: CompetitionConfig[] = [
   { id: 'clubwc', name: 'クラブワールドカップ', tab: 'other', pattern: /クラブワールドカップ|クラブW杯/, type: 'cup' },
   // その他タブの中を種類ごとに分ける（リーグ名より先に判定）
   { id: 'supercup', name: 'スーパーカップ', tab: 'other', pattern: /スーパーカップ|スーパー杯|スハール|コミュニティ・?シールド|スーペルコ(パ|ッパ)|トロフェ・デ・シャンピオン/, type: 'cup' },
-  { id: 'preseason', name: 'プレシーズンマッチ', tab: 'other', pattern: /プレシーズン/, type: 'cup' },
-  { id: 'friendly', name: '親善試合', tab: 'other', pattern: /親善試合|フレンドリーマッチ/, type: 'cup' },
+  // U-NEXT は「プレシーズンマッチ」、DAZN は「親善試合」と表記するが同じ種類の試合なのでまとめる
+  { id: 'preseason', name: 'プレシーズンマッチ', tab: 'other', pattern: /プレシーズン|親善試合|フレンドリーマッチ/, type: 'cup' },
   { id: 'uecl', name: 'カンファレンスリーグ', tab: 'uecl', pattern: /カンファレンスリーグ|(^|[^A-Z])ECL/, type: 'cup' },
   { id: 'uel', name: 'ヨーロッパリーグ', tab: 'uel', pattern: /ヨーロッパリーグ|(^|[^A-Z])EL\s?\d{4}|【ELトピック/, type: 'cup' },
   { id: 'ucl', name: 'チャンピオンズリーグ', tab: 'ucl', pattern: /チャンピオンズリーグ|(^|[^A-Z])CL\s?\d{4}/, type: 'cup' },

@@ -177,7 +177,7 @@ export function parseVideo(video: RawVideo): ParsedVideo | null {
   // 女子の大会は対象外（女子の判定は男子の大会より先に行うため、ここで除外する）
   if (comp.women) return null;
   // 日本の親善試合（大会名が冠スポンサー名のみの場合など）
-  if ((comp.id === 'other' || comp.id === 'friendly') && japanPlays) comp = competitionById('japan')!;
+  if ((comp.id === 'other' || comp.id === 'preseason') && japanPlays) comp = competitionById('japan')!;
 
   return {
     video,

@@ -131,10 +131,10 @@ test('ピッチレベルハイライトは種類 pitch', () => {
   assert.equal(parseVideo(v('【ピッチレベルハイライト｜リヴァプール v アーセナル】プレミアリーグ2026/27 第9節'))!.kind, 'pitch');
 });
 
-test('その他タブの種類分け: プレシーズンマッチ・親善試合・スーパーカップ', () => {
+test('その他タブの種類分け: プレシーズンマッチ（親善試合も含む）・スーパーカップ', () => {
   const v = (title: string) => parseVideo({ id: 'x', title, description: '', publishedAt: '2026-08-10T00:00:00Z', channelId: 'c', thumbnail: '' } as any);
   assert.equal(v('【ジローナ v アーセナル｜ハイライト】プレシーズンマッチ 2026/27')?.competitionId, 'preseason');
-  assert.equal(v('【チェルシー×ミラン｜ハイライト】親善試合｜2026-27シーズン')?.competitionId, 'friendly');
+  assert.equal(v('【チェルシー×ミラン｜ハイライト】親善試合｜2026-27シーズン')?.competitionId, 'preseason');
   assert.equal(v('【アーセナル v マンチェスター・C｜ショートハイライト】2026 FAコミュニティ・シールド')?.competitionId, 'supercup');
   assert.equal(v('【PSVアイントホーフェン v AZアルクマール｜ハイライト】ヨハン・クライフ・スハール 2026/27')?.competitionId, 'supercup');
 });
