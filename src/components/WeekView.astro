@@ -1,5 +1,5 @@
 ---
-import { WEEKS, weekLabel, tabsForWeek, sectionsForWeek, latestWeekForTab, neighborWeeks, SEASONS, seasonSlug, STANDINGS_TABS } from '../lib/build';
+import { roundGroups, shiftedLinks, WEEKS, weekLabel, tabsForWeek, sectionsForWeek, latestWeekForTab, neighborWeeks, SEASONS, seasonSlug, STANDINGS_TABS } from '../lib/build';
 import MatchCard from './MatchCard.astro';
 
 interface Props { week: string }
@@ -52,18 +52,26 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
         {sections.length === 0 && (
           <p class="empty">この週の{t.name}のハイライトはありません。{fallback && <a href={`${weekUrl(fallback)}#${t.id}`}>直近のハイライトがある週へ</a>}</p>
         )}
-        {sections.map((s) => (
-          <section class="comp-section">
-            <h2 class="section-title">{sections.length > 1 && <span class="comp-name">{s.competitionName}</span>}{s.title}</h2>
-            <div class="grid">{s.matches.map((m) => <MatchCard match={m} />)}</div>
-            {s.shifted.length > 0 && (
-              <>
-                <h3 class="section-title sub">節がずれている試合（今週実施）</h3>
-                <div class="grid">{s.shifted.map((m) => <MatchCard match={m} />)}</div>
-              </>
-            )}
-          </section>
-        ))}
+        {sections.map((s, si) => {
+          // 全節と同じ見せ方: 節ごとのまとまり（前倒し・延期分は別のまとまりで、元の節の見出しからリンク）
+          const groups = roundGroups([...s.matches, ...s.shifted]);
+          const gid = (i: number) => `${t.id}-${si}-g${i}`;
+          return (
+            <section class="comp-section">
+              {sections.length > 1 && <h2 class="comp-head">{s.competitionName}</h2>}
+              {groups.map((g, gi) => (
+                <div class="round-group" id={gid(gi)}>
+                  <h3 class={`round-head${g.shift ? ` shift-${g.shift}` : ''}`}>{g.label}<span class="count">{g.matches.length}試合</span>
+                    {shiftedLinks(groups, g).map(({ group: x, index: i }) => (
+                      <a class={`round-jump shift-${x.shift}`} href={`#${gid(i)}`}>{x.shift === 'pre' ? '前倒し' : '延期分'} {x.matches.length}試合 ↓</a>
+                    ))}
+                  </h3>
+                  <div class="grid">{g.matches.map((m) => <MatchCard match={m} />)}</div>
+                </div>
+              ))}
+            </section>
+          );
+        })}
       </div>
     );
   })}

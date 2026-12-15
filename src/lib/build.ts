@@ -375,24 +375,43 @@ export function roundsFor(competitionId: string, season: string): { label: strin
  * 全節表示: シーズンの全試合を時系列に、節ごとのまとまりで並べる。
  * 前倒し・延期の試合は実施した週の位置に「第10節（前倒し）」「第1節（延期分）」として別のまとまりにする。
  */
-export function allRoundsFor(competitionId: string, season: string): { label: string; shift: MatchView['shift']; matches: MatchView[] }[] {
+export function allRoundsFor(competitionId: string, season: string): RoundGroup[] {
   const ms = MATCHES.filter((m) => m.competitionId === competitionId && m.season === season);
   const weeks = [...new Set(ms.map((m) => m.week))].sort();
-  const out: { label: string; shift: MatchView['shift']; matches: MatchView[] }[] = [];
+  const out: RoundGroup[] = [];
   for (const w of weeks) {
-    const inWeek = ms.filter((m) => m.week === w).sort((a, b) => a.round.order - b.round.order || a.publishedAt.localeCompare(b.publishedAt));
-    // その週の本来の節 → 前倒し → 延期分 の順
-    for (const kind of [null, 'pre', 'post'] as const) {
-      for (const m of inWeek.filter((x) => x.shift === kind)) {
-        const label = m.round.label + (kind === 'pre' ? '（前倒し）' : kind === 'post' ? '（延期分）' : '');
-        const last = out[out.length - 1];
-        if (last && last.label === label && last.shift === kind) last.matches.push(m);
-        else out.push({ label, shift: kind, matches: [m] });
-      }
+    for (const g of roundGroups(ms.filter((m) => m.week === w))) {
+      const last = out[out.length - 1];
+      if (last && last.label === g.label && last.shift === g.shift) last.matches.push(...g.matches);
+      else out.push(g);
     }
   }
   for (const g of out) g.matches.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
   return out;
+}
+
+export interface RoundGroup { label: string; shift: MatchView['shift']; matches: MatchView[] }
+
+/** 1 週分の試合を節ごとのまとまりに（本来の節 → 前倒し → 延期分 の順。前倒し・延期分は「第10節（前倒し）」のように別のまとまり） */
+export function roundGroups(ms: MatchView[]): RoundGroup[] {
+  const sorted = [...ms].sort((a, b) => a.round.order - b.round.order || a.publishedAt.localeCompare(b.publishedAt));
+  const out: RoundGroup[] = [];
+  for (const kind of [null, 'pre', 'post'] as const) {
+    for (const m of sorted.filter((x) => x.shift === kind)) {
+      const label = m.round.label + (kind === 'pre' ? '（前倒し）' : kind === 'post' ? '（延期分）' : '');
+      const g = out.find((x) => x.label === label);
+      if (g) g.matches.push(m);
+      else out.push({ label, shift: kind, matches: [m] });
+    }
+  }
+  for (const g of out) g.matches.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+  return out;
+}
+
+/** 元の節（前倒し・延期でない）のまとまりに対応する、前倒し・延期分のまとまりと位置 */
+export function shiftedLinks(groups: RoundGroup[], g: RoundGroup): { group: RoundGroup; index: number }[] {
+  if (g.shift) return [];
+  return groups.map((group, index) => ({ group, index })).filter(({ group }) => group.shift && group.label.replace(/（.*）$/, '') === g.label);
 }
 
 // ---- 日本人選手一覧 ----

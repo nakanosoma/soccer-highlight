@@ -75,6 +75,9 @@ html { scroll-padding-top: calc(var(--header-h, 53px) + var(--bar-h, 110px) + 8p
 .section-title.shift-pre { color: var(--pre); }
 .section-title.shift-post { color: var(--post); }
 .all-view .comp-section { margin-top: 28px; }
+.week-view .round-group { margin-top: 20px; }
+.week-view .comp-section + .comp-section { margin-top: 36px; }
+.comp-head { font-size: 15px; font-weight: 600; color: var(--text-2); margin: 16px 4px 0; }
 .round-head { font-size: 20px; font-weight: 700; margin: 0 0 12px; padding: 0 4px 8px; border-bottom: 2px solid var(--border-strong); display: flex; align-items: baseline; gap: 10px; }
 .round-head .count { font-size: 13px; font-weight: 400; color: var(--text-2); }
 .round-head.shift-pre { color: var(--pre); border-bottom-color: var(--pre); }
@@ -129,7 +132,7 @@ a.team:hover .team-name { text-decoration: underline; }
 .alts { margin: 0; font-size: 11px; color: var(--text-3); }
 
 body.jp-only .card[data-jp="0"] { display: none; }
-body.jp-only .comp-section.no-jp, body.jp-only .section-title.sub.no-jp, body.jp-only .grid.no-jp { display: none; }
+body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only .section-title.sub.no-jp, body.jp-only .grid.no-jp { display: none; }
 
 .players-page h1 { font-size: 20px; margin: 20px 4px 4px; }
 .note { font-size: 13px; color: var(--text-2); margin: 0 4px 16px; }

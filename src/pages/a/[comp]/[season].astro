@@ -2,7 +2,7 @@
 // 全節表示: シーズンの全ハイライトを節ごとのまとまりで時系列に（前倒し・延期分は実施した位置に別のまとまりで）
 import Layout from '../../../layouts/Layout.astro';
 import MatchCard from '../../../components/MatchCard.astro';
-import { SEASONS, allRoundsFor, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
+import { SEASONS, allRoundsFor, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
 import { TABS } from '../../../lib/config';
 
 export function getStaticPaths() {
@@ -19,9 +19,6 @@ const weekUrl = (w: string) => `/w/${w}/`;
 const slug = seasonSlug(ref.season);
 // 各まとまりに番号を振り、元の節の見出しから同じ節の前倒し・延期分へリンクする
 const gid = (i: number) => `g${i}`;
-const baseLabel = (g: (typeof groups)[number]) => g.label.replace(/（.*）$/, '');
-const shiftedOf = (g: (typeof groups)[number]) =>
-  g.shift ? [] : groups.map((x, i) => ({ x, i })).filter(({ x }) => x.shift && baseLabel(x) === g.label);
 ---
 <Layout title={`${ref.competitionName} ${ref.season} 全節`}>
   <section class="all-view">
@@ -58,7 +55,7 @@ const shiftedOf = (g: (typeof groups)[number]) =>
     {groups.map((g, gi) => (
       <section class="comp-section" id={gid(gi)}>
         <h2 class={`round-head${g.shift ? ` shift-${g.shift}` : ''}`}>{g.label}<span class="count">{g.matches.length}試合</span>
-          {shiftedOf(g).map(({ x, i }) => (
+          {shiftedLinks(groups, g).map(({ group: x, index: i }) => (
             <a class={`round-jump shift-${x.shift}`} href={`#${gid(i)}`}>{x.shift === 'pre' ? '前倒し' : '延期分'} {x.matches.length}試合 ↓</a>
           ))}
         </h2>

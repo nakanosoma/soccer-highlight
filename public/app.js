@@ -22,7 +22,7 @@
   const applyJp = () => {
     document.body.classList.toggle('jp-only', jp.checked);
     $$('.grid').forEach((g) => g.classList.toggle('no-jp', !g.querySelector('.card[data-jp="1"]')));
-    $$('.comp-section').forEach((s) => s.classList.toggle('no-jp', !s.querySelector('.card[data-jp="1"]')));
+    $$('.comp-section, .round-group').forEach((s) => s.classList.toggle('no-jp', !s.querySelector('.card[data-jp="1"]')));
     $$('.section-title.sub').forEach((h) => { const g = h.nextElementSibling; h.classList.toggle('no-jp', !!g && g.classList.contains('no-jp')); });
   };
   if (jp) {
