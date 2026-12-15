@@ -112,3 +112,9 @@ export const TRACKING_START = '2026-07-01';
  * 境界は火曜 12:00 JST とし、火曜午前の公開分は前の週に含める。
  */
 export const WEEK_BOUNDARY_HOUR_JST = 12;
+
+/**
+ * 「週ごと」「節ごと」の表示への切り替えボタンを出すか。
+ * 2026-12-15 に使わなくなったため非表示（ページ自体は作り続けるので、true に戻せばすぐ復活する）。
+ */
+export const SHOW_WEEK_AND_ROUND_VIEWS = false;

@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Tabs from '../../components/Tabs.astro';
 import { STANDINGS_TABS, standingsFor, SEASONS, seasonSlug, latestWeekForTab, WEEKS } from '../../lib/build';
-import { competitionById } from '../../lib/config';
+import { competitionById, SHOW_WEEK_AND_ROUND_VIEWS } from '../../lib/config';
 
 export function getStaticPaths() {
   return STANDINGS_TABS.map((league) => ({ params: { league } }));
@@ -25,8 +25,8 @@ const weekUrl = (w: string) => `/w/${w}/`;
     <div class="seg" role="group" aria-label="表示単位">
       <a class="seg-link" href={`/n/${league}/`}>新着</a>
       {season && <a class="seg-link" href={`/a/${league}/${seasonSlug(season.season)}/`}>全節</a>}
-      <a class="seg-link" href={`${weekUrl(week)}#${league}`}>週ごと</a>
-      {season && <a class="seg-link" href={`/r/${league}/${seasonSlug(season.season)}/`}>節ごと</a>}
+      {SHOW_WEEK_AND_ROUND_VIEWS && <a class="seg-link" href={`${weekUrl(week)}#${league}`}>週ごと</a>}
+      {SHOW_WEEK_AND_ROUND_VIEWS && season && <a class="seg-link" href={`/r/${league}/${seasonSlug(season.season)}/`}>節ごと</a>}
       <span class="seg-on">順位表</span>
     </div>
     <div class="week-label"><strong>{name} {s.season}</strong></div>

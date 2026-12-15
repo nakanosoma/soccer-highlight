@@ -3,7 +3,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import MatchCard from '../../../components/MatchCard.astro';
 import { ONE_PAGE_TABS, onePageUrl, SEASONS, allRoundsFor, type RoundGroup, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
-import { TABS } from '../../../lib/config';
+import { TABS, SHOW_WEEK_AND_ROUND_VIEWS } from '../../../lib/config';
 
 export function getStaticPaths() {
   return SEASONS.map((s) => ({ params: { comp: s.competitionId, season: s.slug }, props: { ref: s } }));
@@ -48,8 +48,8 @@ const startIdx = onePage ? -1 : groups.map((g, i) => (g.shift ? -1 : i)).filter(
           <div class="seg" role="group" aria-label="表示単位">
             <a class="seg-link" href={`/n/${ref.competitionId}/`}>新着</a>
             <span class="seg-on">全節</span>
-            <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>
-            <a class="seg-link" href={`/r/${ref.competitionId}/${slug}/`}>節ごと</a>
+            {SHOW_WEEK_AND_ROUND_VIEWS && <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>}
+            {SHOW_WEEK_AND_ROUND_VIEWS && <a class="seg-link" href={`/r/${ref.competitionId}/${slug}/`}>節ごと</a>}
             {STANDINGS_TABS.includes(ref.competitionId) && <a class="seg-link" href={`/s/${ref.competitionId}/`}>順位表</a>}
           </div>
         )}

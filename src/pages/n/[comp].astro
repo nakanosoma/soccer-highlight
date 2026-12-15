@@ -3,7 +3,7 @@
 import Layout from '../../layouts/Layout.astro';
 import MatchCard from '../../components/MatchCard.astro';
 import { MATCHES, SEASONS, LATEST_BY_TAB, ONE_PAGE_TABS, onePageUrl, seasonSlug, latestWeekForTab, WEEKS, STANDINGS_TABS, LEAGUE_NEW_COUNT, leagueNewUrl } from '../../lib/build';
-import { TABS } from '../../lib/config';
+import { TABS, SHOW_WEEK_AND_ROUND_VIEWS } from '../../lib/config';
 
 export function getStaticPaths() {
   const comps = [...new Set(SEASONS.filter((s) => !ONE_PAGE_TABS.includes(s.tab)).map((s) => s.competitionId))];
@@ -29,8 +29,8 @@ const backWeek = latestWeekForTab(ref.tab) ?? WEEKS[0];
         <div class="seg" role="group" aria-label="表示単位">
           <span class="seg-on">新着</span>
           <a class="seg-link" href={`/a/${comp}/${slug}/`}>全節</a>
-          <a class="seg-link" href={`/w/${backWeek}/#${ref.tab}`}>週ごと</a>
-          <a class="seg-link" href={`/r/${comp}/${slug}/`}>節ごと</a>
+          {SHOW_WEEK_AND_ROUND_VIEWS && <a class="seg-link" href={`/w/${backWeek}/#${ref.tab}`}>週ごと</a>}
+          {SHOW_WEEK_AND_ROUND_VIEWS && <a class="seg-link" href={`/r/${comp}/${slug}/`}>節ごと</a>}
           {STANDINGS_TABS.includes(comp) && <a class="seg-link" href={`/s/${comp}/`}>順位表</a>}
         </div>
         <div class="week-label">
