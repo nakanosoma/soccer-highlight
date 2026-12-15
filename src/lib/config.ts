@@ -38,7 +38,6 @@ export const TABS: TabConfig[] = [
   { id: 'uel', name: 'EL' },
   { id: 'uecl', name: 'ECL' },
   { id: 'national', name: '代表' },
-  { id: 'women', name: '女子' },
   { id: 'other', name: 'その他' },
 ];
 
@@ -88,6 +87,9 @@ export const COMPETITIONS: CompetitionConfig[] = [
 /** 対象外の大会・動画（国内カップ戦、J2 以下など） */
 /** 日本が出ていなければ対象外にする A 代表の大会 */
 export const OTHER_NATIONAL = /ネーションズリーグ|国際親善試合|ワールドカップ.*予選|欧州選手権予選|EURO.*予選/;
+
+/** 女子リーグ（Wikipedia の日本人選手一覧の区分名）。女子は対象外 */
+export const WOMEN_LEAGUE = /女子|ウィメン|Women|Frauen|フラウエン|リーガF|プルミエール|WSL|スーパーリーグ/;
 
 export const EXCLUDED_COMPETITIONS =
   /FAカップ|カラバオ|EFLカップ|コパ・デル・レイ|スーペルコパ|DFBポカール|コッパ・イタリア|スーペルコッパ|クープ・ドゥ・フランス|KNVBカップ|ルヴァン|天皇杯|J2リーグ|J3リーグ|ボクシング|ラグビー|野球|バスケ|F1|テニス|ゴルフ/;

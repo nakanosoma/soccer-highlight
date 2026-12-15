@@ -7,7 +7,7 @@ const total = groups.reduce((n, g) => n + g.clubs.reduce((k, c) => k + c.players
 <Layout title="日本人選手一覧">
   <section class="players-page">
     <h1>日本人選手の所属クラブ</h1>
-    <p class="note">対象リーグの1部（女子含む）と、ハイライトに登場するクラブに所属する日本人 {total} 人。Wikipedia の情報をもとに自動更新（{PLAYERS_UPDATED} 時点）。移籍は次回の更新で反映されます。</p>
+    <p class="note">対象リーグの1部と、ハイライトに登場するクラブに所属する日本人 {total} 人。Wikipedia の情報をもとに自動更新（{PLAYERS_UPDATED} 時点）。移籍は次回の更新で反映されます。</p>
     {groups.map((g) => (
       <section class="country">
         <h2>{g.country}</h2>

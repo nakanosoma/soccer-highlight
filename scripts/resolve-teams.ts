@@ -10,7 +10,7 @@
 import { competitionById } from '../src/lib/config';
 import { parseVideo } from '../src/lib/parse';
 import { canonicalTeamName, countryName, teamKey } from '../src/lib/teams';
-import type { FdTeamsFile, PlayersFile, TeamEntry, TeamsFile, VideosFile } from '../src/lib/types';
+import type { FdTeamsFile, PlayersFile, StandingsFile, TeamEntry, TeamsFile, VideosFile } from '../src/lib/types';
 import { titlesToQids } from './update-players';
 import { fetchJson, fetchText, readJson, sleep, writeJson } from './util';
 
@@ -132,6 +132,10 @@ export async function resolveTeams(): Promise<{ changed: boolean; unresolved: st
   // football-data.org のロゴがあるクラブは TheSportsDB に問い合わせない
   const fd = readJson<FdTeamsFile>('fd-teams.json', { teams: {} });
   const crests = new Map(Object.values(fd.teams).filter((t) => t.qid && t.crest).map((t) => [t.qid!, t.crest!]));
+  // ロゴを付けるのは対象 8 リーグのクラブのみ（ロゴは順位表の取得時に集めたもの）。それ以外のクラブはどのクラブかの特定だけ行う
+  const st = readJson<StandingsFile>('standings.json', { leagues: {} });
+  const leagueLogo = new Map<string, string | null>();
+  for (const l of Object.values(st.leagues)) for (const r of l.rows) if (r.qid) leagueLogo.set(r.qid, r.logo);
 
   // 動画に登場するチーム（代表は国旗のみ）
   const wanted = new Map<string, { name: string; women: boolean }>();
@@ -150,7 +154,7 @@ export async function resolveTeams(): Promise<{ changed: boolean; unresolved: st
   const allTodo = [...wanted].filter(([k]) => {
     const e = file.names[k];
     if (!e) return true;
-    if (e.qid && e.logo) return false;
+    if (e.qid && (e.logo || !leagueLogo.has(e.qid))) return false;
     return now - Date.parse(e.checkedAt) > RETRY_DAYS * 86400e3;
   });
   // 1 回の更新で調べる数を制限（過去分の取り込み直後は数百チームになり、更新が時間切れになるため）。残りは次回以降
@@ -196,7 +200,7 @@ export async function resolveTeams(): Promise<{ changed: boolean; unresolved: st
     const l = lab.get(c.qid);
     const en = l?.en ?? c.en;
     const prev = file.names[k];
-    const logo = (prev?.qid === c.qid && prev.logo) || crests.get(c.qid) || (en ? await findLogo(en, t.women).catch(() => null) : null);
+    const logo = (prev?.qid === c.qid && prev.logo) || crests.get(c.qid) || leagueLogo.get(c.qid) || null;
     file.names[k] = { qid: c.qid, label: l?.ja ?? c.label, en, logo, checkedAt } satisfies TeamEntry;
     console.log(`[teams] ${k} → ${l?.ja ?? c.label} (${c.qid}) ${logo ? 'ロゴあり' : 'ロゴなし'}`);
   }

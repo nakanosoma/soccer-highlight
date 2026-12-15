@@ -26,10 +26,19 @@ test('U-NEXT ショート＋日本人見出し', () => {
   assert.equal(p.headline, '田中碧が先発出場');
 });
 
-test('U-NEXT WSL（見出しに日本代表を含んでも女子扱い）', () => {
-  const p = parseVideo(v('【🇯🇵日本代表 松窪真心 WSL初アシスト｜チェルシー v ロンドン・シティ・ライオネセズ｜ショートハイライト】WSL 2026/27 第12節'))!;
-  assert.equal(p.competitionId, 'wsl');
-  assert.equal(p.round.num, 12);
+test('女子は対象外（見出しに日本代表を含んでも男子の試合にしない）', () => {
+  assert.equal(parseVideo(v('【🇯🇵日本代表 松窪真心 WSL初アシスト｜チェルシー v ロンドン・シティ・ライオネセズ｜ショートハイライト】WSL 2026/27 第12節')), null);
+  assert.equal(parseVideo(v('【日本×ナイジェリア｜ハイライト】決勝｜FIFA U-17女子ワールドカップ モロッコ 2026', 'dazn')), null);
+});
+
+test('見出しの「日本代表・選手名」でクラブの試合を代表戦にしない', () => {
+  const p = parseVideo(v('【日本代表・鈴木唯人がゴール、堂安律がアシスト| フランクフルト×フライブルク｜ハイライト】ブンデスリーガ第4節｜2026-27シーズン', 'dazn'))!;
+  assert.equal(p.competitionId, 'bundesliga');
+});
+
+test('日本が出ないA代表戦は対象外、日本の親善試合は日本代表', () => {
+  assert.equal(parseVideo(v('【ポーランド×スウェーデン｜ハイライト】UEFAネーションズリーグ｜リーグB・グループ4 第6節｜2026-27', 'dazn')), null);
+  assert.equal(parseVideo(v('【ありがとう森保ジャパン｜日本 v パラグアイ｜ショートハイライト】国際親善試合'))!.competitionId, 'japan');
 });
 
 test('DAZN ハイライト＋スコア', () => {

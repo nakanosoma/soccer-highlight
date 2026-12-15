@@ -6,7 +6,7 @@ import videosJson from '../../data/videos.json';
 import playersJson from '../../data/players.json';
 import teamsJson from '../../data/teams.json';
 import fdTeamsJson from '../../data/fd-teams.json';
-import { CHANNELS, TABS, WEEK_BOUNDARY_HOUR_JST, channelById, competitionById } from './config';
+import { CHANNELS, TABS, WEEK_BOUNDARY_HOUR_JST, channelById, competitionById, WOMEN_LEAGUE } from './config';
 import { extractAppearances, parseVideo, stripEmoji } from './parse';
 import { canonicalTeamName, countryName, shortHash, teamInitials, teamKey } from './teams';
 import type {
@@ -14,12 +14,19 @@ import type {
 } from './types';
 
 const videos = (videosJson as VideosFile).videos;
-const players = playersJson as PlayersFile;
+// 女子は対象外: 女子リーグ所属の選手は除く
+const players: PlayersFile = {
+  ...(playersJson as PlayersFile),
+  memberships: (playersJson as PlayersFile).memberships.filter((m) => !WOMEN_LEAGUE.test(m.league)),
+};
 const teams = (teamsJson as TeamsFile).names as Record<string, TeamEntry>;
 /** football-data.org のロゴ（Q-ID 別）。あればこちらを優先 */
 const crestByQid = new Map(
   Object.values((fdTeamsJson as FdTeamsFile).teams).filter((t) => t.qid && t.crest).map((t) => [t.qid!, t.crest!]),
 );
+// 8 リーグのクラブは順位表のロゴも使う
+for (const l of Object.values((standingsJson as StandingsFile).leagues))
+  for (const r of l.rows) if (r.qid && r.logo && !crestByQid.has(r.qid)) crestByQid.set(r.qid, r.logo);
 
 const KIND_RANK: Record<HighlightKind, number> = { long: 0, normal: 1, short: 2 };
 
