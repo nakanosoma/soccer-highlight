@@ -80,10 +80,40 @@ async function fromApi(ch: ChannelConfig, known: Set<string>): Promise<RawVideo[
   return out;
 }
 
+/** これより古い取得情報は取り直す（YouTube API の規約で 30 日以内の更新が必要。余裕をみて 25 日） */
+const REFRESH_AFTER_DAYS = 25;
+
+/**
+ * 保存済みの動画情報（タイトル・説明・埋め込み可否）を YouTube から取り直す。
+ * 削除・非公開になった動画は保存データから消す。50 本ずつまとめて取得（1 回 1 単位）。
+ */
+async function refreshStale(byId: Map<string, RawVideo>, now: string): Promise<{ refreshed: number; removed: number }> {
+  const limit = new Date(Date.parse(now) - REFRESH_AFTER_DAYS * 86400e3).toISOString();
+  const stale = [...byId.values()].filter((v) => !v.fetchedAt || v.fetchedAt < limit).map((v) => v.id);
+  let refreshed = 0;
+  let removed = 0;
+  for (let i = 0; i < stale.length; i += 50) {
+    const chunk = stale.slice(i, i + 50);
+    const res = await fetchJson<{ items: { id: string; snippet: { title: string; description: string }; status: { embeddable: boolean; privacyStatus: string } }[] }>(
+      `${API}/videos?part=snippet,status&id=${chunk.join(',')}&key=${KEY}`,
+    );
+    const got = new Map(res.items.map((x) => [x.id, x]));
+    for (const id of chunk) {
+      const it = got.get(id);
+      if (!it || it.status.privacyStatus === 'private') { byId.delete(id); removed++; continue; }
+      const prev = byId.get(id)!;
+      byId.set(id, { ...prev, title: it.snippet.title, description: it.snippet.description.slice(0, 600), embeddable: it.status.embeddable, fetchedAt: now });
+      refreshed++;
+    }
+  }
+  return { refreshed, removed };
+}
+
 export async function collectVideos(): Promise<{ added: number; changed: boolean }> {
   const file = readJson<VideosFile>('videos.json', { updatedAt: '', videos: [] });
   const byId = new Map(file.videos.map((v) => [v.id, v]));
   const known = new Set(byId.keys());
+  const now = new Date().toISOString();
   let added = 0;
   for (const ch of CHANNELS) {
     const list = KEY ? await fromApi(ch, known) : await fromRss(ch);
@@ -93,9 +123,13 @@ export async function collectVideos(): Promise<{ added: number; changed: boolean
       const prev = byId.get(v.id);
       if (!prev) { added++; n++; }
       // タイトル変更にも追従（埋め込み情報は保持）
-      byId.set(v.id, { ...prev, ...v, embeddable: v.embeddable ?? prev?.embeddable });
+      byId.set(v.id, { ...prev, ...v, embeddable: v.embeddable ?? prev?.embeddable, fetchedAt: KEY ? now : prev?.fetchedAt });
     }
     console.log(`[videos] ${ch.name}: ${list.length} 件取得 / 新規 ${n} 件 (${KEY ? 'API' : 'RSS'})`);
+  }
+  if (KEY) {
+    const r = await refreshStale(byId, now);
+    if (r.refreshed || r.removed) console.log(`[videos] 保存済みの動画情報を取り直し: ${r.refreshed} 件 / 削除・非公開で除外: ${r.removed} 件`);
   }
   const videos = [...byId.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id));
   const changed = writeJson('videos.json', { updatedAt: added ? new Date().toISOString() : file.updatedAt, videos });

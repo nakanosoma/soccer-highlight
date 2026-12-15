@@ -284,3 +284,13 @@ body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only 
 .logo-lg.flag { height: 42px; object-fit: cover; }
 .team-standing { margin: 4px 0 8px; font-size: 13px; color: var(--text-2); }
 .team-standing a { color: var(--accent); }
+
+/* ---- 文書ページ（プライバシーポリシー） ---- */
+.doc-page { max-width: 760px; margin: 0 auto; padding: 8px 0 24px; }
+.doc-page h1 { font-family: var(--display); font-size: 34px; font-weight: 800; font-style: italic; margin: 24px 0 4px; }
+.doc-page h2 { position: relative; font-size: 17px; margin: 28px 0 8px; padding-left: 14px; }
+.doc-page h2::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: var(--accent); transform: skewX(-12deg); }
+.doc-page p, .doc-page li { color: var(--text-2); font-size: 14px; }
+.doc-page ul { padding-left: 20px; }
+.site-footer a { color: var(--text-2); }
+.site-footer a:hover { color: var(--accent); }

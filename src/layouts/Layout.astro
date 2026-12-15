@@ -38,7 +38,8 @@ const fmt = (iso: string) => iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOS
     </main>
     <footer class="site-footer">
       <p>動画は各配信元の公式 YouTube チャンネル（U-NEXT フットボール / DAZN Japan / WOWOW サッカー）のものです。同じ試合が複数ある場合は U-NEXT → DAZN → WOWOW の順に表示します。</p>
-      <p>日本人選手の所属は Wikipedia の情報をもとに自動更新しています（{PLAYERS_UPDATED}）。順位表・ロゴ: football-data.org / Wikipedia / TheSportsDB。動画更新: {fmt(updated)}</p>
+      <p>日本人選手の所属は Wikipedia の情報をもとに自動更新しています（{PLAYERS_UPDATED}）。順位表・ロゴ: Football data provided by the <a href="https://www.football-data.org/" target="_blank" rel="noopener">Football-Data.org</a> API / Wikipedia / TheSportsDB。動画更新: {fmt(updated)}</p>
+      <p>このサイトは YouTube API サービスを利用しています。利用には <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 利用規約</a> が適用されます。<a href="/privacy/">プライバシーポリシー</a></p>
     </footer>
     <script is:inline src="/app.js" defer></script>
   </body>

@@ -11,6 +11,8 @@ export interface RawVideo {
   description: string;
   /** API で取得できた場合のみ。false なら埋め込み不可 */
   embeddable?: boolean;
+  /** YouTube から最後に取得した日時（ISO8601）。規約により 30 日以内に取り直す */
+  fetchedAt?: string;
 }
 
 export interface VideosFile {
