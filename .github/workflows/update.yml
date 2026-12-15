@@ -7,11 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       backfill:
-        description: '過去の動画をすべて遡って取り込む（初回のみ）'
-        type: boolean
-        default: false
-      force_players:
-        description: '日本人選手の所属を今すぐ更新する'
+        description: '過去の動画を 2026-08-01 まで遡って取り込む（初回のみ）'
         type: boolean
         default: false
 
@@ -38,7 +34,6 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
           BACKFILL: ${{ inputs.backfill && '1' || '0' }}
-          FORCE_PLAYERS: ${{ inputs.force_players && '1' || '0' }}
         run: npm run update
       - name: テスト（タイトル解析）
         run: npm test

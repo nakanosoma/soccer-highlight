@@ -138,9 +138,11 @@ export async function updatePlayers(): Promise<{ changed: boolean; transfers: st
   const curKeys = new Set(current.map(key));
   const openKeys = new Set(open.map(key));
   const d = today();
+  // 移籍の記録は日時（UTC）で持つ。ハイライト公開時刻と比べて、試合時点の所属を判定する
+  const at = new Date().toISOString();
   const transfers: string[] = [];
   for (const m of open) {
-    if (!curKeys.has(key(m))) { m.until = d; transfers.push(`退団: ${m.player}（${m.clubName}）`); }
+    if (!curKeys.has(key(m))) { m.until = at; transfers.push(`退団: ${m.player}（${m.clubName}）`); }
   }
   for (const c of current) {
     if (openKeys.has(key(c))) {
@@ -149,7 +151,7 @@ export async function updatePlayers(): Promise<{ changed: boolean; transfers: st
       continue;
     }
     const { clubForeign: _f, ...rest } = c;
-    file.memberships.push({ ...rest, clubQid: qids.get(c.clubTitle) ?? null, since: firstRun ? null : d, until: null } satisfies Membership);
+    file.memberships.push({ ...rest, clubQid: qids.get(c.clubTitle) ?? null, since: firstRun ? null : at, until: null } satisfies Membership);
     openKeys.add(key(c));
     if (!firstRun) transfers.push(`加入: ${c.player}（${c.clubName}）`);
   }

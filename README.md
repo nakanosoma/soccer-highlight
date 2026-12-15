@@ -8,7 +8,7 @@ U-NEXT フットボール / DAZN Japan / WOWOW サッカーの公式 YouTube ハ
 ```
 GitHub Actions（毎時）
   ├ 動画収集      scripts/collect-videos.ts   → data/videos.json
-  ├ 日本人選手    scripts/update-players.ts   → data/players.json（Wikipedia、移籍期間中は毎日）
+  ├ 日本人選手    scripts/update-players.ts   → data/players.json（Wikipedia、毎時。移籍を日時つきで記録）
   ├ チーム・ロゴ  scripts/resolve-teams.ts    → data/teams.json（Wikidata + TheSportsDB、代表は国旗）
   ├ 順位表        scripts/update-standings.ts → data/standings.json
   │                 6 リーグ: football-data.org（キー未設定・失敗時は Wikipedia）／ベルギー・J1: 英語版 Wikipedia

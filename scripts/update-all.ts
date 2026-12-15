@@ -16,20 +16,6 @@ import { readJson, writeJson } from './util';
 
 interface Meta { playersCheckedAt?: string; clCrestsAt?: string }
 
-function inTransferWindow(d: Date): boolean {
-  const md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
-  return (md >= 601 && md <= 905) || (md >= 101 && md <= 205);
-}
-
-function playersDue(meta: Meta, now: Date): boolean {
-  if (process.env.FORCE_PLAYERS === '1') return true;
-  const last = meta.playersCheckedAt ? new Date(meta.playersCheckedAt) : null;
-  if (!last) return true;
-  const hours = (now.getTime() - last.getTime()) / 3600e3;
-  if (inTransferWindow(now)) return hours >= 23;
-  return hours >= 24 * 6.5;
-}
-
 async function main() {
   const now = new Date();
   const meta = readJson<Meta>('meta.json', {});
@@ -40,7 +26,8 @@ async function main() {
     console.log(`[update] 動画: 新規 ${v.added} 件`);
   } catch (e) { errors.push(`動画収集: ${(e as Error).message}`); }
 
-  if (playersDue(meta, now)) {
+  // 日本人選手の所属: 毎回確認（Wikipedia 1 記事の取得のみで軽い）。移籍の日時を 1 時間単位で記録する
+  {
     try {
       const p = await updatePlayers();
       console.log(`[update] 日本人選手: ${p.changed ? '更新あり' : '変更なし'}`);

@@ -78,10 +78,10 @@ function teamView(name: string, women: boolean, national: boolean): TeamView {
 
 // ---- 日本人 ----
 
+/** iso（ハイライト公開日時など）の時点で所属していたか。since/until は日時（古いデータは日付のみ） */
 function activeAt(m: Membership, iso: string): boolean {
-  const day = iso.slice(0, 10);
   const since = m.since ?? players.trackingStart;
-  return since <= day && (m.until === null || day < m.until);
+  return since <= iso && (m.until === null || iso < m.until);
 }
 
 const membershipsByQid = new Map<string, Membership[]>();

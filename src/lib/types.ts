@@ -53,9 +53,9 @@ export interface Membership {
   country: string;
   /** Wikipedia 上のリーグ区分（例: プレミアリーグ / 2部） */
   league: string;
-  /** 所属開始を検知した日（YYYY-MM-DD）。初回取得分は null（追跡開始日から有効） */
+  /** 所属開始を検知した日時（ISO、UTC）。初回取得分は null（追跡開始日から有効） */
   since: string | null;
-  /** 所属終了を検知した日。現在所属なら null */
+  /** 所属終了を検知した日時。現在所属なら null */
   until: string | null;
 }
 
