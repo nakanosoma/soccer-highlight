@@ -2,7 +2,7 @@
  * 保存データ（動画・所属・チーム）からサイト表示用のデータを組み立てる。
  * サイトのビルド時に毎回実行されるため、解析ルールの修正は過去分にも反映される。
  */
-import videosJson from '../../data/videos.json';
+import { loadVideos } from './videos-store';
 import playersJson from '../../data/players.json';
 import teamsJson from '../../data/teams.json';
 import fdTeamsJson from '../../data/fd-teams.json';
@@ -14,7 +14,10 @@ import type {
   FdTeamsFile, HighlightKind, JpPlayer, MatchView, Membership, ParsedVideo, PlayersFile, TeamEntry, TeamView, TeamsFile, VideoView, VideosFile,
 } from './types';
 
-const videos = (videosJson as VideosFile).videos;
+const videosFile = loadVideos();
+const videos = videosFile.videos;
+/** 動画データの最終更新（新しい動画が入った日時） */
+export const VIDEOS_UPDATED = videosFile.updatedAt;
 // 女子は対象外: 女子リーグ所属の選手は除く
 const players: PlayersFile = {
   ...(playersJson as PlayersFile),

@@ -1,12 +1,11 @@
 ---
 import { SITE_NAME } from '../lib/config';
-import { PLAYERS_UPDATED } from '../lib/build';
-import videosJson from '../../data/videos.json';
+import { PLAYERS_UPDATED, VIDEOS_UPDATED } from '../lib/build';
 
 interface Props { title?: string; description?: string }
 const { title, description = '欧州サッカー・Jリーグ・CL などの公式ハイライト動画を、大会・節ごとに一覧できます。日本人選手の所属・出場もひと目でわかります。' } = Astro.props;
 const fullTitle = title ? `${title}｜${SITE_NAME}` : `${SITE_NAME}｜サッカー公式ハイライトまとめ`;
-const updated = (videosJson as { updatedAt: string }).updatedAt;
+const updated = VIDEOS_UPDATED;
 const fmt = (iso: string) => iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') : '-';
 ---
 <!doctype html>

@@ -1,9 +1,8 @@
 /** 解析結果の確認用: 試合として扱った動画と、除外した「ハイライト」動画を一覧表示する */
 import { parseVideo } from '../src/lib/parse';
-import type { VideosFile } from '../src/lib/types';
-import { readJson } from './util';
+import { loadVideos } from '../src/lib/videos-store';
 
-const videos = readJson<VideosFile>('videos.json', { updatedAt: '', videos: [] }).videos;
+const videos = loadVideos().videos;
 const ok: string[] = [];
 const skipped: string[] = [];
 for (const v of videos) {

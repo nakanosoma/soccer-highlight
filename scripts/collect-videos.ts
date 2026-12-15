@@ -1,13 +1,14 @@
 /**
- * 3 チャンネルの動画を収集し data/videos.json に保存する。
+ * 3 チャンネルの動画を収集し data/videos/<シーズン>.json に保存する。
  * - YOUTUBE_API_KEY があれば YouTube Data API（アップロード一覧を遡れる）
  * - なければ RSS（直近 15 本のみ）
  * 試合ハイライトの候補（タイトルに「ハイライト」を含むもの）だけを保存する。
  * 解析はサイトのビルド時に毎回行うため、解析ルールを直せば過去分にも反映される。
  */
 import { CHANNELS, type ChannelConfig } from '../src/lib/config';
-import type { RawVideo, VideosFile } from '../src/lib/types';
-import { fetchJson, fetchText, readJson, writeJson } from './util';
+import type { RawVideo } from '../src/lib/types';
+import { loadVideos, saveVideos } from '../src/lib/videos-store';
+import { fetchJson, fetchText } from './util';
 
 const API = 'https://www.googleapis.com/youtube/v3';
 const KEY = process.env.YOUTUBE_API_KEY?.trim();
@@ -110,30 +111,30 @@ async function refreshStale(byId: Map<string, RawVideo>, now: string): Promise<{
 }
 
 export async function collectVideos(): Promise<{ added: number; changed: boolean }> {
-  const file = readJson<VideosFile>('videos.json', { updatedAt: '', videos: [] });
+  const file = loadVideos();
   const byId = new Map(file.videos.map((v) => [v.id, v]));
   const known = new Set(byId.keys());
   const now = new Date().toISOString();
   let added = 0;
+  const addedIds = new Set<string>();
   for (const ch of CHANNELS) {
     const list = KEY ? await fromApi(ch, known) : await fromRss(ch);
     let n = 0;
     for (const v of list) {
       if (!isCandidate(v.title)) continue;
       const prev = byId.get(v.id);
-      if (!prev) { added++; n++; }
+      if (!prev) { added++; n++; addedIds.add(v.id); }
       // タイトル変更にも追従（埋め込み情報は保持）
       byId.set(v.id, { ...prev, ...v, embeddable: v.embeddable ?? prev?.embeddable, fetchedAt: KEY ? now : prev?.fetchedAt });
     }
     console.log(`[videos] ${ch.name}: ${list.length} 件取得 / 新規 ${n} 件 (${KEY ? 'API' : 'RSS'})`);
   }
-  // 保存済みの動画情報の取り直しは行わない（2026-12-15 の方針: ずっと保持）。REFRESH_VIDEOS=1 のときだけ実行
-  if (KEY && process.env.REFRESH_VIDEOS === '1') {
+  // 保存済みの動画情報を 30 日以内に取り直す（YouTube API の規約）。REFRESH_VIDEOS=0 で止められる
+  if (KEY && process.env.REFRESH_VIDEOS !== '0') {
     const r = await refreshStale(byId, now);
     if (r.refreshed || r.removed) console.log(`[videos] 保存済みの動画情報を取り直し: ${r.refreshed} 件 / 削除・非公開で除外: ${r.removed} 件`);
   }
-  const videos = [...byId.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id));
-  const changed = writeJson('videos.json', { updatedAt: added ? new Date().toISOString() : file.updatedAt, videos });
+  const changed = saveVideos([...byId.values()], addedIds, now);
   return { added, changed };
 }
 

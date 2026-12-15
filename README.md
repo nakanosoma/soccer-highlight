@@ -7,7 +7,7 @@ U-NEXT フットボール / DAZN Japan / WOWOW サッカーの公式 YouTube ハ
 
 ```
 GitHub Actions（4 時間ごと）
-  ├ 動画収集      scripts/collect-videos.ts   → data/videos.json
+  ├ 動画収集      scripts/collect-videos.ts   → data/videos/<シーズン>.json
   ├ 日本人選手    scripts/update-players.ts   → data/players.json（Wikipedia、更新のたび。移籍を日時つきで記録）
   ├ チーム・ロゴ  scripts/resolve-teams.ts    → data/teams.json（Wikidata + TheSportsDB、代表は国旗）
   ├ 順位表        scripts/update-standings.ts → data/standings.json

@@ -12,6 +12,7 @@ import { parseVideo } from '../src/lib/parse';
 import { canonicalTeamName, countryName, teamKey } from '../src/lib/teams';
 import type { FdTeamsFile, PlayersFile, StandingsFile, TeamEntry, TeamsFile, VideosFile } from '../src/lib/types';
 import { titlesToQids } from './update-players';
+import { loadVideos } from '../src/lib/videos-store';
 import { fetchJson, fetchText, readJson, sleep, writeJson } from './util';
 
 const RETRY_DAYS = 14;
@@ -156,7 +157,7 @@ async function flagFor(country: string): Promise<string | null> {
 }
 
 export async function resolveTeams(): Promise<{ changed: boolean; unresolved: string[] }> {
-  const videos = readJson<VideosFile>('videos.json', { updatedAt: '', videos: [] }).videos;
+  const videos = loadVideos().videos;
   const players = readJson<PlayersFile>('players.json', { updatedAt: '', trackingStart: '', memberships: [] });
   const file = readJson<TeamsFile>('teams.json', { names: {} });
   // football-data.org のロゴがあるクラブは TheSportsDB に問い合わせない
