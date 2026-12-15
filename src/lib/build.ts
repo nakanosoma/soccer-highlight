@@ -302,7 +302,7 @@ export function neighborWeeks(tab: string, week: string): { older: string | null
 }
 
 /** 新着タブ: 全大会の新しいハイライト */
-export const NEW_COUNT = 30;
+export const NEW_COUNT = 100;
 export const LATEST = [...MATCHES].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, NEW_COUNT);
 
 /** 大会タブごとの最新の試合 */
