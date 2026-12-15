@@ -79,6 +79,10 @@ html { scroll-padding-top: calc(var(--header-h, 53px) + var(--bar-h, 110px) + 8p
 .round-head .count { font-size: 13px; font-weight: 400; color: var(--text-2); }
 .round-head.shift-pre { color: var(--pre); border-bottom-color: var(--pre); }
 .round-head.shift-post { color: var(--post); border-bottom-color: var(--post); }
+.round-jump { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; text-decoration: none; }
+.round-jump.shift-pre { color: var(--pre); background: var(--pre-bg); }
+.round-jump.shift-post { color: var(--post); background: var(--post-bg); }
+.round-jump:hover { text-decoration: underline; }
 .team-part { margin-top: 18px; }
 .part-title { font-size: 16px; font-weight: 700; margin: 0 4px 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .team-part .section-title { margin: 0 4px; font-size: 16px; }
