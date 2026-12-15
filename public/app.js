@@ -31,16 +31,19 @@
     applyJp();
   }
 
+  // ---- 前回の訪問以降の新着: 大会タブの色と、新着一覧の枠 ----
+  const lastVisit = store.get('lastVisit');
+  if (lastVisit) {
+    $$('.tab[data-latest]').forEach((t) => t.classList.toggle('new', !!t.dataset.latest && t.dataset.latest > lastVisit));
+    $$('.new-item').forEach((x) => x.classList.toggle('unseen', x.dataset.pub > lastVisit));
+  }
+  // 前回の訪問日時はトップページ・週ごとのページを離れるときに記録（ブラウザ内のみ）
+  if ($('.new-view') || $('.week-view')) addEventListener('pagehide', () => store.set('lastVisit', new Date().toISOString()));
+
   // ---- 週ごと表示: 大会タブ ----
   const week = $('.week-view');
   if (week) {
-    const lastVisit = store.get('lastVisit');
     const tabs = $$('.tab[data-tab]', week);
-    for (const t of tabs) {
-      if (lastVisit && t.dataset.latest && t.dataset.latest > lastVisit) t.classList.add('new');
-    }
-    // 新着タブ: 前回の訪問以降に公開されたものに印
-    if (lastVisit) $$('.new-item', week).forEach((x) => x.classList.toggle('unseen', x.dataset.pub > lastVisit));
     const select = (id, push) => {
       if (!tabs.some((t) => t.dataset.tab === id)) id = week.dataset.defaultTab;
       tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === id));
@@ -64,8 +67,6 @@
     };
     tabs.forEach((t) => t.addEventListener('click', () => select(t.dataset.tab, true)));
     select(location.hash.slice(1) || week.dataset.defaultTab, false);
-    // 前回の訪問日時はページを離れるときに記録（ブラウザ内のみ）
-    addEventListener('pagehide', () => store.set('lastVisit', new Date().toISOString()));
   }
 
   // ---- 節ごと表示 ----

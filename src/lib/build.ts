@@ -304,6 +304,13 @@ export function neighborWeeks(tab: string, week: string): { older: string | null
 export const NEW_COUNT = 30;
 export const LATEST = [...MATCHES].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, NEW_COUNT);
 
+/** 大会タブごとの最新の試合 */
+export const LATEST_BY_TAB = new Map<string, MatchView>();
+for (const m of MATCHES) {
+  const cur = LATEST_BY_TAB.get(m.tab);
+  if (!cur || m.publishedAt > cur.publishedAt) LATEST_BY_TAB.set(m.tab, m);
+}
+
 /** 大会タブごとに、ハイライトがある直近の週 */
 export function latestWeekForTab(tab: string, before?: string): string | null {
   return WEEKS.find((w) => (!before || w <= before) && MATCHES.some((m) => m.week === w && m.tab === tab)) ?? null;

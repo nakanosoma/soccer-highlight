@@ -14,7 +14,7 @@ const seasons = SEASONS.filter((s) => s.competitionId === ref.competitionId);
 const sameTab = [...new Map(SEASONS.filter((s) => s.tab === ref.tab).map((s) => [s.competitionId, s])).values()];
 const tabName = TABS.find((t) => t.id === ref.tab)?.name ?? '';
 const backWeek = latestWeekForTab(ref.tab) ?? WEEKS[0];
-const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
+const weekUrl = (w: string) => `/w/${w}/`;
 ---
 <Layout title={`${ref.competitionName} ${ref.season}`}>
   <section class="round-view" data-default-round={latest}>
@@ -27,9 +27,9 @@ const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
     </nav>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="表示単位">
+        <a class="seg-link" href={`/a/${ref.competitionId}/${seasonSlug(ref.season)}/`}>全節</a>
         <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>
         <span class="seg-on">節ごと</span>
-        <a class="seg-link" href={`/a/${ref.competitionId}/${seasonSlug(ref.season)}/`}>全節</a>
         {STANDINGS_TABS.includes(ref.competitionId) && <a class="seg-link" href={`/s/${ref.competitionId}/`}>順位表</a>}
       </div>
       <div class="week-nav">

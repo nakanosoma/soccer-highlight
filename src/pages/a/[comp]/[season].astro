@@ -15,7 +15,7 @@ const seasons = SEASONS.filter((s) => s.competitionId === ref.competitionId);
 const sameTab = [...new Map(SEASONS.filter((s) => s.tab === ref.tab).map((s) => [s.competitionId, s])).values()];
 const tabName = TABS.find((t) => t.id === ref.tab)?.name ?? '';
 const backWeek = latestWeekForTab(ref.tab) ?? WEEKS[0];
-const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
+const weekUrl = (w: string) => `/w/${w}/`;
 const slug = seasonSlug(ref.season);
 ---
 <Layout title={`${ref.competitionName} ${ref.season} 全節`}>
@@ -29,9 +29,9 @@ const slug = seasonSlug(ref.season);
       </nav>
       <div class="toolbar">
         <div class="seg" role="group" aria-label="表示単位">
+          <span class="seg-on">全節</span>
           <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>
           <a class="seg-link" href={`/r/${ref.competitionId}/${slug}/`}>節ごと</a>
-          <span class="seg-on">全節</span>
           {STANDINGS_TABS.includes(ref.competitionId) && <a class="seg-link" href={`/s/${ref.competitionId}/`}>順位表</a>}
         </div>
         <div class="week-label">
@@ -52,7 +52,7 @@ const slug = seasonSlug(ref.season);
     </div>
     {groups.map((g) => (
       <section class="comp-section">
-        <h2 class={`section-title${g.shift ? ` shift-${g.shift}` : ''}`}>{g.label}<span class="count">{g.matches.length}試合</span></h2>
+        <h2 class={`round-head${g.shift ? ` shift-${g.shift}` : ''}`}>{g.label}<span class="count">{g.matches.length}試合</span></h2>
         <div class="grid">{g.matches.map((m) => <MatchCard match={m} showRound={false} />)}</div>
       </section>
     ))}

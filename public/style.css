@@ -74,7 +74,11 @@ html { scroll-padding-top: calc(var(--header-h, 53px) + var(--bar-h, 110px) + 8p
 .icon-btn.disabled { opacity: .3; pointer-events: none; }
 .section-title.shift-pre { color: var(--pre); }
 .section-title.shift-post { color: var(--post); }
-.all-view .comp-section { margin-top: 18px; }
+.all-view .comp-section { margin-top: 28px; }
+.round-head { font-size: 20px; font-weight: 700; margin: 0 0 12px; padding: 0 4px 8px; border-bottom: 2px solid var(--border-strong); display: flex; align-items: baseline; gap: 10px; }
+.round-head .count { font-size: 13px; font-weight: 400; color: var(--text-2); }
+.round-head.shift-pre { color: var(--pre); border-bottom-color: var(--pre); }
+.round-head.shift-post { color: var(--post); border-bottom-color: var(--post); }
 .team-part { margin-top: 18px; }
 .part-title { font-size: 16px; font-weight: 700; margin: 0 4px 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .team-part .section-title { margin: 0 4px; font-size: 16px; }

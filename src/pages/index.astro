@@ -1,8 +1,39 @@
 ---
+// トップページ: 新着（全大会の新しいハイライト）。大会タブは各大会の全節表示へ
 import Layout from '../layouts/Layout.astro';
-import WeekView from '../components/WeekView.astro';
-import { WEEKS } from '../lib/build';
+import MatchCard from '../components/MatchCard.astro';
+import { LATEST, SEASONS, seasonSlug, LATEST_BY_TAB } from '../lib/build';
+import { TABS } from '../lib/config';
+
+// 大会タブ → その大会の最新シーズンの全節（同じタブに複数大会があれば、最新のハイライトがある大会）
+const target = (tab: string) => {
+  const ss = SEASONS.filter((s) => s.tab === tab);
+  if (!ss.length) return null;
+  const best = ss.find((s) => s.competitionId === LATEST_BY_TAB.get(tab)?.competitionId && s.season === LATEST_BY_TAB.get(tab)?.season) ?? ss[0];
+  return `/a/${best.competitionId}/${seasonSlug(best.season)}/`;
+};
 ---
 <Layout>
-  {WEEKS.length ? <WeekView week={WEEKS[0]} /> : <p class="empty">まだハイライトがありません。</p>}
+  <section class="new-view">
+    <div class="sticky-bar">
+      <nav class="tabs" aria-label="大会">
+        <span class="tab has tab-new active">新着</span>
+        {TABS.map((t) => {
+          const u = target(t.id);
+          return u ? <a class="tab has" href={u} data-latest={LATEST_BY_TAB.get(t.id)?.publishedAt ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
+        })}
+      </nav>
+      <div class="toolbar">
+        <span></span>
+        <div class="week-label">
+          <strong>新着</strong>
+          <span class="week-sub">全大会の新しいハイライト {LATEST.length}試合</span>
+        </div>
+        <span></span>
+      </div>
+    </div>
+    {LATEST.length
+      ? <div class="grid">{LATEST.map((m) => <div class="new-item" data-pub={m.publishedAt}><MatchCard match={m} showCompetition /></div>)}</div>
+      : <p class="empty">まだハイライトがありません。</p>}
+  </section>
 </Layout>
