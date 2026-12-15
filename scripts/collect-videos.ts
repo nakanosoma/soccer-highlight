@@ -127,7 +127,8 @@ export async function collectVideos(): Promise<{ added: number; changed: boolean
     }
     console.log(`[videos] ${ch.name}: ${list.length} 件取得 / 新規 ${n} 件 (${KEY ? 'API' : 'RSS'})`);
   }
-  if (KEY) {
+  // 保存済みの動画情報の取り直しは行わない（2026-12-15 の方針: ずっと保持）。REFRESH_VIDEOS=1 のときだけ実行
+  if (KEY && process.env.REFRESH_VIDEOS === '1') {
     const r = await refreshStale(byId, now);
     if (r.refreshed || r.removed) console.log(`[videos] 保存済みの動画情報を取り直し: ${r.refreshed} 件 / 削除・非公開で除外: ${r.removed} 件`);
   }
