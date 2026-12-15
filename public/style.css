@@ -28,8 +28,8 @@ select { background: var(--surface); border: 1px solid var(--border-strong); bor
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; color: var(--text); text-decoration: none; }
 .header-tools { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--text-2); }
 .jp-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-main { max-width: 1200px; margin: 0 auto; padding: 0 12px 32px; }
-.site-footer { max-width: 1200px; margin: 0 auto; padding: 16px; font-size: 12px; color: var(--text-3); border-top: 1px solid var(--border); }
+main { max-width: 1480px; margin: 0 auto; padding: 0 12px 32px; }
+.site-footer { max-width: 1480px; margin: 0 auto; padding: 16px; font-size: 12px; color: var(--text-3); border-top: 1px solid var(--border); }
 
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding: 10px 4px; scrollbar-width: none; border-bottom: 1px solid var(--border); }
 .tabs::-webkit-scrollbar { display: none; }
@@ -59,7 +59,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 12px 32px; }
 .section-title.sub { margin-top: 20px; color: var(--text-2); }
 .comp-name { color: var(--text-2); font-weight: 500; }
 .comp-section + .comp-section { margin-top: 24px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; align-items: start; }
 .team-part { margin-top: 18px; }
 .part-title { font-size: 16px; font-weight: 700; margin: 0 4px 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .team-part .section-title { margin: 0 4px; }
