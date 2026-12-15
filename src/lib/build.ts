@@ -355,6 +355,15 @@ export const seasonSlug = (season: string) => season.replace('/', '-');
 /** 節・週に分けず 1 ページで見せるタブ（その他・代表） */
 export const ONE_PAGE_TABS = ['other', 'national'];
 
+/** 大会ごとの新着に出す試合数 */
+export const LEAGUE_NEW_COUNT = 30;
+
+/** 大会タブの最初の表示（大会ごとの新着）。同じタブに複数の大会があれば最新の試合がある大会 */
+export const leagueNewUrl = (tab: string): string | null => {
+  const m = LATEST_BY_TAB.get(tab);
+  return m ? `/n/${m.competitionId}/` : null;
+};
+
 /** 1 ページのタブの行き先: 最新の試合がある大会・シーズンのページ */
 export const onePageUrl = (tab: string): string | null => {
   const m = LATEST_BY_TAB.get(tab);

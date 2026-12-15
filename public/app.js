@@ -72,7 +72,8 @@
     $$('.new-item').forEach((x) => x.classList.toggle('unseen', x.dataset.pub > lastVisit));
   }
   // 前回の訪問日時はトップページ・週ごとのページを離れるときに記録（ブラウザ内のみ）
-  if ($('.new-view') || $('.week-view')) addEventListener('pagehide', () => store.set('lastVisit', new Date().toISOString()));
+  // 大会ごとの新着（.league-new）では記録しない（トップページの新着の印が消えないように）
+  if (($('.new-view') && !$('.league-new')) || $('.week-view')) addEventListener('pagehide', () => store.set('lastVisit', new Date().toISOString()));
 
   // ---- 週ごと表示: 大会タブ ----
   const week = $('.week-view');

@@ -29,6 +29,7 @@ const weekUrl = (w: string) => `/w/${w}/`;
     </nav>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="表示単位">
+        <a class="seg-link" href={`/n/${ref.competitionId}/`}>新着</a>
         <a class="seg-link" href={`/a/${ref.competitionId}/${seasonSlug(ref.season)}/`}>全節</a>
         <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>
         <span class="seg-on">節ごと</span>

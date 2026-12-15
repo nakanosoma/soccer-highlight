@@ -27,6 +27,7 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
 
   <div class="toolbar">
     <div class="seg" role="group" aria-label="表示単位">
+      {tabs.map((t) => { const c = sectionsForWeek(week, t.id)[0]?.competitionId ?? SEASONS.find((x) => x.tab === t.id)?.competitionId; return c && <a class="seg-link" data-for-tab={t.id} href={`/n/${c}/`}>新着</a>; })}
       {tabs.map((t) => { const u = roundUrl(t.id, sectionsForWeek(week, t.id)[0]?.competitionId, sectionsForWeek(week, t.id)[0]?.season); return u && <a class="seg-link" data-for-tab={t.id} href={u.replace(/^\/r\//, '/a/')}>全節</a>; })}
       <span class="seg-on">週ごと</span>
       {tabs.map((t) => { const u = roundUrl(t.id, sectionsForWeek(week, t.id)[0]?.competitionId, sectionsForWeek(week, t.id)[0]?.season); return u && <a class="seg-link" data-for-tab={t.id} href={u}>節ごと</a>; })}

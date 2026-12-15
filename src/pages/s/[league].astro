@@ -23,6 +23,7 @@ const weekUrl = (w: string) => `/w/${w}/`;
   <Tabs active={league} href={(t) => (STANDINGS_TABS.includes(t) ? `/s/${t}/` : null)} />
   <div class="toolbar">
     <div class="seg" role="group" aria-label="表示単位">
+      <a class="seg-link" href={`/n/${league}/`}>新着</a>
       {season && <a class="seg-link" href={`/a/${league}/${seasonSlug(season.season)}/`}>全節</a>}
       <a class="seg-link" href={`${weekUrl(week)}#${league}`}>週ごと</a>
       {season && <a class="seg-link" href={`/r/${league}/${seasonSlug(season.season)}/`}>節ごと</a>}

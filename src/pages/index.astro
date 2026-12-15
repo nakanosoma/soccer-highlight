@@ -1,17 +1,12 @@
 ---
-// トップページ: 新着（全大会の新しいハイライト）。大会タブは各大会の全節表示へ
+// トップページ: 新着（全大会の新しいハイライト）。大会タブは各大会の新着へ
 import Layout from '../layouts/Layout.astro';
 import MatchCard from '../components/MatchCard.astro';
-import { LATEST, SEASONS, seasonSlug, LATEST_BY_TAB } from '../lib/build';
+import { LATEST, LATEST_BY_TAB, ONE_PAGE_TABS, onePageUrl, leagueNewUrl } from '../lib/build';
 import { TABS } from '../lib/config';
 
-// 大会タブ → その大会の最新シーズンの全節（同じタブに複数大会があれば、最新のハイライトがある大会）
-const target = (tab: string) => {
-  const ss = SEASONS.filter((s) => s.tab === tab);
-  if (!ss.length) return null;
-  const best = ss.find((s) => s.competitionId === LATEST_BY_TAB.get(tab)?.competitionId && s.season === LATEST_BY_TAB.get(tab)?.season) ?? ss[0];
-  return `/a/${best.competitionId}/${seasonSlug(best.season)}/`;
-};
+// 大会タブ → その大会の新着（その他・代表は 1 ページ）
+const target = (tab: string) => (ONE_PAGE_TABS.includes(tab) ? onePageUrl(tab) : leagueNewUrl(tab));
 ---
 <Layout>
   <section class="new-view">

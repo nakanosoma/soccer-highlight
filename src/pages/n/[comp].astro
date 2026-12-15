@@ -1,0 +1,45 @@
+---
+// 大会ごとの新着: その大会の新しいハイライト（大会タブを押したときの最初の表示）
+import Layout from '../../layouts/Layout.astro';
+import MatchCard from '../../components/MatchCard.astro';
+import { MATCHES, SEASONS, LATEST_BY_TAB, ONE_PAGE_TABS, onePageUrl, seasonSlug, latestWeekForTab, WEEKS, STANDINGS_TABS, LEAGUE_NEW_COUNT, leagueNewUrl } from '../../lib/build';
+import { TABS } from '../../lib/config';
+
+export function getStaticPaths() {
+  const comps = [...new Set(SEASONS.filter((s) => !ONE_PAGE_TABS.includes(s.tab)).map((s) => s.competitionId))];
+  return comps.map((comp) => ({ params: { comp } }));
+}
+const { comp } = Astro.params as { comp: string };
+const list = MATCHES.filter((m) => m.competitionId === comp).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, LEAGUE_NEW_COUNT);
+const ref = SEASONS.filter((s) => s.competitionId === comp).sort((a, b) => b.season.localeCompare(a.season))[0];
+const slug = seasonSlug(ref.season);
+const backWeek = latestWeekForTab(ref.tab) ?? WEEKS[0];
+---
+<Layout title={`${ref.competitionName} 新着`}>
+  <section class="new-view league-new">
+    <div class="sticky-bar">
+      <nav class="tabs" aria-label="大会">
+        <a class="tab has tab-new" href="/">新着</a>
+        {TABS.map((t) => {
+          const u = ONE_PAGE_TABS.includes(t.id) ? onePageUrl(t.id) : leagueNewUrl(t.id);
+          return u ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={u} data-latest={LATEST_BY_TAB.get(t.id)?.publishedAt ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
+        })}
+      </nav>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="表示単位">
+          <span class="seg-on">新着</span>
+          <a class="seg-link" href={`/a/${comp}/${slug}/`}>全節</a>
+          <a class="seg-link" href={`/w/${backWeek}/#${ref.tab}`}>週ごと</a>
+          <a class="seg-link" href={`/r/${comp}/${slug}/`}>節ごと</a>
+          {STANDINGS_TABS.includes(comp) && <a class="seg-link" href={`/s/${comp}/`}>順位表</a>}
+        </div>
+        <div class="week-label">
+          <strong>{ref.competitionName}</strong>
+          <span class="week-sub">新しいハイライト {list.length}試合</span>
+        </div>
+        <span></span>
+      </div>
+    </div>
+    <div class="grid">{list.map((m) => <div class="new-item" data-pub={m.publishedAt}><MatchCard match={m} /></div>)}</div>
+  </section>
+</Layout>
