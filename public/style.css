@@ -59,7 +59,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 12px 32px; }
 .section-title.sub { margin-top: 20px; color: var(--text-2); }
 .comp-name { color: var(--text-2); font-weight: 500; }
 .comp-section + .comp-section { margin-top: 24px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; align-items: start; }
 .team-part { margin-top: 18px; }
 .part-title { font-size: 16px; font-weight: 700; margin: 0 4px 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .team-part .section-title { margin: 0 4px; }
