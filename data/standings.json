@@ -34,7 +34,7 @@
      "code": "MCI",
      "title": "Manchester City FC",
      "qid": "Q50602",
-     "name": "マンチェスター・シティFC",
+     "name": "マンチェスター・シティ",
      "logo": "https://crests.football-data.org/65.png"
     },
     {
@@ -66,7 +66,7 @@
      "code": "LIV",
      "title": "Liverpool FC",
      "qid": "Q1130849",
-     "name": "リヴァプールFC",
+     "name": "リヴァプール",
      "logo": "https://crests.football-data.org/64.png"
     },
     {
@@ -82,7 +82,7 @@
      "code": "BRE",
      "title": "Brentford FC",
      "qid": "Q19571",
-     "name": "ブレントフォードFC",
+     "name": "ブレントフォード",
      "logo": "https://crests.football-data.org/402.png"
     },
     {
@@ -114,7 +114,7 @@
      "code": "LEE",
      "title": "Leeds United FC",
      "qid": "Q1128631",
-     "name": "リーズ・ユナイテッドAFC",
+     "name": "リーズ",
      "logo": "https://crests.football-data.org/341.png"
     },
     {
@@ -130,7 +130,7 @@
      "code": "CHE",
      "title": "Chelsea FC",
      "qid": "Q9616",
-     "name": "チェルシーFC",
+     "name": "チェルシー",
      "logo": "https://crests.football-data.org/61.png"
     },
     {
@@ -146,7 +146,7 @@
      "code": "AVL",
      "title": "Aston Villa FC",
      "qid": "Q18711",
-     "name": "アストン・ヴィラFC",
+     "name": "アストン・ヴィラ",
      "logo": "https://crests.football-data.org/58.png"
     },
     {
@@ -162,7 +162,7 @@
      "code": "NEW",
      "title": "Newcastle United FC",
      "qid": "Q18716",
-     "name": "ニューカッスル・ユナイテッドFC",
+     "name": "ニューカッスル",
      "logo": "https://crests.football-data.org/67.png"
     },
     {
@@ -178,7 +178,7 @@
      "code": "BOU",
      "title": "AFC Bournemouth",
      "qid": "Q19568",
-     "name": "AFCボーンマス",
+     "name": "ボーンマス",
      "logo": "https://crests.football-data.org/bournemouth.png"
     },
     {
@@ -210,7 +210,7 @@
      "code": "EVE",
      "title": "Everton FC",
      "qid": "Q5794",
-     "name": "エヴァートンFC",
+     "name": "エヴァートン",
      "logo": "https://crests.football-data.org/62.png"
     },
     {
@@ -226,7 +226,7 @@
      "code": "NOT",
      "title": "Nottingham Forest FC",
      "qid": "Q19490",
-     "name": "ノッティンガム・フォレストFC",
+     "name": "ノッティンガム・フォレスト",
      "logo": "https://crests.football-data.org/351.png"
     },
     {
@@ -242,7 +242,7 @@
      "code": "COV",
      "title": "Coventry City FC",
      "qid": "Q19580",
-     "name": "コヴェントリー・シティFC",
+     "name": "コヴェントリー",
      "logo": "https://crests.football-data.org/1076.png"
     },
     {
@@ -258,7 +258,7 @@
      "code": "FUL",
      "title": "Fulham FC",
      "qid": "Q18708",
-     "name": "フラムFC",
+     "name": "フラム",
      "logo": "https://crests.football-data.org/63.png"
     },
     {
@@ -290,7 +290,7 @@
      "code": "IPS",
      "title": "Ipswich Town FC",
      "qid": "Q9653",
-     "name": "イプスウィッチ・タウンFC",
+     "name": "イプスウィッチ",
      "logo": "https://crests.football-data.org/349.png"
     },
     {
@@ -345,7 +345,7 @@
      "code": "FCB",
      "title": "FC Barcelona",
      "qid": "Q7156",
-     "name": "FCバルセロナ",
+     "name": "バルセロナ",
      "logo": "https://crests.football-data.org/81.png"
     },
     {
@@ -409,7 +409,7 @@
      "code": "SEV",
      "title": "Sevilla FC",
      "qid": "Q10329",
-     "name": "セビージャFC",
+     "name": "セビージャ",
      "logo": "https://crests.football-data.org/559.png"
     },
     {
@@ -457,7 +457,7 @@
      "code": "VIL",
      "title": "Villarreal CF",
      "qid": "Q12297",
-     "name": "ビジャレアルCF",
+     "name": "ビジャレアル",
      "logo": "https://crests.football-data.org/94.png"
     },
     {
@@ -473,7 +473,7 @@
      "code": "ALA",
      "title": "Deportivo Alavés",
      "qid": "Q223620",
-     "name": "デポルティーボ・アラベス",
+     "name": "アラベス",
      "logo": "https://crests.football-data.org/263.png"
     },
     {
@@ -489,7 +489,7 @@
      "code": "SAN",
      "title": "Real Racing Club de Santander",
      "qid": "Q12236",
-     "name": "ラシン・サンタンデール",
+     "name": "ラシン・サンダンテール",
      "logo": "https://crests.football-data.org/5335.png"
     },
     {
@@ -553,7 +553,7 @@
      "code": "RAY",
      "title": "Rayo Vallecano de Madrid",
      "qid": "Q10300",
-     "name": "ラーヨ・バジェカーノ",
+     "name": "ラージョ・バジェカーノ",
      "logo": "https://crests.football-data.org/87.png"
     },
     {
@@ -569,7 +569,7 @@
      "code": "VAL",
      "title": "Valencia CF",
      "qid": "Q10333",
-     "name": "バレンシアCF",
+     "name": "バレンシア",
      "logo": "https://crests.football-data.org/95.png"
     },
     {
@@ -601,7 +601,7 @@
      "code": "LEV",
      "title": "Levante UD",
      "qid": "Q8823",
-     "name": "レバンテUD",
+     "name": "レバンテ",
      "logo": "https://crests.football-data.org/88.png"
     },
     {
@@ -617,7 +617,7 @@
      "code": "GET",
      "title": "Getafe CF",
      "qid": "Q8806",
-     "name": "ヘタフェCF",
+     "name": "ヘタフェ",
      "logo": "https://crests.football-data.org/82.png"
     },
     {
@@ -633,7 +633,7 @@
      "code": "ELC",
      "title": "Elche CF",
      "qid": "Q10512",
-     "name": "エルチェCF",
+     "name": "エルチェ",
      "logo": "https://crests.football-data.org/285.png"
     },
     {
@@ -649,7 +649,7 @@
      "code": "MAL",
      "title": "Málaga CF",
      "qid": "Q8857",
-     "name": "マラガCF",
+     "name": "マラガ",
      "logo": "https://crests.football-data.org/84.png"
     }
    ]
@@ -720,7 +720,7 @@
      "code": "FCB",
      "title": "FC Bayern München",
      "qid": "Q15789",
-     "name": "FCバイエルン・ミュンヘン",
+     "name": "バイエルン・ミュンヘン",
      "logo": "https://crests.football-data.org/5.png"
     },
     {
@@ -784,7 +784,7 @@
      "code": "ELV",
      "title": "SV 07 Elversberg",
      "qid": "Q692691",
-     "name": "SVエルフェアスベルク",
+     "name": "エルフェアスベルク",
      "logo": "https://crests.football-data.org/719.png"
     },
     {
@@ -800,7 +800,7 @@
      "code": "FCA",
      "title": "FC Augsburg",
      "qid": "Q15755",
-     "name": "FCアウクスブルク",
+     "name": "アウクスブルク",
      "logo": "https://crests.football-data.org/16.png"
     },
     {
@@ -832,7 +832,7 @@
      "code": "KOE",
      "title": "1. FC Köln",
      "qid": "Q104770",
-     "name": "1.FCケルン",
+     "name": "ケルン",
      "logo": "https://crests.football-data.org/1.png"
     },
     {
@@ -896,7 +896,7 @@
      "code": "SCP",
      "title": "SC Paderborn 07",
      "qid": "Q160532",
-     "name": "SCパーダーボルン07",
+     "name": "パーダーボルン",
      "logo": "https://crests.football-data.org/29.png"
     },
     {
@@ -912,7 +912,7 @@
      "code": "S04",
      "title": "FC Schalke 04",
      "qid": "Q32494",
-     "name": "シャルケ04",
+     "name": "シャルケ",
      "logo": "https://crests.football-data.org/6.png"
     },
     {
@@ -928,7 +928,7 @@
      "code": "UNB",
      "title": "1. FC Union Berlin",
      "qid": "Q141971",
-     "name": "1.FCウニオン・ベルリン",
+     "name": "ウニオン・ベルリン",
      "logo": "https://crests.football-data.org/28.png"
     },
     {
@@ -967,7 +967,7 @@
      "code": "LAZ",
      "title": "SS Lazio",
      "qid": "Q2609",
-     "name": "SSラツィオ",
+     "name": "ラツィオ",
      "logo": "https://crests.football-data.org/110.png"
     },
     {
@@ -1015,7 +1015,7 @@
      "code": "ROM",
      "title": "AS Roma",
      "qid": "Q2739",
-     "name": "ASローマ",
+     "name": "ローマ",
      "logo": "https://crests.football-data.org/100.png"
     },
     {
@@ -1031,7 +1031,7 @@
      "code": "COM",
      "title": "Como 1907",
      "qid": "Q1120838",
-     "name": "カルチョ・コモ",
+     "name": "コモ",
      "logo": "https://crests.football-data.org/7397.png"
     },
     {
@@ -1047,7 +1047,7 @@
      "code": "FRO",
      "title": "Frosinone Calcio",
      "qid": "Q845043",
-     "name": "フロジノーネ・カルチョ",
+     "name": "フロジノーネ",
      "logo": "https://crests.football-data.org/470.png"
     },
     {
@@ -1079,7 +1079,7 @@
      "code": "BOL",
      "title": "Bologna FC 1909",
      "qid": "Q1893",
-     "name": "ボローニャFC1909",
+     "name": "ボローニャ",
      "logo": "https://crests.football-data.org/103.png"
     },
     {
@@ -1111,7 +1111,7 @@
      "code": "NAP",
      "title": "SSC Napoli",
      "qid": "Q2641",
-     "name": "SSCナポリ",
+     "name": "ナポリ",
      "logo": "https://crests.football-data.org/113.png"
     },
     {
@@ -1143,7 +1143,7 @@
      "code": "CAG",
      "title": "Cagliari Calcio",
      "qid": "Q1900",
-     "name": "カリアリ・カルチョ",
+     "name": "カリアリ",
      "logo": "https://crests.football-data.org/104.png"
     },
     {
@@ -1159,7 +1159,7 @@
      "code": "TOR",
      "title": "Torino FC",
      "qid": "Q2768",
-     "name": "トリノFC",
+     "name": "トリノ",
      "logo": "https://crests.football-data.org/586.png"
     },
     {
@@ -1191,7 +1191,7 @@
      "code": "USL",
      "title": "US Lecce",
      "qid": "Q13391",
-     "name": "USレッチェ",
+     "name": "レッチェ",
      "logo": "https://crests.football-data.org/5890.png"
     },
     {
@@ -1207,7 +1207,7 @@
      "code": "FIO",
      "title": "ACF Fiorentina",
      "qid": "Q2052",
-     "name": "ACFフィオレンティーナ",
+     "name": "フィオレンティーナ",
      "logo": "https://crests.football-data.org/99.png"
     },
     {
@@ -1223,7 +1223,7 @@
      "code": "SAS",
      "title": "US Sassuolo Calcio",
      "qid": "Q8603",
-     "name": "USサッスオーロ・カルチョ",
+     "name": "サッスオーロ",
      "logo": "https://crests.football-data.org/471.png"
     },
     {
@@ -1239,7 +1239,7 @@
      "code": "PAR",
      "title": "Parma Calcio 1913",
      "qid": "Q2693",
-     "name": "パルマFC",
+     "name": "パルマ",
      "logo": "https://crests.football-data.org/112.png"
     },
     {
@@ -1255,7 +1255,7 @@
      "code": "VEN",
      "title": "Venezia FC",
      "qid": "Q501245",
-     "name": "ヴェネツィアFC",
+     "name": "ヴェネツィア",
      "logo": "https://crests.football-data.org/454.png"
     },
     {
@@ -1271,7 +1271,7 @@
      "code": "UDI",
      "title": "Udinese Calcio",
      "qid": "Q2798",
-     "name": "ウディネーゼ・カルチョ",
+     "name": "ウディネーゼ",
      "logo": "https://crests.football-data.org/115.png"
     }
    ]
@@ -1294,7 +1294,7 @@
      "code": "PSG",
      "title": "Paris Saint-Germain FC",
      "qid": "Q483020",
-     "name": "パリ・サンジェルマンFC",
+     "name": "パリ・サンジェルマン",
      "logo": "https://crests.football-data.org/524.png"
     },
     {
@@ -1406,7 +1406,7 @@
      "code": "FCL",
      "title": "FC Lorient",
      "qid": "Q48911",
-     "name": "FCロリアン",
+     "name": "ロリアン",
      "logo": "https://crests.football-data.org/525.png"
     },
     {
@@ -1454,7 +1454,7 @@
      "code": "NIC",
      "title": "OGC Nice",
      "qid": "Q185163",
-     "name": "OGCニース",
+     "name": "ニース",
      "logo": "https://crests.football-data.org/522.png"
     },
     {
@@ -1470,7 +1470,7 @@
      "code": "TOU",
      "title": "Toulouse FC",
      "qid": "Q19518",
-     "name": "トゥールーズFC",
+     "name": "トゥールーズ",
      "logo": "https://crests.football-data.org/511.png"
     },
     {
@@ -1486,7 +1486,7 @@
      "code": "LMF",
      "title": "Le Mans FC",
      "qid": "Q210864",
-     "name": "ル・マンFC",
+     "name": "ルマン",
      "logo": "https://crests.football-data.org/535.png"
     },
     {
@@ -1502,7 +1502,7 @@
      "code": "ETR",
      "title": "ES Troyes AC",
      "qid": "Q501693",
-     "name": "トロワAC",
+     "name": "トロワ",
      "logo": "https://crests.football-data.org/531.png"
     },
     {
@@ -1518,7 +1518,7 @@
      "code": "RC ",
      "title": "RC Strasbourg Alsace",
      "qid": "Q126334",
-     "name": "RCストラスブール",
+     "name": "ストラスブール",
      "logo": "https://crests.football-data.org/576.png"
     },
     {
@@ -1534,7 +1534,7 @@
      "code": "AJA",
      "title": "AJ Auxerre",
      "qid": "Q182876",
-     "name": "AJオセール",
+     "name": "オセール",
      "logo": "https://crests.football-data.org/519.png"
     },
     {
@@ -1550,7 +1550,7 @@
      "code": "ANG",
      "title": "Angers SCO",
      "qid": "Q845137",
-     "name": "アンジェSCO",
+     "name": "アンジェ",
      "logo": "https://crests.football-data.org/532.png"
     },
     {
@@ -1566,7 +1566,7 @@
      "code": "HAC",
      "title": "Le Havre AC",
      "qid": "Q328658",
-     "name": "ル・アーヴルAC",
+     "name": "ル・アーブル",
      "logo": "https://crests.football-data.org/533.png"
     }
    ]
@@ -1621,7 +1621,7 @@
      "code": "HEE",
      "title": "SC Heerenveen",
      "qid": "Q200321",
-     "name": "SCヘーレンフェーン",
+     "name": "ヘーレンフェーン",
      "logo": "https://crests.football-data.org/673.png"
     },
     {
@@ -1637,7 +1637,7 @@
      "code": "TWE",
      "title": "FC Twente '65",
      "qid": "Q19603",
-     "name": "FCトゥウェンテ",
+     "name": "トゥウェンテ",
      "logo": "https://crests.football-data.org/666.png"
     },
     {
@@ -1765,7 +1765,7 @@
      "code": "CAM",
      "title": "SC Cambuur-Leeuwarden",
      "qid": "Q875120",
-     "name": "SCカンブール・レーワルデン",
+     "name": "カンブール",
      "logo": "https://crests.football-data.org/1909.png"
     },
     {
@@ -1901,7 +1901,7 @@
      "pos": 2,
      "qid": "Q190916",
      "name": "クラブ・ブルッヘ",
-     "logo": "https://r2.thesportsdb.com/images/media/team/badge/3284wh1687872002.png/small"
+     "logo": "https://crests.football-data.org/851.png"
     },
     {
      "code": "CHA",
@@ -1916,7 +1916,7 @@
      "pts": 29,
      "pos": 3,
      "qid": "Q19585",
-     "name": "シャルルロワSC",
+     "name": "シャルルロワ",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/xai3my1774152125.png/small"
     },
     {
@@ -1932,7 +1932,7 @@
      "pts": 29,
      "pos": 4,
      "qid": "Q187528",
-     "name": "RSCアンデルレヒト",
+     "name": "アンデルレヒト",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/auindn1771129464.png/small"
     },
     {
@@ -1948,7 +1948,7 @@
      "pts": 28,
      "pos": 5,
      "qid": "Q18232",
-     "name": "KAAヘント",
+     "name": "ヘント",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/48e27o1750703124.png/small"
     },
     {
@@ -1996,8 +1996,8 @@
      "pts": 18,
      "pos": 8,
      "qid": "Q376635",
-     "name": "SVズルテ・ワレヘム",
-     "logo": null
+     "name": "ズルテ・ワレヘム",
+     "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/67/Zulte-Waregem_logo.svg/120px-Zulte-Waregem_logo.svg.png"
     },
     {
      "code": "LOM",
@@ -2012,7 +2012,7 @@
      "pts": 17,
      "pos": 9,
      "qid": "Q1668203",
-     "name": "ロンメルSK",
+     "name": "ロンメル",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/gj2c1v1658141968.png/small"
     },
     {
@@ -2028,7 +2028,7 @@
      "pts": 17,
      "pos": 10,
      "qid": "Q509170",
-     "name": "ワースラント＝ベフェレン",
+     "name": "ベフェレン",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/w40kf11657733729.png/small"
     },
     {
@@ -2044,8 +2044,8 @@
      "pts": 16,
      "pos": 11,
      "qid": "Q916199",
-     "name": "OHルーヴェン",
-     "logo": null
+     "name": "ルーヴェン",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/OH_LEUVEN.png/120px-OH_LEUVEN.png"
     },
     {
      "code": "CER",
@@ -2060,7 +2060,7 @@
      "pts": 15,
      "pos": 12,
      "qid": "Q364698",
-     "name": "サークル・ブルッヘ",
+     "name": "セルクル・ブルッヘ",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/0v6uv41656017321.png/small"
     },
     {
@@ -2093,7 +2093,7 @@
      "pos": 14,
      "qid": "Q138248",
      "name": "シント＝トロイデンVV",
-     "logo": null
+     "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/60/Sint-Truidense_VV_logo.svg/120px-Sint-Truidense_VV_logo.svg.png"
     },
     {
      "code": "ANT",
@@ -2124,7 +2124,7 @@
      "pts": 12,
      "pos": 16,
      "qid": "Q113000",
-     "name": "KVメヘレン",
+     "name": "メヘレン",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/sxsxpt1447618693.png/small"
     },
     {
@@ -2156,7 +2156,7 @@
      "pts": 6,
      "pos": 18,
      "qid": "Q618620",
-     "name": "KVコルトレイク",
+     "name": "コルトレイク",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/ssvvtu1447618084.png/small"
     }
    ]
@@ -2259,7 +2259,7 @@
      "pts": 31,
      "pos": 6,
      "qid": "Q854932",
-     "name": "横浜F・マリノス",
+     "name": "横浜Fマリノス",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/rgeshm1578240000.png/small"
     },
     {
@@ -2291,7 +2291,7 @@
      "pts": 26,
      "pos": 8,
      "qid": "Q595489",
-     "name": "ファジアーノ岡山FC",
+     "name": "ファジアーノ岡山",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/ts5p221590070816.png/small"
     },
     {
@@ -2323,7 +2323,7 @@
      "pts": 24,
      "pos": 10,
      "qid": "Q218883",
-     "name": "浦和レッドダイヤモンズ",
+     "name": "浦和レッズ",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/ce3lhk1578239741.png/small"
     },
     {
@@ -2371,7 +2371,7 @@
      "pts": 22,
      "pos": 13,
      "qid": "Q646204",
-     "name": "ジェフユナイテッド市原・千葉",
+     "name": "ジェフユナイテッド千葉",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/no15iq1590070851.png/small"
     },
     {
@@ -2388,7 +2388,7 @@
      "pos": 14,
      "qid": "Q823384",
      "name": "清水エスパルス",
-     "logo": null
+     "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/60/Shimizu_S-Pulse_logo.svg/120px-Shimizu_S-Pulse_logo.svg.png"
     },
     {
      "code": "MIH",
@@ -2451,7 +2451,7 @@
      "pts": 18,
      "pos": 18,
      "qid": "Q620499",
-     "name": "東京ヴェルディ1969",
+     "name": "東京ヴェルディ",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/9dqjaw1590071011.png/small"
     },
     {
@@ -2468,7 +2468,7 @@
      "pos": 19,
      "qid": "Q3029309",
      "name": "V・ファーレン長崎",
-     "logo": null
+     "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/e/e5/V-Varen_Nagasaki_logo.svg/120px-V-Varen_Nagasaki_logo.svg.png"
     },
     {
      "code": "AFU",
