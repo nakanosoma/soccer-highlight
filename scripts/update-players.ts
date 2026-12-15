@@ -31,7 +31,7 @@ function parseLink(s: string): Link | null {
   const kl = s.match(/\{\{仮リンク\|([^|}]+)\|([a-z-]+)\|([^|}]+)(?:\|label=([^|}]+))?[^}]*\}\}/);
   const wlAt = wl?.index ?? Infinity;
   const klAt = kl?.index ?? Infinity;
-  const strip = (x: string) => x.replace(/\s*\(.*?\)$/, '').trim();
+  const strip = (x: string) => x.replace(/\s*\(.*?\)$/, '').replace(/^:[a-z-]+:/, '').trim();
   if (wl && wlAt < klAt) return { title: wl[1].trim(), name: strip(wl[2] ?? wl[1]) };
   if (kl) return { title: kl[1].trim(), name: strip(kl[4] ?? kl[1]), foreign: { lang: kl[2], title: kl[3].trim() } };
   return null;
