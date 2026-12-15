@@ -9,18 +9,16 @@ export function getStaticPaths() {
 }
 const { team } = Astro.props;
 
-// 大会ごとにまとめ、リーグ戦とそれ以外（CL・EL・カップ戦・代表戦など）に分ける
+// 大会ごとにまとめる
 type M = (typeof team.matches)[number];
 const groups = new Map<string, M[]>();
 for (const m of team.matches) groups.set(m.competitionId, [...(groups.get(m.competitionId) ?? []), m]);
-const tabOrder = (id: string) => TABS.findIndex((t) => t.id === competitionById(id)?.tab);
+// 大会が判定できなかった試合（その他）も含め、試合のタブで並べる
+const tabOrder = (ms: M[]) => TABS.findIndex((t) => t.id === ms[0].tab);
+// 所属リーグ（リーグ戦）を一番上に、続いて CL・EL・ECL・代表戦…、「その他」は一番下（タブの並び順）
 const sorted = [...groups.entries()]
   .map(([id, ms]) => ({ id, name: ms[0].competitionName, matches: ms, league: competitionById(id)?.type === 'league' }))
-  .sort((a, b) => tabOrder(a.id) - tabOrder(b.id));
-const parts = [
-  { title: 'リーグ戦', groups: sorted.filter((g) => g.league) },
-  { title: 'リーグ戦以外', groups: sorted.filter((g) => !g.league) },
-].filter((p) => p.groups.length);
+  .sort((a, b) => Number(b.league) - Number(a.league) || tabOrder(a.matches) - tabOrder(b.matches) || Number(a.id === 'other') - Number(b.id === 'other'));
 ---
 <Layout title={`${team.name} のハイライト`}>
   <section class="team-page">
@@ -35,29 +33,24 @@ const parts = [
       </div>
     </header>
     {team.matches.length === 0 && <p class="empty">まだハイライトがありません。</p>}
-    {parts.map((p) => (
+    {sorted.map((g) => (
       <section class="team-part">
-        <h2 class="part-title">{p.title}</h2>
-        {p.groups.map((g) => (
-          <>
-            <div class="group-head">
-              <h3 class="section-title">{g.name}<span class="count">{g.matches.length}試合</span></h3>
-              {g.matches.length > 1 && (
-                <div class="seg seg-sm" role="group" aria-label={`${g.name}の並び順`}>
-                  <button type="button" class="seg-on" data-action="sort" data-sort="new" aria-pressed="true">新着順</button>
-                  <button type="button" data-action="sort" data-sort="round" aria-pressed="false">節順</button>
-                </div>
-              )}
+        <div class="group-head">
+          <h2 class="section-title">{g.name}<span class="count">{g.matches.length}試合</span></h2>
+          {g.matches.length > 1 && (
+            <div class="seg seg-sm" role="group" aria-label={`${g.name}の並び順`}>
+              <button type="button" class="seg-on" data-action="sort" data-sort="new" aria-pressed="true">新着順</button>
+              <button type="button" data-action="sort" data-sort="round" aria-pressed="false">節順</button>
             </div>
-            <div class="grid sortable">
-              {g.matches.map((m) => (
-                <div class="sort-item" data-new={m.publishedAt} data-round={`${m.season}|${String(m.round.order + 100000).padStart(7, '0')}|${m.publishedAt}`}>
-                  <MatchCard match={m} />
-                </div>
-              ))}
+          )}
+        </div>
+        <div class="grid sortable">
+          {g.matches.map((m) => (
+            <div class="sort-item" data-new={m.publishedAt} data-round={`${m.season}|${String(m.round.order + 100000).padStart(7, '0')}|${m.publishedAt}`}>
+              <MatchCard match={m} />
             </div>
-          </>
-        ))}
+          ))}
+        </div>
       </section>
     ))}
   </section>
