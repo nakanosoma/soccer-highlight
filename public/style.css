@@ -210,7 +210,11 @@ a.team:hover .team-name { color: var(--accent); }
 .watched-badge::before { content: '✓ '; color: var(--accent); }
 .card.watched .watched-badge { display: inline-block; }
 .card.watched .thumb-img { opacity: .35; filter: grayscale(.6); }
-.card.watched .btn-play { color: var(--text-2); }
+.card.watched .btn-play { color: var(--text-3); background: transparent; border-color: var(--border); }
+.card.watched .play-icon { opacity: .45; }
+/* 視聴済みでもマウスを乗せたら通常の明るさに戻す */
+.card.watched .thumb-cover:hover .play-icon { opacity: 1; }
+.card.watched .btn-play:hover { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .alts { margin: 0; font-size: 11px; color: var(--text-3); }
 .alts a { color: var(--text-2); }
 .alts a:hover { color: var(--accent); }
