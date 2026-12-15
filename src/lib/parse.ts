@@ -43,18 +43,21 @@ function cleanTeam(s: string, side: 'home' | 'away'): string {
 }
 
 function findMatchup(segments: string[]): { index: number; home: string; away: string } | null {
+  const found: { index: number; home: string; away: string }[] = [];
   for (let i = 0; i < segments.length; i++) {
-    const seg = segments[i];
-    const m = seg.split(MATCH_SEP);
+    const m = segments[i].split(MATCH_SEP);
     if (m.length !== 2) continue;
     const home = cleanTeam(m[0], 'home');
     const away = cleanTeam(m[1], 'away');
     if (!home || !away) continue;
     if (home.length > 24 || away.length > 24) continue;
     if (/ハイライト/.test(home) || /ハイライト/.test(away)) continue;
-    return { index: i, home, away };
+    // 見出しの「田中碧 vs 前田大然 日本人対決が実現」のような文は対戦カードではない
+    if (/[がをにで]|対決|実現|出場|ゴール|[！!]/.test(home + away)) continue;
+    found.push({ index: i, home, away });
   }
-  return null;
+  // 複数あれば「ハイライト」の直前にあるものを優先
+  return found.find((f) => /ハイライト/.test(segments[f.index + 1] ?? '')) ?? found[0] ?? null;
 }
 
 export function parseKind(title: string): HighlightKind {

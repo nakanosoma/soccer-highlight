@@ -1,11 +1,39 @@
 {
  "names": {
+  "1.FSVマインツ05": {
+   "qid": "Q105254",
+   "label": "1.FSVマインツ05",
+   "en": "1. FSV Mainz 05",
+   "logo": "https://crests.football-data.org/15.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "A・マドリード": {
+   "qid": "Q2975407",
+   "label": "A・マドリードC",
+   "en": "Atlético Madrid C",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "ACミラン": {
    "qid": "Q1543",
    "label": "ACミラン",
    "en": "AC Milan",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/31vu4p1705226276.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ADOデン・ハーグ": {
+   "qid": "Q24904",
+   "label": "ADOデン・ハーグ",
+   "en": "ADO Den Haag",
+   "logo": "https://crests.football-data.org/680.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "AEKアテネ": {
+   "qid": "Q201584",
+   "label": "AEKアテネFC",
+   "en": "AEK Athens F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "AFCアヤックス": {
    "qid": "Q81888",
@@ -14,11 +42,149 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/zg9tii1755495289.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "ASモナコ": {
+   "qid": "Q180305",
+   "label": "ASモナコ",
+   "en": "AS Monaco FC",
+   "logo": "https://crests.football-data.org/548.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ASローマ": {
+   "qid": "Q2739",
+   "label": "ASローマ",
+   "en": "AS Roma",
+   "logo": "https://crests.football-data.org/100.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "AZアルクマール": {
+   "qid": "Q191264",
+   "label": "AZアルクマール",
+   "en": "AZ Alkmaar",
+   "logo": "https://crests.football-data.org/682.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "CSKAソフィア": {
+   "qid": "Q136433",
+   "label": "PFC CSKAソフィア",
+   "en": "PFC CSKA Sofia",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "FCアウクスブルク": {
+   "qid": "Q15755",
+   "label": "FCアウクスブルク",
+   "en": "FC Augsburg",
+   "logo": "https://crests.football-data.org/16.png",
+   "checkedAt": "2026-12-15T04:27:39.622Z"
+  },
+  "FCトゥウェンテ": {
+   "qid": "Q19603",
+   "label": "FCトゥウェンテ",
+   "en": "FC Twente",
+   "logo": "https://crests.football-data.org/666.png",
+   "checkedAt": "2026-12-15T04:27:39.622Z"
+  },
+  "FCポルト": {
+   "qid": "Q128446",
+   "label": "FCポルト",
+   "en": "FC Porto",
+   "logo": "https://crests.football-data.org/503.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "FC東京": {
+   "qid": "Q856619",
+   "label": "FC東京",
+   "en": "FC Tokyo",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "FC町田ゼルビア": {
+   "qid": "Q1366905",
+   "label": "FC町田ゼルビア",
+   "en": "FC Machida Zelvia",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "KRCヘンク": {
+   "qid": "Q216032",
+   "label": "KRCヘンク",
+   "en": "K.R.C. Genk",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "KVCウェステルロー": {
+   "qid": "Q849544",
+   "label": "KVCウェステルロー",
+   "en": "K.V.C. Westerlo",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "Kリーグ選抜": {
+   "qid": null,
+   "label": "Kリーグ選抜",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "LASK": {
+   "qid": "Q392310",
+   "label": "LASKリンツ",
+   "en": "LASK Linz",
+   "logo": "https://crests.football-data.org/2016.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "LOSCリール": {
+   "qid": "Q19516",
+   "label": "LOSCリール",
+   "en": "Lille OSC",
+   "logo": "https://crests.football-data.org/521.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "N:アメリカ": {
+   "qid": null,
+   "label": "アメリカ",
+   "logo": "https://flagcdn.com/us.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
   "N:イタリア": {
    "qid": null,
    "label": "イタリア",
    "logo": "https://flagcdn.com/it.svg",
    "checkedAt": "2026-12-15T03:13:50.143Z"
+  },
+  "N:ウルグアイ": {
+   "qid": null,
+   "label": "ウルグアイ",
+   "logo": "https://flagcdn.com/uy.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:エクアドル": {
+   "qid": null,
+   "label": "エクアドル",
+   "logo": "https://flagcdn.com/ec.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:ガーナ": {
+   "qid": null,
+   "label": "ガーナ",
+   "logo": "https://flagcdn.com/gh.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:ケニア": {
+   "qid": null,
+   "label": "ケニア",
+   "logo": "https://flagcdn.com/ke.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:コロンビア": {
+   "qid": null,
+   "label": "コロンビア",
+   "logo": "https://flagcdn.com/co.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:ザンビア": {
+   "qid": null,
+   "label": "ザンビア",
+   "logo": "https://flagcdn.com/zm.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
   },
   "N:スペイン": {
    "qid": null,
@@ -32,11 +198,289 @@
    "logo": "https://flagcdn.com/sn.svg",
    "checkedAt": "2026-12-15T03:13:50.143Z"
   },
+  "N:セルビア": {
+   "qid": null,
+   "label": "セルビア",
+   "logo": "https://flagcdn.com/rs.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:ナイジェリア": {
+   "qid": null,
+   "label": "ナイジェリア",
+   "logo": "https://flagcdn.com/ng.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:ニュージーランド": {
+   "qid": null,
+   "label": "ニュージーランド",
+   "logo": "https://flagcdn.com/nz.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:パラグアイ": {
+   "qid": null,
+   "label": "パラグアイ",
+   "logo": "https://flagcdn.com/py.svg",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "N:フライブルク": {
+   "qid": null,
+   "label": "フライブルク",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:ブラジル": {
+   "qid": null,
+   "label": "ブラジル",
+   "logo": "https://flagcdn.com/br.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:フランクフルト": {
+   "qid": null,
+   "label": "フランクフルト",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
   "N:フランス": {
    "qid": null,
    "label": "フランス",
    "logo": "https://flagcdn.com/fr.svg",
    "checkedAt": "2026-12-15T03:13:50.143Z"
+  },
+  "N:ベネズエラ": {
+   "qid": null,
+   "label": "ベネズエラ",
+   "logo": "https://flagcdn.com/ve.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:ホンジュラス": {
+   "qid": null,
+   "label": "ホンジュラス",
+   "logo": "https://flagcdn.com/hn.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:北朝鮮": {
+   "qid": null,
+   "label": "北朝鮮",
+   "logo": "https://flagcdn.com/kp.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:日本": {
+   "qid": null,
+   "label": "日本",
+   "logo": "https://flagcdn.com/jp.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "N:韓国": {
+   "qid": null,
+   "label": "韓国",
+   "logo": "https://flagcdn.com/kr.svg",
+   "checkedAt": "2026-12-15T04:19:56.130Z"
+  },
+  "NECナイメヘン": {
+   "qid": "Q318348",
+   "label": "NECナイメヘン",
+   "en": "N.E.C.",
+   "logo": "https://crests.football-data.org/1915.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "PECズヴォレ": {
+   "qid": "Q269151",
+   "label": "PECズヴォレ",
+   "en": "PEC Zwolle",
+   "logo": "https://crests.football-data.org/684.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "PRKスヴァイリエン": {
+   "qid": null,
+   "label": "PRKスヴァイリエン",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "PSVアイントホーフェン": {
+   "qid": "Q11938",
+   "label": "PSVアイントホーフェン",
+   "en": "PSV Eindhoven",
+   "logo": "https://crests.football-data.org/674.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "PSVアインホーフェン": {
+   "qid": null,
+   "label": "PSVアインホーフェン",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "R・マドリード": {
+   "qid": null,
+   "label": "R・マドリード",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "RAALラ・ルヴィエール": {
+   "qid": "Q536651",
+   "label": "RAALラ・ルヴィエール",
+   "en": "RAAL La Louvière",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:39.622Z"
+  },
+  "RBライプツィヒ": {
+   "qid": "Q702455",
+   "label": "RBライプツィヒ",
+   "en": "RB Leipzig",
+   "logo": "https://crests.football-data.org/721.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "RCランス": {
+   "qid": "Q191843",
+   "label": "RCランス",
+   "en": "R.C. Lens",
+   "logo": "https://crests.football-data.org/546.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "SLベンフィカ": {
+   "qid": "Q131499",
+   "label": "SLベンフィカ",
+   "en": "S.L. Benfica",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "TSG1899ホッフェンハイム": {
+   "qid": "Q22707",
+   "label": "TSG1899ホッフェンハイム",
+   "en": "TSG 1899 Hoffenheim",
+   "logo": "https://crests.football-data.org/2.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "V・ファーレン長崎": {
+   "qid": "Q3029309",
+   "label": "V・ファーレン長崎",
+   "en": "V-Varen Nagasaki",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "VfBシュトゥットガルト": {
+   "qid": "Q4512",
+   "label": "VfBシュトゥットガルト",
+   "en": "VfB Stuttgart",
+   "logo": "https://crests.football-data.org/10.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:R・マドリード": {
+   "qid": null,
+   "label": "R・マドリード",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:SLベンフィカ": {
+   "qid": "Q60011070",
+   "label": "SLベンフィカ",
+   "en": "S.L. Benfica (women)",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:アーセナル": {
+   "qid": "Q1775265",
+   "label": "アーセナル・ウィメンFC",
+   "en": "Arsenal W.F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:インテル・ミラノ": {
+   "qid": "Q3626866",
+   "label": "インテル・ミラノ ウィメン",
+   "en": "Inter Women",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:エヴァートン": {
+   "qid": "Q3061505",
+   "label": "エヴァートンFC",
+   "en": "Everton F.C. Women",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:オーストリア・ウィーン": {
+   "qid": null,
+   "label": "オーストリア・ウィーン",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:チェルシー": {
+   "qid": "Q2422811",
+   "label": "チェルシーFCウィメン",
+   "en": "Chelsea F.C. Women",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:トッテナム": {
+   "qid": "Q14641974",
+   "label": "トッテナム・ホットスパーFCウィメン",
+   "en": "Tottenham Hotspur F.C. Women",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:バーミンガム": {
+   "qid": "Q847113",
+   "label": "バーミンガム・シティLFC",
+   "en": "Birmingham City W.F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:バイエルン・ミュンヘン": {
+   "qid": null,
+   "label": "バイエルン・ミュンヘン",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:パリ・サンジェルマン": {
+   "qid": "Q3365295",
+   "label": "パリ・サンジェルマンFC (女子)",
+   "en": "Paris Saint-Germain Féminine",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:パリFC": {
+   "qid": "Q48834322",
+   "label": "パリFC",
+   "en": "Paris FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:バルセロナ": {
+   "qid": null,
+   "label": "バルセロナ",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:ブライトン": {
+   "qid": "Q4967588",
+   "label": "ブライトン・アンド・ホーヴ・アルビオンWFC",
+   "en": "Brighton & Hove Albion W.F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:ヘッケン": {
+   "qid": null,
+   "label": "ヘッケン",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:マンチェスター・シティ": {
+   "qid": "Q3844288",
+   "label": "マンチェスター・シティWFC",
+   "en": "Manchester City W.F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:マンチェスター・ユナイテッド": {
+   "qid": "Q54818167",
+   "label": "マンチェスター・ユナイテッドWFC",
+   "en": "Manchester United W.F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:リヴァプール": {
+   "qid": "Q588085",
+   "label": "リヴァプールFCウィメン",
+   "en": "Liverpool F.C. Women",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "W:ロンドン・シティ・ライオネセズ": {
+   "qid": null,
+   "label": "ロンドン・シティ・ライオネセズ",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "アーセナル": {
    "qid": "Q9617",
@@ -45,12 +489,102 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "アイントラハト・フランクフルト": {
+   "qid": "Q38245",
+   "label": "アイントラハト・フランクフルト",
+   "en": "Eintracht Frankfurt",
+   "logo": "https://crests.football-data.org/19.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アウクスブルク": {
+   "qid": "Q15755",
+   "label": "FCアウクスブルク",
+   "en": "FC Augsburg",
+   "logo": "https://crests.football-data.org/16.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アウクスブルグ": {
+   "qid": null,
+   "label": "アウクスブルグ",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アストン・ヴィラ": {
+   "qid": "Q18711",
+   "label": "アストン・ヴィラFC",
+   "en": "Aston Villa F.C.",
+   "logo": "https://crests.football-data.org/58.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アスレティック・ビルバオ": {
+   "qid": "Q8687",
+   "label": "アスレティック・ビルバオ",
+   "en": "Athletic Club",
+   "logo": "https://crests.football-data.org/77.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "アタランタ": {
    "qid": "Q1886",
    "label": "アタランタBC",
    "en": "Atalanta BC",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/qix5ku1780561327.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "アトレティコ・デ・マドリー": {
+   "qid": null,
+   "label": "アトレティコ・デ・マドリー",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アトレティコ・マドリード": {
+   "qid": "Q8701",
+   "label": "アトレティコ・マドリード",
+   "en": "Atlético Madrid",
+   "logo": "https://crests.football-data.org/78.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アトレティック・クルブ": {
+   "qid": null,
+   "label": "アトレティック・クルブ",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アビスパ福岡": {
+   "qid": "Q791164",
+   "label": "アビスパ福岡",
+   "en": "Avispa Fukuoka",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アラベス": {
+   "qid": "Q223620",
+   "label": "デポルティーボ・アラベス",
+   "en": "Deportivo Alavés",
+   "logo": "https://crests.football-data.org/263.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アル・ウラー": {
+   "qid": null,
+   "label": "アル・ウラー",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アンジェ": {
+   "qid": "Q845137",
+   "label": "アンジェSCO",
+   "en": "Angers SCO",
+   "logo": "https://crests.football-data.org/532.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "アンデルレヒト": {
+   "qid": "Q187528",
+   "label": "RSCアンデルレヒト",
+   "en": "R.S.C. Anderlecht",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "イプスウィッチ": {
+   "qid": "Q9653",
+   "label": "イプスウィッチ・タウンFC",
+   "en": "Ipswich Town F.C.",
+   "logo": "https://crests.football-data.org/349.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "インテル・ミラノ": {
    "qid": "Q631",
@@ -59,12 +593,94 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/ryhu6d1617113103.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "ヴァイキング": {
+   "qid": "Q211177",
+   "label": "バイキングFK",
+   "en": "Viking FK",
+   "logo": "https://crests.football-data.org/5720.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ヴィッセル神戸": {
+   "qid": "Q844271",
+   "label": "ヴィッセル神戸",
+   "en": "Vissel Kobe",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ヴィレムII": {
+   "qid": "Q332664",
+   "label": "ヴィレムII",
+   "en": "Willem II",
+   "logo": "https://crests.football-data.org/672.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ヴェネツィア": {
+   "qid": "Q501245",
+   "label": "ヴェネツィアFC",
+   "en": "Venezia F.C.",
+   "logo": "https://crests.football-data.org/454.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ヴェルダー・ブレーメン": {
+   "qid": "Q51976",
+   "label": "ヴェルダー・ブレーメン",
+   "en": "SV Werder Bremen",
+   "logo": "https://crests.football-data.org/12.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ウディネーゼ": {
+   "qid": "Q2798",
+   "label": "ウディネーゼ・カルチョ",
+   "en": "Udinese Calcio",
+   "logo": "https://crests.football-data.org/115.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ウニヴェルシタテア・クラヨヴァ": {
+   "qid": null,
+   "label": "ウニヴェルシタテア・クラヨヴァ",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ウニオン": {
+   "qid": "Q211401",
+   "label": "UDレイリア",
+   "en": "U.D. Leiria",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ウニオン・ベルリン": {
+   "qid": "Q141971",
+   "label": "1.FCウニオン・ベルリン",
+   "en": "1. FC Union Berlin",
+   "logo": "https://crests.football-data.org/28.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "エヴァートン": {
+   "qid": "Q5794",
+   "label": "エヴァートンFC",
+   "en": "Everton F.C.",
+   "logo": "https://crests.football-data.org/62.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "エスパニョール": {
    "qid": "Q8780",
    "label": "RCDエスパニョール",
    "en": "RCD Espanyol de Barcelona",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/5t6uwc1681703155.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "エルチェ": {
+   "qid": "Q10512",
+   "label": "エルチェCF",
+   "en": "Elche CF",
+   "logo": "https://crests.football-data.org/285.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "エルフェアスベルク": {
+   "qid": "Q692691",
+   "label": "SVエルフェアスベルク",
+   "en": "SV Elversberg",
+   "logo": "https://crests.football-data.org/719.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "オサスナ": {
    "qid": "Q10286",
@@ -73,12 +689,75 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/rvspvt1473502960.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "オセール": {
+   "qid": "Q182876",
+   "label": "AJオセール",
+   "en": "AJ Auxerre",
+   "logo": "https://crests.football-data.org/519.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "オモニア": {
+   "qid": "Q240783",
+   "label": "オモニア・ニコシア",
+   "en": "AC Omonia",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "オリンピアコス": {
+   "qid": "Q19628",
+   "label": "オリンピアコスFC",
+   "en": "Olympiacos F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "オリンピック・マルセイユ": {
+   "qid": "Q132885",
+   "label": "オリンピック・マルセイユ",
+   "en": "Olympique de Marseille",
+   "logo": "https://crests.football-data.org/516.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "オリンピック・リヨン": {
    "qid": "Q704",
    "label": "オリンピック・リヨン",
    "en": "Olympique Lyonnais",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/blk9771656932845.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ガラタサライ": {
+   "qid": "Q495299",
+   "label": "ガラタサライSK",
+   "en": "Galatasaray S.K.",
+   "logo": "https://crests.football-data.org/610.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "カリアリ": {
+   "qid": "Q1900",
+   "label": "カリアリ・カルチョ",
+   "en": "Cagliari Calcio",
+   "logo": "https://crests.football-data.org/104.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ガンバ大阪": {
+   "qid": "Q738423",
+   "label": "ガンバ大阪",
+   "en": "Gamba Osaka",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "カンブール": {
+   "qid": "Q875120",
+   "label": "SCカンブール・レーワルデン",
+   "en": "SC Cambuur",
+   "logo": "https://crests.football-data.org/1909.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "クラブ・ブルッヘ": {
+   "qid": "Q190916",
+   "label": "クラブ・ブルッヘ",
+   "en": "Club Brugge K.V.",
+   "logo": "https://crests.football-data.org/851.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "クリスタル・パレス": {
    "qid": "Q19467",
@@ -87,12 +766,89 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/ia6i3m1656014992.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "ケルン": {
+   "qid": "Q104770",
+   "label": "1.FCケルン",
+   "en": "1. FC Köln",
+   "logo": "https://crests.football-data.org/1.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ゴー・アヘッド・イーグルス": {
+   "qid": "Q749589",
+   "label": "ゴー・アヘッド・イーグルス",
+   "en": "Go Ahead Eagles",
+   "logo": "https://crests.football-data.org/718.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "コヴェントリー": {
+   "qid": "Q19580",
+   "label": "コヴェントリー・シティFC",
+   "en": "Coventry City F.C.",
+   "logo": "https://crests.football-data.org/1076.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "コペンハーゲン": {
+   "qid": "Q188430",
+   "label": "FCコペンハーゲン",
+   "en": "F.C. Copenhagen",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "コモ": {
+   "qid": "Q1120838",
+   "label": "カルチョ・コモ",
+   "en": "Como 1907",
+   "logo": "https://crests.football-data.org/7397.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "コルトレイク": {
+   "qid": "Q618620",
+   "label": "KVコルトレイク",
+   "en": "K.V. Kortrijk",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "コンアン・ハノイ": {
+   "qid": "Q116196832",
+   "label": "コンアン・ハノイFC",
+   "en": "Cong An Ha Noi FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "サッスオーロ": {
+   "qid": "Q8603",
+   "label": "USサッスオーロ・カルチョ",
+   "en": "US Sassuolo Calcio",
+   "logo": "https://crests.football-data.org/471.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "サバー": {
+   "qid": "Q613931",
+   "label": "サバー・ゴムFC",
+   "en": "Saba Qom F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ザルツブルク": {
+   "qid": "Q994811",
+   "label": "レッドブル・ザルツブルク",
+   "en": "FC Red Bull Salzburg",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "サンダーランド": {
    "qid": "Q18739",
    "label": "サンダーランドAFC",
    "en": "Sunderland A.F.C.",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/tprtus1448813498.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "サンフレッチェ広島": {
+   "qid": "Q630279",
+   "label": "サンフレッチェ広島",
+   "en": "Sanfrecce Hiroshima",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "ジェノア": {
    "qid": "Q2074",
@@ -101,12 +857,124 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/52s8dn1655553600.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "ジェフユナイテッド千葉": {
+   "qid": "Q646204",
+   "label": "ジェフユナイテッド市原・千葉",
+   "en": "JEF United Chiba",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "シャフタール・ドネツク": {
+   "qid": "Q172969",
+   "label": "FCシャフタール・ドネツク",
+   "en": "FC Shakhtar Donetsk",
+   "logo": "https://crests.football-data.org/1887.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "シャルケ": {
+   "qid": "Q32494",
+   "label": "シャルケ04",
+   "en": "Schalke 04",
+   "logo": "https://crests.football-data.org/6.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "シャルルロワ": {
+   "qid": "Q19585",
+   "label": "シャルルロワSC",
+   "en": "Royal Charleroi S.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ジョホール": {
+   "qid": "Q72521",
+   "label": "ジョホール・ダルル・タクジムFC",
+   "en": "Johor Darul Ta'zim F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ジローナ": {
+   "qid": "Q11945",
+   "label": "ジローナFC",
+   "en": "Girona FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "シント＝トロイデンVV": {
    "qid": "Q138248",
    "label": "シント＝トロイデンVV",
    "en": "Sint-Truidense V.V.",
    "logo": null,
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "スタッド・レンヌ": {
+   "qid": "Q19509",
+   "label": "スタッド・レンヌ",
+   "en": "Stade Rennais F.C.",
+   "logo": "https://crests.football-data.org/529.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "スタンダール・リエージュ": {
+   "qid": "Q190561",
+   "label": "スタンダール・リエージュ",
+   "en": "Standard Liège",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ストラスブール": {
+   "qid": "Q126334",
+   "label": "RCストラスブール",
+   "en": "RC Strasbourg Alsace",
+   "logo": "https://crests.football-data.org/576.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "スパルタ・ロッテルダム": {
+   "qid": "Q209895",
+   "label": "スパルタ・ロッテルダム",
+   "en": "Sparta Rotterdam",
+   "logo": "https://crests.football-data.org/6806.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "スポルティングCP": {
+   "qid": "Q75729",
+   "label": "スポルティング・クルーベ・デ・ポルトゥガル",
+   "en": "Sporting CP",
+   "logo": "https://crests.football-data.org/498.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "スラヴィア・プラハ": {
+   "qid": "Q194393",
+   "label": "SKスラヴィア・プラハ",
+   "en": "SK Slavia Prague",
+   "logo": "https://crests.football-data.org/930.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ズルテ・ワレヘム": {
+   "qid": "Q376635",
+   "label": "SVズルテ・ワレヘム",
+   "en": "S.V. Zulte Waregem",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "スロヴァン・ブラチスラヴァ": {
+   "qid": "Q192253",
+   "label": "ŠKスロヴァン・ブラチスラヴァ",
+   "en": "ŠK Slovan Bratislava",
+   "logo": "https://crests.football-data.org/7509.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "セビージャ": {
+   "qid": "Q10329",
+   "label": "セビージャFC",
+   "en": "Sevilla FC",
+   "logo": "https://crests.football-data.org/559.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "セルクル・ブルッヘ": {
+   "qid": "Q364698",
+   "label": "サークル・ブルッヘ",
+   "en": "Cercle Brugge K.S.V.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "セルタ": {
    "qid": "Q8749",
@@ -115,6 +983,74 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/9ysns21734456007.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "セレッソ大阪": {
+   "qid": "Q855809",
+   "label": "セレッソ大阪",
+   "en": "Cerezo Osaka",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "タンピネス": {
+   "qid": "Q1536543",
+   "label": "タンピネス・ローバースFC",
+   "en": "Tampines Rovers FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "タンピネス・ローバーズ": {
+   "qid": "Q1536543",
+   "label": "タンピネス・ローバースFC",
+   "en": "Tampines Rovers FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "チェルシー": {
+   "qid": "Q9616",
+   "label": "チェルシーFC",
+   "en": "Chelsea F.C.",
+   "logo": "https://crests.football-data.org/61.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ツルヴェナ・ズヴェズダ": {
+   "qid": "Q173009",
+   "label": "レッドスター・ベオグラード",
+   "en": "FK Crvena zvezda",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "デポルティーボ・ラ・コルーニャ": {
+   "qid": "Q8760",
+   "label": "デポルティーボ・ラ・コルーニャ",
+   "en": "Deportivo de A Coruña",
+   "logo": "https://crests.football-data.org/560.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "テルスター": {
+   "qid": "Q1071713",
+   "label": "テルスター",
+   "en": "SC Telstar",
+   "logo": "https://crests.football-data.org/1912.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "トゥールーズ": {
+   "qid": "Q19518",
+   "label": "トゥールーズFC",
+   "en": "Toulouse FC",
+   "logo": "https://crests.football-data.org/511.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "トゥウェンテ": {
+   "qid": "Q19603",
+   "label": "FCトゥウェンテ",
+   "en": "FC Twente",
+   "logo": "https://crests.football-data.org/666.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "トゥエンテ": {
+   "qid": null,
+   "label": "トゥエンテ",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "トッテナム": {
    "qid": "Q18741",
    "label": "トッテナム・ホットスパーFC",
@@ -122,10 +1058,113 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/dfyfhl1604094109.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "トラブゾンスポル": {
+   "qid": "Q192641",
+   "label": "トラブゾンスポル・クラブ",
+   "en": "Trabzonspor",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "トリノ": {
+   "qid": "Q2768",
+   "label": "トリノFC",
+   "en": "Torino FC",
+   "logo": "https://crests.football-data.org/586.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "トレエンセ": {
    "qid": null,
    "label": "トレエンセ",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "トロワ": {
+   "qid": "Q501693",
+   "label": "トロワAC",
+   "en": "ES Troyes AC",
+   "logo": "https://crests.football-data.org/531.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ナポリ": {
+   "qid": "Q2641",
+   "label": "SSCナポリ",
+   "en": "SSC Napoli",
+   "logo": "https://crests.football-data.org/113.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ニース": {
+   "qid": "Q185163",
+   "label": "OGCニース",
+   "en": "OGC Nice",
+   "logo": "https://crests.football-data.org/522.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ニューカッスル": {
+   "qid": "Q18716",
+   "label": "ニューカッスル・ユナイテッドFC",
+   "en": "Newcastle United F.C.",
+   "logo": "https://crests.football-data.org/67.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ニューカッスル・ジェッツ": {
+   "qid": "Q732929",
+   "label": "ニューカッスル・ユナイテッド・ジェッツFC",
+   "en": "Newcastle Jets FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ノアシェラン": {
+   "qid": "Q210025",
+   "label": "FCノアシェラン",
+   "en": "FC Nordsjælland",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ノッティンガム・フォレスト": {
+   "qid": "Q19490",
+   "label": "ノッティンガム・フォレストFC",
+   "en": "Nottingham Forest F.C.",
+   "logo": "https://crests.football-data.org/351.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "パーダーボルン": {
+   "qid": "Q160532",
+   "label": "SCパーダーボルン07",
+   "en": "SC Paderborn 07",
+   "logo": "https://crests.football-data.org/29.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ハーツ": {
+   "qid": "Q202093",
+   "label": "ハート・オブ・ミドロシアンFC",
+   "en": "Heart of Midlothian F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "バーミンガム": {
+   "qid": "Q19444",
+   "label": "バーミンガム・シティFC",
+   "en": "Birmingham City F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "バイエル・レバークーゼン": {
+   "qid": "Q104761",
+   "label": "バイエル・レバークーゼン",
+   "en": "Bayer 04 Leverkusen",
+   "logo": "https://crests.football-data.org/3.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "バイエルン・ミュンへン": {
+   "qid": null,
+   "label": "バイエルン・ミュンへン",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "バイエルン・ミュンヘン": {
+   "qid": "Q15789",
+   "label": "FCバイエルン・ミュンヘン",
+   "en": "FC Bayern Munich",
+   "logo": "https://crests.football-data.org/5.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "パナシナイコス": {
    "qid": "Q4122219",
@@ -134,12 +1173,103 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/vtpwwt1448208397.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "パリ・サンジェルマン": {
+   "qid": "Q483020",
+   "label": "パリ・サンジェルマンFC",
+   "en": "Paris Saint-Germain FC",
+   "logo": "https://crests.football-data.org/524.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "パリFC": {
+   "qid": "Q1051013",
+   "label": "パリFC",
+   "en": "Paris FC",
+   "logo": "https://crests.football-data.org/1045.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "ハル・シティ": {
    "qid": "Q19477",
    "label": "ハル・シティAFC",
    "en": "Hull City A.F.C.",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/fbqqda1601726113.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "バルセロナ": {
+   "qid": "Q7156",
+   "label": "FCバルセロナ",
+   "en": "FC Barcelona",
+   "logo": "https://crests.football-data.org/81.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "パルマ": {
+   "qid": "Q2693",
+   "label": "パルマFC",
+   "en": "Parma Calcio 1913",
+   "logo": "https://crests.football-data.org/112.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "パレルモ": {
+   "qid": "Q2674",
+   "label": "パレルモFC",
+   "en": "Palermo F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "バレンシア": {
+   "qid": "Q10333",
+   "label": "バレンシアCF",
+   "en": "Valencia CF",
+   "logo": "https://crests.football-data.org/95.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ハンブルガーSV": {
+   "qid": "Q51974",
+   "label": "ハンブルガーSV",
+   "en": "Hamburger SV",
+   "logo": "https://crests.football-data.org/7.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ビジャレアル": {
+   "qid": "Q12297",
+   "label": "ビジャレアルCF",
+   "en": "Villarreal CF",
+   "logo": "https://crests.football-data.org/94.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ファジアーノ岡山": {
+   "qid": "Q595489",
+   "label": "ファジアーノ岡山FC",
+   "en": "Fagiano Okayama",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "フィオレンティーナ": {
+   "qid": "Q2052",
+   "label": "ACFフィオレンティーナ",
+   "en": "ACF Fiorentina",
+   "logo": "https://crests.football-data.org/99.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "フェイエノールト": {
+   "qid": "Q134241",
+   "label": "フェイエノールト",
+   "en": "Feyenoord Rotterdam",
+   "logo": "https://crests.football-data.org/675.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "フェネルバフチェ": {
+   "qid": "Q6601875",
+   "label": "フェネルバフチェSK",
+   "en": "Fenerbahçe Istanbul",
+   "logo": "https://crests.football-data.org/613.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "フェレンツヴァーロシュ": {
+   "qid": "Q208396",
+   "label": "フェレンツヴァーロシュTC",
+   "en": "Ferencvárosi TC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "ブライトン": {
    "qid": "Q19453",
@@ -155,6 +1285,102 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/urwtup1473453288.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "フラム": {
+   "qid": "Q18708",
+   "label": "フラムFC",
+   "en": "Fulham F.C.",
+   "logo": "https://crests.football-data.org/63.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ブリーラム": {
+   "qid": "Q252065",
+   "label": "ブリーラム・ユナイテッドFC",
+   "en": "Buriram United F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ブリーラム・ユナイテッド": {
+   "qid": "Q252065",
+   "label": "ブリーラム・ユナイテッドFC",
+   "en": "Buriram United F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ブレスト": {
+   "qid": "Q19612",
+   "label": "プレストン・ノースエンドFC",
+   "en": "Preston North End F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ブレントフォード": {
+   "qid": "Q19571",
+   "label": "ブレントフォードFC",
+   "en": "Brentford F.C.",
+   "logo": "https://crests.football-data.org/402.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "フロジノーネ": {
+   "qid": "Q845043",
+   "label": "フロジノーネ・カルチョ",
+   "en": "Frosinone Calcio",
+   "logo": "https://crests.football-data.org/470.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ヘーレンフェーン": {
+   "qid": "Q200321",
+   "label": "SCヘーレンフェーン",
+   "en": "SC Heerenveen",
+   "logo": "https://crests.football-data.org/673.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ベシクタシュ": {
+   "qid": "Q172567",
+   "label": "ベシクタシュJK",
+   "en": "Beşiktaş J.K.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ヘタフェ": {
+   "qid": "Q8806",
+   "label": "ヘタフェCF",
+   "en": "Getafe CF",
+   "logo": "https://crests.football-data.org/82.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ベフェレン": {
+   "qid": "Q509170",
+   "label": "ワースラント＝ベフェレン",
+   "en": "Sportkring Beveren",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ヘント": {
+   "qid": "Q18232",
+   "label": "KAAヘント",
+   "en": "KAA Gent",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ボードー/グリムト": {
+   "qid": null,
+   "label": "ボードー/グリムト",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ポートFC": {
+   "qid": "Q580378",
+   "label": "ポートFC",
+   "en": "Port F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ボーンマス": {
+   "qid": "Q19568",
+   "label": "AFCボーンマス",
+   "en": "AFC Bournemouth",
+   "logo": "https://crests.football-data.org/bournemouth.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "ボルシア・ドルトムント": {
    "qid": "Q41420",
    "label": "ボルシア・ドルトムント",
@@ -162,12 +1388,54 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/tqo8ge1716960353.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "ボルシア・メンヒェングラートバッハ": {
+   "qid": "Q101959",
+   "label": "ボルシア・メンヒェングラートバッハ",
+   "en": "Borussia Mönchengladbach",
+   "logo": "https://crests.football-data.org/18.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ボローニャ": {
+   "qid": "Q1893",
+   "label": "ボローニャFC1909",
+   "en": "Bologna F.C. 1909",
+   "logo": "https://crests.football-data.org/103.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "マラガ": {
+   "qid": "Q8857",
+   "label": "マラガCF",
+   "en": "Málaga CF",
+   "logo": "https://crests.football-data.org/84.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "マンチェスター・シティ": {
+   "qid": "Q50602",
+   "label": "マンチェスター・シティFC",
+   "en": "Manchester City F.C.",
+   "logo": "https://crests.football-data.org/65.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "マンチェスター・ユナイテッド": {
    "qid": "Q18656",
    "label": "マンチェスター・ユナイテッドFC",
    "en": "Manchester United F.C.",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ミッティラン": {
+   "qid": "Q618520",
+   "label": "FCミッティラン",
+   "en": "FC Midtjylland",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "メヘレン": {
+   "qid": "Q113000",
+   "label": "KVメヘレン",
+   "en": "KV Mechelen",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "モナコ": {
    "qid": "Q180305",
@@ -190,12 +1458,143 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/ucze1y1601404699.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "ヤブロネツ": {
+   "qid": "Q425599",
+   "label": "FKバウミト・ヤブロネツ",
+   "en": "FK Jablonec",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "ユヴェントス": {
    "qid": "Q1422",
    "label": "ユヴェントスFC",
    "en": "Juventus FC",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/uxf0gr1742983727.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ユニオン": {
+   "qid": "Q1340181",
+   "label": "ユニオン・ドゥアラ",
+   "en": "Union Douala",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ユニオン・サン・ジロワーズ": {
+   "qid": "Q196160",
+   "label": "ロイヤル・ユニオン・サン＝ジロワーズ",
+   "en": "Royale Union Saint-Gilloise",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/iwweio1771171723.png/small",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラ・ルヴィエール": {
+   "qid": null,
+   "label": "ラ・ルヴィエール",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラージョ・バジェカーノ": {
+   "qid": "Q10300",
+   "label": "ラーヨ・バジェカーノ",
+   "en": "Rayo Vallecano",
+   "logo": "https://crests.football-data.org/87.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラーチャブリー": {
+   "qid": "Q4352413",
+   "label": "ラーチャブリーFC",
+   "en": "Ratchaburi Mitr Phol F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラーチャブリーFC": {
+   "qid": "Q4352413",
+   "label": "ラーチャブリーFC",
+   "en": "Ratchaburi Mitr Phol F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラシン": {
+   "qid": "Q276533",
+   "label": "ラシン・クラブ",
+   "en": "Racing Club",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラシン・サンタンデール": {
+   "qid": "Q12236",
+   "label": "ラシン・サンタンデール",
+   "en": "Racing de Santander",
+   "logo": "https://crests.football-data.org/5335.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラシン・サンダンテール": {
+   "qid": "Q12236",
+   "label": "ラシン・サンタンデール",
+   "en": "Racing de Santander",
+   "logo": "https://crests.football-data.org/5335.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラツィオ": {
+   "qid": "Q2609",
+   "label": "SSラツィオ",
+   "en": "SS Lazio",
+   "logo": "https://crests.football-data.org/110.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "リーズ": {
+   "qid": "Q1128631",
+   "label": "リーズ・ユナイテッドAFC",
+   "en": "Leeds United F.C.",
+   "logo": "https://crests.football-data.org/341.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "リヴァプール": {
+   "qid": "Q1130849",
+   "label": "リヴァプールFC",
+   "en": "Liverpool F.C.",
+   "logo": "https://crests.football-data.org/64.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "リレストロム": {
+   "qid": "Q214374",
+   "label": "リールストロムSK",
+   "en": "Lillestrøm SK",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ル・アーヴルAC": {
+   "qid": "Q328658",
+   "label": "ル・アーヴルAC",
+   "en": "Le Havre AC",
+   "logo": "https://crests.football-data.org/533.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ル・アーブル": {
+   "qid": "Q328658",
+   "label": "ル・アーヴルAC",
+   "en": "Le Havre AC",
+   "logo": "https://crests.football-data.org/533.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ル・マン": {
+   "qid": "Q210864",
+   "label": "ル・マンFC",
+   "en": "Le Mans F.C.",
+   "logo": "https://crests.football-data.org/535.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ルーヴェン": {
+   "qid": "Q916199",
+   "label": "OHルーヴェン",
+   "en": "Oud-Heverlee Leuven",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ルマン": {
+   "qid": "Q210864",
+   "label": "ル・マンFC",
+   "en": "Le Mans F.C.",
+   "logo": "https://crests.football-data.org/535.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   },
   "レアル・ソシエダ": {
    "qid": "Q10315",
@@ -204,6 +1603,13 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/vptvpr1473502986.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "レアル・ベティス": {
+   "qid": "Q8723",
+   "label": "レアル・ベティス",
+   "en": "Real Betis Balompié",
+   "logo": "https://crests.football-data.org/90.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "レアル・マドリード": {
    "qid": "Q8682",
    "label": "レアル・マドリード",
@@ -211,12 +1617,193 @@
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
   },
+  "レッチェ": {
+   "qid": "Q13391",
+   "label": "USレッチェ",
+   "en": "US Lecce",
+   "logo": "https://crests.football-data.org/5890.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "レバンテ": {
+   "qid": "Q8823",
+   "label": "レバンテUD",
+   "en": "Levante UD",
+   "logo": "https://crests.football-data.org/88.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "レフ・ポズナン": {
+   "qid": "Q52942",
+   "label": "レフ・ポズナン",
+   "en": "Lech Poznań",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ローマ": {
+   "qid": "Q2739",
+   "label": "ASローマ",
+   "en": "AS Roma",
+   "logo": "https://crests.football-data.org/100.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ロイヤル・アントワープFC": {
+   "qid": "Q732002",
+   "label": "ロイヤル・アントワープFC",
+   "en": "Royal Antwerp F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
   "ロイヤル・ユニオン・サン＝ジロワーズ": {
    "qid": "Q196160",
    "label": "ロイヤル・ユニオン・サン＝ジロワーズ",
    "en": "Royale Union Saint-Gilloise",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/iwweio1771171723.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ロリアン": {
+   "qid": "Q48911",
+   "label": "FCロリアン",
+   "en": "F.C. Lorient",
+   "logo": "https://crests.football-data.org/525.png",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ロンメル": {
+   "qid": "Q1668203",
+   "label": "ロンメルSK",
+   "en": "Lommel SK",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "上海申花": {
+   "qid": "Q725367",
+   "label": "上海申花足球倶楽部",
+   "en": "Shanghai Shenhua F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "京都サンガF.C.": {
+   "qid": "Q1047535",
+   "label": "京都サンガF.C.",
+   "en": "Kyoto Sanga FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "全北": {
+   "qid": "Q483152",
+   "label": "全北現代モータース",
+   "en": "Jeonbuk Hyundai Motors FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "全北現代モータース": {
+   "qid": "Q483152",
+   "label": "全北現代モータース",
+   "en": "Jeonbuk Hyundai Motors FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "前田大然日本人対決が実現": {
+   "qid": null,
+   "label": "前田大然日本人対決が実現",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "名古屋グランパス": {
+   "qid": "Q249662",
+   "label": "名古屋グランパス",
+   "en": "Nagoya Grampus",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "坂元 日本人対決が実現": {
+   "qid": null,
+   "label": "坂元 日本人対決が実現",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "大田ハナ・シチズン": {
+   "qid": "Q484584",
+   "label": "大田ハナシチズン",
+   "en": "Daejeon Hana Citizen FC",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "川崎フロンターレ": {
+   "qid": "Q874016",
+   "label": "川崎フロンターレ",
+   "en": "Kawasaki Frontale",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "東京ヴェルディ": {
+   "qid": "Q620499",
+   "label": "東京ヴェルディ1969",
+   "en": "Tokyo Verdy",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "柏レイソル": {
+   "qid": "Q844931",
+   "label": "柏レイソル",
+   "en": "Kashiwa Reysol",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "横浜F・マリノス": {
+   "qid": "Q854932",
+   "label": "横浜F・マリノス",
+   "en": "Yokohama F. Marinos",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "横浜Fマリノス": {
+   "qid": "Q854932",
+   "label": "横浜F・マリノス",
+   "en": "Yokohama F. Marinos",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "水戸ホーリーホック": {
+   "qid": "Q1060184",
+   "label": "水戸ホーリーホック",
+   "en": "Mito HollyHock",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "浦和レッズ": {
+   "qid": "Q218883",
+   "label": "浦和レッドダイヤモンズ",
+   "en": "Urawa Red Diamonds",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "浦項スティーラーズ": {
+   "qid": "Q169985",
+   "label": "浦項スティーラース",
+   "en": "FC Pohang Steelers",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "清水エスパルス": {
+   "qid": "Q823384",
+   "label": "清水エスパルス",
+   "en": "Shimizu S-Pulse",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "田中": {
+   "qid": null,
+   "label": "田中",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "田中碧": {
+   "qid": null,
+   "label": "田中碧",
+   "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "鹿島アントラーズ": {
+   "qid": "Q16932",
+   "label": "鹿島アントラーズ",
+   "en": "Kashima Antlers",
+   "logo": null,
+   "checkedAt": "2026-12-15T04:27:08.279Z"
   }
  }
 }
