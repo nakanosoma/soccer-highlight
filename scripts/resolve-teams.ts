@@ -170,6 +170,7 @@ export async function resolveTeams(): Promise<{ changed: boolean; unresolved: st
   }
 
   // 2. Wikidata 検索
+  let searched = 0;
   for (const row of pending) {
     if (row[2]) continue;
     const [, t] = row;
@@ -177,7 +178,9 @@ export async function resolveTeams(): Promise<{ changed: boolean; unresolved: st
     const pick = t.women
       ? found.find((c) => WOMEN_EN.test(c.en ?? '') || /ウィメン|女子|レディース/.test(c.label))
       : found.find((c) => !WOMEN_EN.test(c.en ?? ''));
-    row[2] = pick ?? (await searchWikipedia(t.name, t.women)) ?? null;
+    // 1 チームの検索失敗で全体を止めない
+    row[2] = pick ?? (await searchWikipedia(t.name, t.women).catch(() => null)) ?? null;
+    if (++searched % 20 === 0) console.log(`[teams] 検索 ${searched} / ${pending.length}`);
     await sleep(300);
   }
 
@@ -193,7 +196,7 @@ export async function resolveTeams(): Promise<{ changed: boolean; unresolved: st
     const l = lab.get(c.qid);
     const en = l?.en ?? c.en;
     const prev = file.names[k];
-    const logo = (prev?.qid === c.qid && prev.logo) || crests.get(c.qid) || (en ? await findLogo(en, t.women) : null);
+    const logo = (prev?.qid === c.qid && prev.logo) || crests.get(c.qid) || (en ? await findLogo(en, t.women).catch(() => null) : null);
     file.names[k] = { qid: c.qid, label: l?.ja ?? c.label, en, logo, checkedAt } satisfies TeamEntry;
     console.log(`[teams] ${k} → ${l?.ja ?? c.label} (${c.qid}) ${logo ? 'ロゴあり' : 'ロゴなし'}`);
   }

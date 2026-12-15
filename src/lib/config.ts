@@ -68,7 +68,7 @@ export const COMPETITIONS: CompetitionConfig[] = [
   { id: 'women-national', name: '女子代表', tab: 'women', pattern: /女子ワールドカップ|なでしこ|女子代表/, type: 'cup', women: true, national: true },
   { id: 'women-other', name: '女子その他', tab: 'women', pattern: /女子|ウィメンズ/, type: 'cup', women: true },
   { id: 'youth', name: '年代別代表', tab: 'national', pattern: /U-?\d{2}\s*(ワールドカップ|W杯|アジアカップ|欧州選手権|日本代表)/, type: 'cup', national: true },
-  { id: 'japan', name: '日本代表', tab: 'national', pattern: /日本代表|ワールドカップ.*(予選|アジア)|キリン(チャレンジ|カップ)|E-1|アジアカップ/, type: 'cup', national: true },
+  { id: 'japan', name: '日本代表', tab: 'national', pattern: /日本代表(?!・|[MDFG][FWK]|選手)|ワールドカップ.*(予選|アジア)|キリン(チャレンジ|カップ)|MIZUHO BLUE CHALLENGE|E-1|アジアカップ/, type: 'cup', national: true },
   { id: 'intercontinental', name: 'インターコンチネンタルカップ', tab: 'other', pattern: /インターコンチネンタル/, type: 'cup' },
   { id: 'clubwc', name: 'クラブワールドカップ', tab: 'other', pattern: /クラブワールドカップ|クラブW杯/, type: 'cup' },
   { id: 'uefa-super', name: 'UEFAスーパーカップ', tab: 'other', pattern: /UEFAスーパーカップ/, type: 'cup' },
@@ -86,6 +86,9 @@ export const COMPETITIONS: CompetitionConfig[] = [
 ];
 
 /** 対象外の大会・動画（国内カップ戦、J2 以下など） */
+/** 日本が出ていなければ対象外にする A 代表の大会 */
+export const OTHER_NATIONAL = /ネーションズリーグ|国際親善試合|ワールドカップ.*予選|欧州選手権予選|EURO.*予選/;
+
 export const EXCLUDED_COMPETITIONS =
   /FAカップ|カラバオ|EFLカップ|コパ・デル・レイ|スーペルコパ|DFBポカール|コッパ・イタリア|スーペルコッパ|クープ・ドゥ・フランス|KNVBカップ|ルヴァン|天皇杯|J2リーグ|J3リーグ|ボクシング|ラグビー|野球|バスケ|F1|テニス|ゴルフ/;
 

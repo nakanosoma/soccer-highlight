@@ -2,8 +2,7 @@ import {
   COMPETITIONS,
   EXCLUDED_COMPETITIONS,
   EXCLUDED_VIDEO,
-  type CompetitionConfig,
-} from './config';
+  type CompetitionConfig, OTHER_NATIONAL, competitionById } from './config';
 import type { AppearanceKind, HighlightKind, ParsedRound, ParsedVideo, RawVideo } from './types';
 
 /** 全角英数・記号の揺れをそろえる */
@@ -151,7 +150,7 @@ export function parseVideo(video: RawVideo): ParsedVideo | null {
   let headline = '';
   const bracket = title.match(/^【([^】]+)】/);
   if (bracket) {
-    const inner = bracket[1].split(/｜|\s\|\s/).map((s) => s.trim());
+    const inner = bracket[1].split(/｜|\s*\|\s*/).map((s) => s.trim());
     headline = stripEmoji(
       inner.filter((s) => !MATCH_SEP.test(s) && !/ハイライト$/.test(s)).join('｜'),
     );
@@ -161,12 +160,18 @@ export function parseVideo(video: RawVideo): ParsedVideo | null {
   const compTextNoEmoji = stripEmoji(compText);
   if (EXCLUDED_COMPETITIONS.test(compTextNoEmoji)) return null;
 
-  const comp =
-    detectCompetition(compTextNoEmoji) ??
-    ({ id: 'other', name: 'その他', tab: 'other', pattern: /$^/, type: 'cup' } as CompetitionConfig);
-
   const home = stripEmoji(mu.home);
   const away = stripEmoji(mu.away);
+  const japanPlays = [home, away].some((t) => /^日本(代表)?$/.test(t));
+
+  // 日本が出ていない A 代表の試合（ネーションズリーグ・他国の親善試合など）は対象外
+  if (!japanPlays && OTHER_NATIONAL.test(compTextNoEmoji)) return null;
+
+  let comp =
+    detectCompetition(compTextNoEmoji) ??
+    ({ id: 'other', name: 'その他', tab: 'other', pattern: /$^/, type: 'cup' } as CompetitionConfig);
+  // 日本の親善試合（大会名が冠スポンサー名のみの場合など）
+  if (comp.id === 'other' && japanPlays) comp = competitionById('japan')!;
 
   return {
     video,
