@@ -223,11 +223,11 @@ body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only 
 .note { font-size: 13px; color: var(--text-2); margin: 0 0 20px; }
 .country h2 { position: relative; font-size: 17px; margin: 28px 0 10px; padding-left: 14px; }
 .country h2::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: var(--accent); transform: skewX(-12deg); }
-.club-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.club-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; align-items: start; }
 .club { display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color .15s; }
 .club:hover { border-color: var(--border-strong); }
-.club-name { font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-.league { font-size: 11px; font-weight: 500; color: var(--text-3); }
+.club-name { font-weight: 700; font-size: 14px; display: flex; flex-direction: column; line-height: 1.35; }
+.league { font-size: 11px; font-weight: 500; color: var(--text-3); margin-top: 1px; }
 .club-players { font-size: 13px; color: var(--jp); }
 
 /* 画面が狭いときは詳細行を折り返して中央寄せ（切り替えボタンが縦に潰れないように） */
