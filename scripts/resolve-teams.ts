@@ -108,6 +108,36 @@ export async function findLogo(en: string, women: boolean): Promise<string | nul
   return null;
 }
 
+/**
+ * Wikidata / Wikipedia からクラブのロゴを探す（TheSportsDB にないクラブ用）。
+ * 1. Wikidata の「ロゴ画像」（P154、Commons の画像）
+ * 2. 英語版 Wikipedia の記事の代表画像（クラブ記事ではほぼエンブレム。英語版だけにある画像も含む）
+ * どちらも 120px の縮小画像の URL を返す。
+ */
+export async function findWikiLogo(qid: string): Promise<string | null> {
+  // 計測用のパラメータ（?utm_...）は外す
+  const clean = (u: string) => u.replace(/\?.*$/, '');
+  type E = { entities: Record<string, { claims?: { P154?: { mainsnak: { datavalue?: { value: string } } }[] }; sitelinks?: { enwiki?: { title: string } } }> };
+  const ent = await fetchJson<E>(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims|sitelinks&sitefilter=enwiki&ids=${qid}`).catch(() => null);
+  const e = ent?.entities?.[qid];
+  if (!e) return null;
+  const file = e.claims?.P154?.[0]?.mainsnak.datavalue?.value;
+  if (file) {
+    type I = { query: { pages: { imageinfo?: { thumburl?: string; url?: string }[] }[] } };
+    const info = await fetchJson<I>(`https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url&iiurlwidth=120&titles=${encodeURIComponent(`File:${file}`)}`).catch(() => null);
+    const ii = info?.query.pages[0]?.imageinfo?.[0];
+    if (ii?.thumburl || ii?.url) return clean(ii.thumburl ?? ii.url!);
+  }
+  const title = e.sitelinks?.enwiki?.title;
+  if (title) {
+    type P = { query: { pages: { thumbnail?: { source: string } }[] } };
+    const pi = await fetchJson<P>(`https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=120&pilicense=any&titles=${encodeURIComponent(title)}`).catch(() => null);
+    const src = pi?.query.pages[0]?.thumbnail?.source;
+    if (src) return clean(src);
+  }
+  return null;
+}
+
 // ---- 代表チームの国旗 ----
 
 const SPECIAL_FLAGS: Record<string, string> = {

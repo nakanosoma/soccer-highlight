@@ -10,7 +10,7 @@
 import { seasonFromDate } from '../src/lib/parse';
 import type { StandingsFile, StandingRow, TeamsFile } from '../src/lib/types';
 import { titlesToQids } from './update-players';
-import { findLogo, labels } from './resolve-teams';
+import { findLogo, findWikiLogo, labels } from './resolve-teams';
 import { fetchJson, readJson, writeJson } from './util';
 import { FD_COMPETITIONS, FD_KEY, fdFetch, mapTeams, parseFdStandings, type FdStandingsResponse } from './football-data';
 
@@ -161,7 +161,10 @@ export async function updateStandings(): Promise<{ changed: boolean; errors: str
       let logo = (r.qid ? overrides[r.qid]?.logo : undefined) ?? crest ?? known?.logo ?? (r.qid ? prevLogo.get(r.qid) : null) ?? null;
       if (!logo && r.qid && newLogos < MAX_NEW_LOGOS) {
         newLogos++;
-        logo = await findLogo(lab.get(r.qid)?.en ?? r.title, false);
+        // 新しく昇格したクラブなどロゴがないとき: TheSportsDB → Wikidata / Wikipedia の順に探す
+        logo = (await findLogo(lab.get(r.qid)?.en ?? r.title, false)) ?? (await findWikiLogo(r.qid));
+        if (logo) console.log(`[standings] ロゴを追加: ${lab.get(r.qid)?.ja ?? r.title}`);
+        else console.log(`[standings] ロゴが見つかりません: ${lab.get(r.qid)?.ja ?? r.title}（data/logo-overrides.json で手動指定できます）`);
       }
       out.push({ ...r, name: known?.name ?? lab.get(r.qid ?? '')?.ja ?? r.title, logo });
     }
