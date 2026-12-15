@@ -17,6 +17,19 @@
   if (window.ResizeObserver) new ResizeObserver(setHeights).observe(header);
   addEventListener('resize', setHeights);
 
+  // ---- 全節: 最初は一番新しい節を表示（URL に #節 があればそちらを優先） ----
+  const allView = $('.all-view[data-start]');
+  if (allView && !location.hash) {
+    const target = document.getElementById(allView.dataset.start);
+    if (target) {
+      // 固定部分の高さが決まってから移動する
+      requestAnimationFrame(() => {
+        const top = target.getBoundingClientRect().top + scrollY - ((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0) + ($('.sticky-bar')?.offsetHeight ?? 0) + 8);
+        scrollTo(0, top);
+      });
+    }
+  }
+
   // ---- 全節: 節ボタン。押すとその節へ、スクロールに合わせて今の節を強調 ----
   const jumps = $('.round-jumps');
   if (jumps) {

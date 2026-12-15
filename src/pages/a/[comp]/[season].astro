@@ -29,9 +29,11 @@ const weekUrl = (w: string) => `/w/${w}/`;
 const slug = seasonSlug(ref.season);
 // 各まとまりに番号を振り、元の節の見出しから同じ節の前倒し・延期分へリンクする
 const gid = (i: number) => `g${i}`;
+// 最初に表示する節: 一番新しい節（前倒し・延期分は除く）。その他・代表は先頭から
+const startIdx = onePage ? -1 : groups.map((g, i) => (g.shift ? -1 : i)).filter((i) => i >= 0).pop() ?? -1;
 ---
 <Layout title={`${pageTitle} ${ref.season}${onePage ? "" : " 全節"}`}>
-  <section class="all-view">
+  <section class="all-view" data-start={startIdx > 0 ? gid(startIdx) : undefined}>
     <div class="sticky-bar">
       <nav class="tabs" aria-label="大会">
         <a class="tab has tab-new" href="/">新着</a>
