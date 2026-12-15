@@ -133,8 +133,13 @@ a.team:hover .team-name { text-decoration: underline; }
 .jp-list { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .jp { white-space: nowrap; font-size: 11px; padding: 2px 8px; border-radius: var(--radius); background: var(--jp-bg); color: var(--jp); }
 .actions { display: flex; gap: 6px; align-items: center; margin-top: auto; }
-.btn-play { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-.yt-link { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 30px; border: 1px solid var(--border-strong); border-radius: var(--radius); color: var(--text-2); }
+.btn-play { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 5px 10px; font-size: 13px; color: var(--text); text-decoration: none; }
+.btn-play:hover { background: var(--fill); }
+/* 視聴済み: サムネイルを暗くして印を付ける */
+.watched-badge { display: none; position: absolute; top: 8px; left: 8px; z-index: 1; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.72); color: #fff; }
+.card.watched .watched-badge { display: inline-block; }
+.card.watched .thumb-img { opacity: .45; }
+.card.watched .btn-play { color: var(--text-2); }
 .alts { margin: 0; font-size: 11px; color: var(--text-3); }
 
 body.jp-only .card[data-jp="0"] { display: none; }

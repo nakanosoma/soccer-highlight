@@ -126,9 +126,33 @@
   }
   $$('select[data-action="navigate"]').forEach((s) => s.addEventListener('change', () => (location.href = s.value)));
 
+  // ---- 視聴済みの記録（このブラウザ内のみ）: サムネイル・再生ボタン・他の配信元を押した試合 ----
+  const WATCHED = 'watched';
+  const watched = new Set((store.get(WATCHED) || '').split(',').filter(Boolean));
+  const markWatched = (card) => {
+    const id = card.dataset.id;
+    if (!id) return;
+    card.classList.add('watched');
+    if (watched.has(id)) return;
+    watched.add(id);
+    store.set(WATCHED, [...watched].slice(-3000).join(','));
+  };
+  $$('.card').forEach((c) => c.classList.toggle('watched', watched.has(c.dataset.id)));
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-watch]');
+    const card = link?.closest('.card');
+    if (card) markWatched(card);
+  });
+  // 中クリック（新しいタブで開く）も記録
+  document.addEventListener('auxclick', (e) => {
+    const card = e.target.closest('[data-watch]')?.closest('.card');
+    if (card && e.button === 1) markWatched(card);
+  });
+
   // ---- 再生（カード内で埋め込み再生） ----
   const play = (card) => {
     const id = card.dataset.id;
+    markWatched(card);
     if (card.dataset.embed !== '1') { open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener'); return; }
     const thumb = $('.thumb', card);
     if ($('iframe', thumb)) return;
