@@ -103,10 +103,10 @@ main { max-width: 1560px; margin: 0 auto; padding: 0 12px 32px; }
 a.team { color: inherit; text-decoration: none; border-radius: var(--radius); }
 a.team:hover .team-name { text-decoration: underline; }
 .flag { width: 32px; height: 22px; object-fit: cover; border-radius: 3px; border: 1px solid var(--border); }
-.jp-sides { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 8px; }
+.jp-sides { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; gap: 8px; }
 .jp-away { justify-content: flex-end; }
 .comp { padding: 2px 8px; border-radius: var(--radius); background: var(--fill); color: var(--text-2); white-space: nowrap; }
-.jp-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.jp-list { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .jp { white-space: nowrap; font-size: 11px; padding: 2px 8px; border-radius: var(--radius); background: var(--jp-bg); color: var(--jp); }
 .actions { display: flex; gap: 6px; align-items: center; margin-top: auto; }
 .btn-play { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
