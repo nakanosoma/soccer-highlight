@@ -12,6 +12,8 @@ const s = standingsFor(league)!;
 const name = competitionById(league)?.name ?? league;
 const season = SEASONS.find((x) => x.competitionId === league);
 const week = latestWeekForTab(league) ?? WEEKS[0];
+/** 行の高さをそろえるため 1 行に収める。多いチームは残りをチームページで */
+const JP_MAX = 3;
 const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
 ---
 <Layout title={`${name} 順位表 ${s.season}`}>
@@ -28,7 +30,7 @@ const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
   <div class="table-wrap">
     <table class="standings">
       <thead>
-        <tr><th class="num">順位</th><th class="team-col">チーム</th><th class="num">試合</th><th class="num">勝</th><th class="num">分</th><th class="num">敗</th><th class="num">得点</th><th class="num">失点</th><th class="num">差</th><th class="num pts">勝ち点</th></tr>
+        <tr><th class="num">順位</th><th class="team-col">チーム</th><th class="num">試合</th><th class="num">勝</th><th class="num">分</th><th class="num">敗</th><th class="num">得点</th><th class="num">失点</th><th class="num">差</th><th class="num pts">勝ち点</th><th class="jp-col">日本人選手</th></tr>
       </thead>
       <tbody>
         {s.rows.map((r) => (
@@ -39,10 +41,13 @@ const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
                 {r.logo ? <img class="logo-sm" src={r.logo} alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer" /> : <span class="logo-sm logo-ph" aria-hidden="true">{r.display.slice(0, 1)}</span>}
                 <span>{r.display}</span>
               </a>
-              {r.players.length > 0 && <span class="st-jp">{r.players.join('、')}</span>}
             </td>
             <td class="num">{r.played}</td><td class="num">{r.won}</td><td class="num">{r.drawn}</td><td class="num">{r.lost}</td>
             <td class="num">{r.gf}</td><td class="num">{r.ga}</td><td class="num">{r.gd > 0 ? `+${r.gd}` : r.gd}</td><td class="num pts">{r.pts}</td>
+            <td class="jp-col" title={r.players.length > JP_MAX ? r.players.join('、') : undefined}>
+              {r.players.slice(0, JP_MAX).join('、')}
+              {r.players.length > JP_MAX && <a class="st-more" href={`/t/${r.slug}/`}>ほか{r.players.length - JP_MAX}人</a>}
+            </td>
           </tr>
         ))}
       </tbody>
