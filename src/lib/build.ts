@@ -352,6 +352,12 @@ export interface SeasonRef { competitionId: string; competitionName: string; tab
 
 export const seasonSlug = (season: string) => season.replace('/', '-');
 
+/** その他タブは節・週に分けず 1 ページ。その最新シーズンのページ */
+export const OTHER_URL = (() => {
+  const m = LATEST_BY_TAB.get('other');
+  return m ? `/a/${m.competitionId}/${seasonSlug(m.season)}/` : null;
+})();
+
 export const SEASONS: SeasonRef[] = (() => {
   const map = new Map<string, SeasonRef>();
   for (const m of MATCHES) {

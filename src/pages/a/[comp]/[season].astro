@@ -2,7 +2,7 @@
 // 全節表示: シーズンの全ハイライトを節ごとのまとまりで時系列に（前倒し・延期分は実施した位置に別のまとまりで）
 import Layout from '../../../layouts/Layout.astro';
 import MatchCard from '../../../components/MatchCard.astro';
-import { SEASONS, allRoundsFor, type RoundGroup, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
+import { OTHER_URL, SEASONS, allRoundsFor, type RoundGroup, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
 import { TABS } from '../../../lib/config';
 
 export function getStaticPaths() {
@@ -28,23 +28,26 @@ const slug = seasonSlug(ref.season);
 // 各まとまりに番号を振り、元の節の見出しから同じ節の前倒し・延期分へリンクする
 const gid = (i: number) => `g${i}`;
 ---
-<Layout title={`${pageTitle} ${ref.season} 全節`}>
+<Layout title={`${pageTitle} ${ref.season}${merged ? "" : " 全節"}`}>
   <section class="all-view">
     <div class="sticky-bar">
       <nav class="tabs" aria-label="大会">
         <a class="tab has tab-new" href="/">新着</a>
         {TABS.map((t) => {
           const s = SEASONS.find((x) => x.tab === t.id);
+          if (t.id === 'other') return OTHER_URL ? <a class={`tab has${ref.tab === 'other' ? ' active' : ''}`} href={OTHER_URL}>{t.name}</a> : <span class="tab off">{t.name}</span>;
           return s ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={`/a/${s.competitionId}/${seasonSlug(s.season)}/`}>{t.name}</a> : <span class="tab off">{t.name}</span>;
         })}
       </nav>
       <div class="toolbar">
-        <div class="seg" role="group" aria-label="表示単位">
-          <span class="seg-on">全節</span>
-          <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>
-          <a class="seg-link" href={`/r/${ref.competitionId}/${slug}/`}>節ごと</a>
-          {STANDINGS_TABS.includes(ref.competitionId) && <a class="seg-link" href={`/s/${ref.competitionId}/`}>順位表</a>}
-        </div>
+        {merged ? <span></span> : (
+          <div class="seg" role="group" aria-label="表示単位">
+            <span class="seg-on">全節</span>
+            <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>
+            <a class="seg-link" href={`/r/${ref.competitionId}/${slug}/`}>節ごと</a>
+            {STANDINGS_TABS.includes(ref.competitionId) && <a class="seg-link" href={`/s/${ref.competitionId}/`}>順位表</a>}
+          </div>
+        )}
         <div class="week-label">
           <strong>{pageTitle} {ref.season}</strong>
           <span class="week-sub">全{total}試合</span>
@@ -55,9 +58,9 @@ const gid = (i: number) => `g${i}`;
               {sameTab.map((s) => <option value={`/a/${s.competitionId}/${s.slug}/`} selected={s.competitionId === ref.competitionId}>{s.competitionName}</option>)}
             </select>
           )}
-          {!merged && <select data-action="navigate" aria-label="シーズン">
+          <select data-action="navigate" aria-label="シーズン">
             {seasons.map((s) => <option value={`/a/${s.competitionId}/${s.slug}/`} selected={s.season === ref.season}>{s.season}</option>)}
-          </select>}
+          </select>
         </div>
       </div>
       {/* 節へ移動するボタン（今見ている節は app.js が強調） */}
