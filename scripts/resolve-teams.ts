@@ -79,6 +79,7 @@ async function searchWikipedia(name: string, women: boolean): Promise<Candidate 
 
 let lastLogoCall = 0;
 const LOGO_INTERVAL_MS = 4000;
+const MAX_TEAMS_PER_RUN = Number(process.env.MAX_TEAMS_PER_RUN ?? 40);
 export async function findLogo(en: string, women: boolean): Promise<string | null> {
   const base = en
     .replace(/&/g, 'and')
@@ -135,7 +136,8 @@ export async function resolveTeams(): Promise<{ changed: boolean; unresolved: st
   // 動画に登場するチーム（代表は国旗のみ）
   const wanted = new Map<string, { name: string; women: boolean }>();
   const nations = new Set<string>();
-  for (const v of videos) {
+  // 新しい動画のチームから優先して調べる
+  for (const v of [...videos].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))) {
     const p = parseVideo(v);
     if (!p) continue;
     const comp = competitionById(p.competitionId);
@@ -145,12 +147,15 @@ export async function resolveTeams(): Promise<{ changed: boolean; unresolved: st
   }
 
   const now = Date.now();
-  const todo = [...wanted].filter(([k]) => {
+  const allTodo = [...wanted].filter(([k]) => {
     const e = file.names[k];
     if (!e) return true;
     if (e.qid && e.logo) return false;
     return now - Date.parse(e.checkedAt) > RETRY_DAYS * 86400e3;
   });
+  // 1 回の更新で調べる数を制限（過去分の取り込み直後は数百チームになり、更新が時間切れになるため）。残りは次回以降
+  const todo = allTodo.slice(0, MAX_TEAMS_PER_RUN);
+  if (allTodo.length > todo.length) console.log(`[teams] 未確認 ${allTodo.length} チームのうち ${todo.length} チームを確認（残りは次回以降）`);
 
   // 1. 所属クラブとの一致
   const clubs = players.memberships.filter((m) => m.clubQid);
