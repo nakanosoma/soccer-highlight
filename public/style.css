@@ -115,7 +115,7 @@ body.jp-only .comp-section.no-jp, body.jp-only .section-title.sub.no-jp, body.jp
   .grid { grid-template-columns: 1fr; }
 }
 
-.table-wrap { width: fit-content; max-width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.table-wrap { width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 .standings { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .standings th { font-weight: 500; color: var(--text-2); font-size: 12px; padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .standings td { padding: 7px 6px; height: 24px; white-space: nowrap; border-bottom: 1px solid var(--border); }
