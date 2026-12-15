@@ -66,25 +66,43 @@ function teamEntry(name: string, women: boolean): TeamEntry | undefined {
   return teams[teamKey(name, women)];
 }
 
+/**
+ * リーグ戦では、そのリーグのクラブ（順位表）から照合する。
+ * 略称（例: 「ラシン」→ ラ・リーガのラシン・サンタンデール）が別クラブ（ラシン・クラブ）と誤って結び付くのを防ぎ、
+ * 同じ試合が略称違いで 2 件になるのを防ぐ。
+ */
+const flat = (s: string) => stripEmoji(s).replace(/[・＝=\s.]/g, '');
+function clubQid(name: string, women: boolean, compId?: string): string | null {
+  const own = teamEntry(name, women)?.qid ?? null;
+  const rows = compId ? (standingsJson as StandingsFile).leagues[compId]?.rows : undefined;
+  if (!rows || women) return own;
+  if (own && leagueOfQid.get(own) === compId) return own;
+  const n = flat(canonicalTeamName(name));
+  if (n.length < 2) return own;
+  const hits = rows.filter((r) => r.qid && [r.name, r.title].some((x) => flat(x).startsWith(n) || n.startsWith(flat(x))));
+  return hits.length === 1 ? hits[0].qid : own;
+}
+
 const isJapanTeam = (name: string) => /^(U-?\d{2}\s?)?(日本|なでしこジャパン)(代表)?$/.test(name) || /^(U-?\d{2})?日本/.test(name);
 
 /** チームページの ID: クラブは Wikidata の Q-ID、代表は国コード、不明なものは名前のハッシュ */
-export function teamSlug(name: string, women: boolean, national: boolean): string {
+export function teamSlug(name: string, women: boolean, national: boolean, compId?: string): string {
   if (national) {
     const flag = teams[`N:${countryName(name)}`]?.logo;
     const code = flag?.match(/\/([a-z-]+)\.svg$/)?.[1];
     const age = stripEmoji(name).match(/^U-?(\d{2})/)?.[1];
     return `n-${code ?? shortHash(countryName(name))}${age ? `-u${age}` : ''}${women ? '-w' : ''}`;
   }
-  return teamEntry(name, women)?.qid ?? `x-${shortHash(teamKey(name, women))}`;
+  return clubQid(name, women, compId) ?? `x-${shortHash(teamKey(name, women))}`;
 }
 
-function teamView(name: string, women: boolean, national: boolean): TeamView {
+function teamView(name: string, women: boolean, national: boolean, compId?: string): TeamView {
   // 表示は配信元の表記（短く読みやすい）。照合には正規化した名前を使う
   const display = stripEmoji(name).replace(/=/g, '＝');
   const e = national ? undefined : teamEntry(name, women);
-  const logo = national ? teams[`N:${countryName(name)}`]?.logo ?? null : (e?.qid && crestByQid.get(e.qid)) || e?.logo || null;
-  return { name: display, logo, flag: national, initials: teamInitials(display), isJapan: national && isJapanTeam(display), slug: teamSlug(name, women, national) };
+  const qid = national ? null : clubQid(name, women, compId);
+  const logo = national ? teams[`N:${countryName(name)}`]?.logo ?? null : (qid && crestByQid.get(qid)) || (e?.qid === qid ? e?.logo : null) || null;
+  return { name: display, logo, flag: national, initials: teamInitials(display), isJapan: national && isJapanTeam(display), slug: teamSlug(name, women, national, compId) };
 }
 
 // ---- 日本人 ----
@@ -145,7 +163,7 @@ function buildMatches(): MatchView[] {
     const p = fixLeague(parsed);
     const comp = competitionById(p.competitionId);
     const women = !!comp?.women;
-    const id = (n: string) => teamEntry(n, women)?.qid ?? canonicalTeamName(n);
+    const id = (n: string) => clubQid(n, women, p.competitionId) ?? canonicalTeamName(n);
     // 同一試合: 大会 + シーズン + ホーム + アウェイ（ノックアウトの2試合目はホーム/アウェイが逆）
     const key = `${p.competitionId}|${p.season}|${id(p.home)}|${id(p.away)}`;
     groups.set(key, [...(groups.get(key) ?? []), p]);
@@ -163,15 +181,15 @@ function buildMatches(): MatchView[] {
     const national = !!comp?.national;
     const firstAt = list.map((p) => p.video.publishedAt).sort()[0];
     const headline = [...new Set(list.map((p) => p.headline).filter(Boolean))].join(' ／ ');
-    const home = teamView(primary.home, women, national);
-    const away = teamView(primary.away, women, national);
+    const home = teamView(primary.home, women, national, primary.competitionId);
+    const away = teamView(primary.away, women, national, primary.competitionId);
 
     // 日本人: 試合時点の所属 + 見出しに名前が出ている選手（所属チームの側に表示）
     const jp = new Map<string, JpPlayer>();
     if (!comp?.noJpBadge) {
       const sideQid = {
-        home: national ? undefined : teamEntry(primary.home, women)?.qid,
-        away: national ? undefined : teamEntry(primary.away, women)?.qid,
+        home: national ? undefined : clubQid(primary.home, women, primary.competitionId),
+        away: national ? undefined : clubQid(primary.away, women, primary.competitionId),
       };
       for (const side of ['home', 'away'] as const) {
         for (const m of (sideQid[side] && membershipsByQid.get(sideQid[side]!)) || []) {
@@ -255,6 +273,16 @@ export function tabsForWeek(week: string): TabState[] {
     return { id: t.id, name: t.name, count: ms.length, latest };
   });
 }
+
+/** 大会タブごとに、ハイライトがある前の週・次の週（週ごと表示の左右の切り替え） */
+export function neighborWeeks(tab: string, week: string): { older: string | null; newer: string | null } {
+  const ws = WEEKS.filter((w) => MATCHES.some((m) => m.week === w && m.tab === tab));
+  return { older: ws.find((w) => w < week) ?? null, newer: [...ws].reverse().find((w) => w > week) ?? null };
+}
+
+/** 新着タブ: 全大会の新しいハイライト */
+export const NEW_COUNT = 30;
+export const LATEST = [...MATCHES].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, NEW_COUNT);
 
 /** 大会タブごとに、ハイライトがある直近の週 */
 export function latestWeekForTab(tab: string, before?: string): string | null {

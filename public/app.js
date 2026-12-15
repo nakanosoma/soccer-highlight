@@ -28,6 +28,8 @@
     for (const t of tabs) {
       if (lastVisit && t.dataset.latest && t.dataset.latest > lastVisit) t.classList.add('new');
     }
+    // 新着タブ: 前回の訪問以降に公開されたものに印
+    if (lastVisit) $$('.new-item', week).forEach((x) => x.classList.toggle('unseen', x.dataset.pub > lastVisit));
     const select = (id, push) => {
       if (!tabs.some((t) => t.dataset.tab === id)) id = week.dataset.defaultTab;
       tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === id));
@@ -35,6 +37,17 @@
       $$('.seg-link', week).forEach((a) => (a.hidden = a.dataset.forTab !== id));
       const panel = $(`.panel[data-panel="${id}"]`, week);
       $('#weekSub').textContent = panel?.dataset.sub || '';
+      // 左右の切り替え: その大会のハイライトがある前後の週へ。新着タブでは週の切り替えを隠す
+      const noWeek = panel?.dataset.noweek === '1';
+      $('.week-nav', week).classList.toggle('no-week', noWeek);
+      $('.toolbar .seg', week).hidden = noWeek;
+      for (const [sel, key] of [['#weekPrev', 'prev'], ['#weekNext', 'next']]) {
+        const a = $(sel, week);
+        const url = panel?.dataset[key];
+        a.classList.toggle('disabled', !url);
+        if (url) a.setAttribute('href', url);
+        else a.setAttribute('href', '#');
+      }
       if (push) history.replaceState(null, '', '#' + id);
       $('.tab.active', week)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     };
