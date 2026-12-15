@@ -1,0 +1,89 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  };
+
+  // ---- 日本人所属チームのみ ----
+  const jp = $('#jpOnly');
+  const applyJp = () => {
+    document.body.classList.toggle('jp-only', jp.checked);
+    $$('.grid').forEach((g) => g.classList.toggle('no-jp', !g.querySelector('.card[data-jp="1"]')));
+    $$('.comp-section').forEach((s) => s.classList.toggle('no-jp', !s.querySelector('.card[data-jp="1"]')));
+    $$('.section-title.sub').forEach((h) => { const g = h.nextElementSibling; h.classList.toggle('no-jp', !!g && g.classList.contains('no-jp')); });
+  };
+  if (jp) {
+    jp.checked = store.get('jpOnly') === '1';
+    jp.addEventListener('change', () => { store.set('jpOnly', jp.checked ? '1' : '0'); applyJp(); });
+    applyJp();
+  }
+
+  // ---- 週ごと表示: 大会タブ ----
+  const week = $('.week-view');
+  if (week) {
+    const lastVisit = store.get('lastVisit');
+    const tabs = $$('.tab[data-tab]', week);
+    for (const t of tabs) {
+      if (lastVisit && t.dataset.latest && t.dataset.latest > lastVisit) t.classList.add('new');
+    }
+    const select = (id, push) => {
+      if (!tabs.some((t) => t.dataset.tab === id)) id = week.dataset.defaultTab;
+      tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === id));
+      $$('.panel', week).forEach((p) => (p.hidden = p.dataset.panel !== id));
+      $$('.seg-link', week).forEach((a) => (a.hidden = a.dataset.forTab !== id));
+      const panel = $(`.panel[data-panel="${id}"]`, week);
+      $('#weekSub').textContent = panel?.dataset.sub || '';
+      if (push) history.replaceState(null, '', '#' + id);
+      $('.tab.active', week)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => select(t.dataset.tab, true)));
+    select(location.hash.slice(1) || week.dataset.defaultTab, false);
+    // 前回の訪問日時はページを離れるときに記録（ブラウザ内のみ）
+    addEventListener('pagehide', () => store.set('lastVisit', new Date().toISOString()));
+  }
+
+  // ---- 節ごと表示 ----
+  const rv = $('.round-view');
+  if (rv) {
+    const panels = $$('.round-panel', rv);
+    let cur = Number(rv.dataset.defaultRound) || 0;
+    const fromHash = panels.findIndex((p) => '#' + encodeURIComponent(p.dataset.label) === location.hash);
+    if (fromHash >= 0) cur = fromHash;
+    const show = () => {
+      panels.forEach((p, i) => (p.hidden = i !== cur));
+      $('#roundLabel').textContent = panels[cur]?.dataset.label ?? '';
+      $('[data-action="round-prev"]').disabled = cur <= 0;
+      $('[data-action="round-next"]').disabled = cur >= panels.length - 1;
+      if (panels[cur]) history.replaceState(null, '', '#' + encodeURIComponent(panels[cur].dataset.label));
+    };
+    rv.addEventListener('click', (e) => {
+      if (e.target.closest('[data-action="round-prev"]') && cur > 0) { cur--; show(); }
+      if (e.target.closest('[data-action="round-next"]') && cur < panels.length - 1) { cur++; show(); }
+    });
+    show();
+  }
+  $$('select[data-action="navigate"]').forEach((s) => s.addEventListener('change', () => (location.href = s.value)));
+
+  // ---- 再生（カード内で埋め込み再生） ----
+  const play = (card) => {
+    const id = card.dataset.id;
+    if (card.dataset.embed !== '1') { open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener'); return; }
+    const thumb = $('.thumb', card);
+    if ($('iframe', thumb)) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.title = 'ハイライト動画';
+    thumb.replaceChildren(f);
+  };
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const card = btn.closest('.card');
+    const a = btn.dataset.action;
+    if (a === 'play' && card) play(card);
+  });
+})();

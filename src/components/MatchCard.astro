@@ -1,0 +1,52 @@
+---
+import type { MatchView } from '../lib/types';
+import { formatJst } from '../lib/build';
+import TeamSide from './TeamSide.astro';
+
+interface Props { match: MatchView; showRound?: boolean; showCompetition?: boolean }
+const { match: m, showRound = true, showCompetition = false } = Astro.props;
+const shiftLabel = m.shift === 'pre' ? `${m.round.label}・前倒し` : m.shift === 'post' ? `${m.round.label}・延期分` : m.round.label;
+const hasJp = m.jp.length > 0 || m.home.isJapan || m.away.isJapan;
+const KIND: Record<string, string> = { long: 'ロング', normal: '', short: 'ショート' };
+const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+const homeJp = m.jp.filter((p) => p.team === 'home');
+const awayJp = m.jp.filter((p) => p.team === 'away');
+const otherJp = m.jp.filter((p) => p.team === null);
+---
+<article class="card" data-jp={hasJp ? '1' : '0'} data-id={m.primary.id} data-embed={m.primary.embeddable ? '1' : '0'}>
+  <div class="thumb">
+    <button class="thumb-cover" type="button" data-action="play" aria-label={`${m.home.name} 対 ${m.away.name} のハイライトを再生`}>
+      <img class="thumb-img" alt="" src={`https://i.ytimg.com/vi/${m.primary.id}/mqdefault.jpg`} loading="lazy" decoding="async" />
+      <span class="play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="card-meta">
+      {showCompetition && <span class="comp">{m.competitionName}</span>}
+      {showRound && <span class={`round${m.shift ? ` round-${m.shift}` : ''}`}>{shiftLabel}</span>}
+      <time datetime={m.publishedAt}>{formatJst(m.publishedAt)}</time>
+      <span class="src">{m.primary.channelName}{KIND[m.primary.kind] && ` ${KIND[m.primary.kind]}`}</span>
+    </div>
+    <div class="matchup">
+      <TeamSide team={m.home} side="home" />
+      <span class="vs">vs</span>
+      <TeamSide team={m.away} side="away" />
+    </div>
+    {(homeJp.length > 0 || awayJp.length > 0) && (
+      <div class="jp-sides">
+        <ul class="jp-list">{homeJp.map((p) => <li class="jp">{p.name}</li>)}</ul>
+        <ul class="jp-list jp-away">{awayJp.map((p) => <li class="jp">{p.name}</li>)}</ul>
+      </div>
+    )}
+    {otherJp.length > 0 && <ul class="jp-list">{otherJp.map((p) => <li class="jp">{p.name}</li>)}</ul>}
+    <div class="actions">
+      <button type="button" class="btn-play" data-action="play">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 再生
+      </button>
+      <a class="yt-link" href={yt(m.primary.id)} target="_blank" rel="noopener" title="YouTube で開く" aria-label="YouTube で開く"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+    </div>
+    {m.alternates.length > 0 && (
+      <p class="alts">他の配信元: {m.alternates.map((a, i) => <>{i > 0 && '、'}<a href={yt(a.id)} target="_blank" rel="noopener">{a.channelName}{KIND[a.kind] && `（${KIND[a.kind]}）`}</a></>)}</p>
+    )}
+  </div>
+</article>

@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WeekView from '../components/WeekView.astro';
+import { WEEKS } from '../lib/build';
+---
+<Layout>
+  {WEEKS.length ? <WeekView week={WEEKS[0]} /> : <p class="empty">まだハイライトがありません。</p>}
+</Layout>

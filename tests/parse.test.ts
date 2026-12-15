@@ -1,0 +1,119 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseVideo, extractAppearances, parseRound } from '../src/lib/parse';
+import type { RawVideo } from '../src/lib/types';
+
+const v = (title: string, channel: RawVideo['channel'] = 'unext', description = ''): RawVideo => ({
+  id: 'x', channel, title, publishedAt: '2026-12-14T10:00:00Z', description,
+});
+
+test('U-NEXT 通常ハイライト', () => {
+  const p = parseVideo(v('【エスパニョール v セルタ｜ハイライト】ラ・リーガ 2026/27 第16節'))!;
+  assert.equal(p.competitionId, 'laliga');
+  assert.equal(p.home, 'エスパニョール');
+  assert.equal(p.away, 'セルタ');
+  assert.equal(p.season, '2026/27');
+  assert.equal(p.round.label, '第16節');
+  assert.equal(p.kind, 'normal');
+});
+
+test('U-NEXT ショート＋日本人見出し', () => {
+  const p = parseVideo(v('【🇯🇵田中碧が先発出場｜リヴァプール v リーズ｜ショートハイライト】プレミアリーグ2026/27 第15節'))!;
+  assert.equal(p.competitionId, 'premier');
+  assert.equal(p.home, 'リヴァプール');
+  assert.equal(p.away, 'リーズ');
+  assert.equal(p.kind, 'short');
+  assert.equal(p.headline, '田中碧が先発出場');
+});
+
+test('U-NEXT WSL（見出しに日本代表を含んでも女子扱い）', () => {
+  const p = parseVideo(v('【🇯🇵日本代表 松窪真心 WSL初アシスト｜チェルシー v ロンドン・シティ・ライオネセズ｜ショートハイライト】WSL 2026/27 第12節'))!;
+  assert.equal(p.competitionId, 'wsl');
+  assert.equal(p.round.num, 12);
+});
+
+test('DAZN ハイライト＋スコア', () => {
+  const p = parseVideo(v('【エスパニョール×セルタ｜ハイライト】ラ・リーガ第16節｜2026-27シーズン', 'dazn', '🏆2026-27ラ・リーガ 第16節\n🆚 エスパニョール 1-1 セルタ\n⚽️'))!;
+  assert.equal(p.home, 'エスパニョール');
+  assert.equal(p.season, '2026/27');
+  assert.equal(p.score, '1-1');
+});
+
+test('DAZN 半角パイプ・セリエA', () => {
+  const p = parseVideo(v('【ユヴェントス×モンツァ | ハイライト】セリエA第15節｜2026-27シーズン', 'dazn'))!;
+  assert.equal(p.competitionId, 'seriea');
+  assert.equal(p.home, 'ユヴェントス');
+  assert.equal(p.away, 'モンツァ');
+});
+
+test('DAZN ベルギー・J1', () => {
+  assert.equal(parseVideo(v('【日本人6選手が出場｜ヘント×シント＝トロイデン｜ハイライト】ベルギーリーグ第14節｜2026-27シーズン', 'dazn'))!.competitionId, 'belgium');
+  const j = parseVideo(v('【横浜F・マリノス×V・ファーレン長崎｜ハイライト】明治安田J1リーグ第19節｜2026/27シーズン｜Jリーグ', 'dazn'))!;
+  assert.equal(j.competitionId, 'j1');
+  assert.equal(j.home, '横浜F・マリノス');
+  assert.equal(j.away, 'V・ファーレン長崎');
+});
+
+test('DAZN U-17 W杯 決勝', () => {
+  const p = parseVideo(v('【イタリアが悲願の初優勝！U-17欧州選手権との2冠達成｜スペイン×イタリア｜決勝ハイライト】FIFA U-17ワールドカップ カタール 2026', 'dazn'))!;
+  assert.equal(p.competitionId, 'youth');
+  assert.equal(p.round.label, '決勝');
+  assert.equal(p.season, '2026');
+});
+
+test('WOWOW 3分ハイライト', () => {
+  const p = parseVideo(v('【アーセナル vs レアル・マドリード】UEFAチャンピオンズリーグ 2026-27 リーグフェーズ MD6／3分ハイライト【WOWOW】', 'wowow'))!;
+  assert.equal(p.competitionId, 'ucl');
+  assert.equal(p.home, 'アーセナル');
+  assert.equal(p.away, 'レアル・マドリード');
+  assert.equal(p.round.label, '第6節');
+  assert.equal(p.kind, 'short');
+});
+
+test('WOWOW ロングハイライト', () => {
+  const p = parseVideo(v('ロングハイライト／CL2026-27 リーグフェーズ MD5  アーセナル vs ドルトムント【WOWOW】', 'wowow'))!;
+  assert.equal(p.competitionId, 'ucl');
+  assert.equal(p.home, 'アーセナル');
+  assert.equal(p.away, 'ドルトムント');
+  assert.equal(p.round.num, 5);
+  assert.equal(p.kind, 'long');
+});
+
+test('WOWOW EL / ECL', () => {
+  assert.equal(parseVideo(v('【ミラン vs サンダーランド】UEFAヨーロッパリーグ 2026-27 リーグフェーズ MD6／3分ハイライト【WOWOW】', 'wowow'))!.competitionId, 'uel');
+  assert.equal(parseVideo(v('【ブライトン vs モナコ】UEFAカンファレンスリーグ 2026-27 リーグフェーズ MD5／3分ハイライト【WOWOW】', 'wowow'))!.competitionId, 'uecl');
+});
+
+test('除外: 切り抜き・インタビュー・ゴール集・トピック・他競技', () => {
+  for (const t of [
+    'アリソンとゴメスが止めて、また止めた🧱｜リヴァプール v リーズ｜プレミアリーグ 2026/27 第15節',
+    '【「ミスが多すぎる」｜エンベウモ 試合後インタビュー🎙️】クリスタル・パレス v マンチェスター・U｜プレミアリーグ 2026/27 第15節',
+    '【プレミア生粋の点取り屋💪｜マテタ（クリスタル・パレス）今季全ゴール集】プレミアリーグ2026/27',
+    '【ECLトピック】シント＝トロイデン 小久保玲央ブライアン 怒涛の好セーブで勝利に貢献！／UEFAカンファレンスリーグ 2026-27 リーグフェーズ MD5【WOWOW】',
+    '【FIFA U-17ワールドカップ2026】3位決定戦セネガル×フランス、決勝スペイン×イタリアのデイリーハイライト！',
+    '【アンソニー・オラスクアガ】相手を圧倒する怒涛の攻撃力｜世界のモンスター｜DAZN Boxing Another Round',
+  ]) assert.equal(parseVideo(v(t)), null, t);
+});
+
+test('除外: 国内カップ戦', () => {
+  assert.equal(parseVideo(v('【アーセナル v チェルシー｜ハイライト】FAカップ 2026/27 3回戦')), null);
+});
+
+test('節・ラウンドの解析', () => {
+  assert.equal(parseRound('UEFAチャンピオンズリーグ 2026-27 ラウンド16 2nd leg').label, 'ラウンド16 第2戦');
+  assert.equal(parseRound('準決勝 第1戦').label, '準決勝 第1戦');
+  assert.equal(parseRound('決勝').label, '決勝');
+});
+
+test('見出しからの出場情報', () => {
+  const r = extractAppearances('鈴木唯人が今季6ゴール目！佐野海舟が先発出場、山本理仁、後藤啓介が途中出場', ['鈴木唯人', '佐野海舟']);
+  assert.deepEqual(r, [
+    { name: '佐野海舟', appearance: '先発' },
+    { name: '山本理仁', appearance: '途中出場' },
+    { name: '後藤啓介', appearance: '途中出場' },
+    { name: '鈴木唯人', appearance: '出場' },
+  ]);
+  assert.deepEqual(extractAppearances('齋藤俊輔、坂本一彩、木村誠二がスタメン出場', []).map((x) => x.name), ['齋藤俊輔', '坂本一彩', '木村誠二']);
+  assert.deepEqual(extractAppearances('久保建英がフル出場！PK誘発など攻守に存在感', []), [{ name: '久保建英', appearance: 'フル出場' }]);
+  assert.deepEqual(extractAppearances('日本人6選手が出場', []), []);
+});

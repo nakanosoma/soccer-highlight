@@ -1,0 +1,11 @@
+---
+import type { TeamView } from '../lib/types';
+interface Props { team: TeamView; side: 'home' | 'away' }
+const { team, side } = Astro.props;
+---
+<a class={`team team-${side}`} href={`/t/${team.slug}/`}>
+  {team.logo
+    ? <img class={team.flag ? 'logo flag' : 'logo'} src={team.logo} alt="" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    : <span class="logo logo-ph" aria-hidden="true">{team.initials}</span>}
+  <span class="team-name">{team.name}</span>
+</a>

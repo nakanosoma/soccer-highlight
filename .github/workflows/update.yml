@@ -1,0 +1,58 @@
+name: ハイライト自動更新
+
+on:
+  schedule:
+    # 毎時 7 分（GitHub の混雑を避けるため 0 分を外す）
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: '過去の動画をすべて遡って取り込む（初回のみ）'
+        type: boolean
+        default: false
+      force_players:
+        description: '日本人選手の所属を今すぐ更新する'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: データ更新
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+          BACKFILL: ${{ inputs.backfill && '1' || '0' }}
+          FORCE_PLAYERS: ${{ inputs.force_players && '1' || '0' }}
+        run: npm run update
+      - name: テスト（タイトル解析）
+        run: npm test
+      - name: ビルド確認
+        run: npm run build
+      - name: 変更があればコミット（Vercel が自動デプロイ）
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data
+            git commit -m "data: ハイライト自動更新 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          else
+            echo "変更なし"
+          fi

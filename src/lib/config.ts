@@ -1,0 +1,106 @@
+import type { ChannelId } from './types';
+
+export const SITE_NAME = 'ハイライト一覧';
+
+export interface ChannelConfig {
+  id: ChannelId;
+  name: string;
+  handle: string;
+  channelId: string;
+  /** 小さいほど優先（同一試合の重複時） */
+  priority: number;
+}
+
+export const CHANNELS: ChannelConfig[] = [
+  { id: 'unext', name: 'U-NEXT', handle: '@UNEXT_football', channelId: 'UCMjvvElkdLRTgcTKklAUkSw', priority: 1 },
+  { id: 'dazn', name: 'DAZN', handle: '@DAZNJapan', channelId: 'UCoFLB_Gw_AoxUuuzKjXrc_Q', priority: 2 },
+  { id: 'wowow', name: 'WOWOW', handle: '@wowowsoccer', channelId: 'UCJQj2lbG_3w8UrncJd7JZXw', priority: 3 },
+];
+
+export const channelById = (id: ChannelId) => CHANNELS.find((c) => c.id === id)!;
+
+export interface TabConfig {
+  id: string;
+  name: string;
+}
+
+/** タブの並び順（固定） */
+export const TABS: TabConfig[] = [
+  { id: 'premier', name: 'プレミア' },
+  { id: 'laliga', name: 'ラ・リーガ' },
+  { id: 'bundesliga', name: 'ブンデス' },
+  { id: 'seriea', name: 'セリエA' },
+  { id: 'ligue1', name: 'リーグ・アン' },
+  { id: 'eredivisie', name: 'オランダ' },
+  { id: 'belgium', name: 'ベルギー' },
+  { id: 'j1', name: 'J1' },
+  { id: 'ucl', name: 'CL' },
+  { id: 'uel', name: 'EL' },
+  { id: 'uecl', name: 'ECL' },
+  { id: 'national', name: '代表' },
+  { id: 'women', name: '女子' },
+  { id: 'other', name: 'その他' },
+];
+
+export interface CompetitionConfig {
+  id: string;
+  name: string;
+  tab: string;
+  /** タイトル（】以降の大会表記を含む全体）に対する判定。上から順に評価 */
+  pattern: RegExp;
+  /** 'league' は節番号あり、'cup' は節番号なしの大会も含む */
+  type: 'league' | 'cup';
+  /** 女子大会（チーム名解決で女子クラブを探す） */
+  women?: boolean;
+  /** 代表戦（チームは国名） */
+  national?: boolean;
+  /** 日本人所属バッジを付けない（J リーグ等） */
+  noJpBadge?: boolean;
+}
+
+/**
+ * 大会判定。上から順に最初にマッチしたものを採用。
+ * 女子・年代別は男子トップより先に判定する。
+ */
+export const COMPETITIONS: CompetitionConfig[] = [
+  { id: 'wsl', name: 'WSL（女子）', tab: 'women', pattern: /WSL|ウィメンズ・スーパー・リーグ/, type: 'league', women: true },
+  { id: 'uwcl', name: '女子チャンピオンズリーグ', tab: 'women', pattern: /女子チャンピオンズリーグ|女子CL/, type: 'cup', women: true },
+  { id: 'women-national', name: '女子代表', tab: 'women', pattern: /女子ワールドカップ|なでしこ|女子代表/, type: 'cup', women: true, national: true },
+  { id: 'women-other', name: '女子その他', tab: 'women', pattern: /女子|ウィメンズ/, type: 'cup', women: true },
+  { id: 'youth', name: '年代別代表', tab: 'national', pattern: /U-?\d{2}\s*(ワールドカップ|W杯|アジアカップ|欧州選手権|日本代表)/, type: 'cup', national: true },
+  { id: 'japan', name: '日本代表', tab: 'national', pattern: /日本代表|ワールドカップ.*(予選|アジア)|キリン(チャレンジ|カップ)|E-1|アジアカップ/, type: 'cup', national: true },
+  { id: 'intercontinental', name: 'インターコンチネンタルカップ', tab: 'other', pattern: /インターコンチネンタル/, type: 'cup' },
+  { id: 'clubwc', name: 'クラブワールドカップ', tab: 'other', pattern: /クラブワールドカップ|クラブW杯/, type: 'cup' },
+  { id: 'uefa-super', name: 'UEFAスーパーカップ', tab: 'other', pattern: /UEFAスーパーカップ/, type: 'cup' },
+  { id: 'uecl', name: 'カンファレンスリーグ', tab: 'uecl', pattern: /カンファレンスリーグ|(^|[^A-Z])ECL/, type: 'cup' },
+  { id: 'uel', name: 'ヨーロッパリーグ', tab: 'uel', pattern: /ヨーロッパリーグ|(^|[^A-Z])EL\s?\d{4}|【ELトピック/, type: 'cup' },
+  { id: 'ucl', name: 'チャンピオンズリーグ', tab: 'ucl', pattern: /チャンピオンズリーグ|(^|[^A-Z])CL\s?\d{4}/, type: 'cup' },
+  { id: 'premier', name: 'プレミアリーグ', tab: 'premier', pattern: /プレミアリーグ/, type: 'league' },
+  { id: 'laliga', name: 'ラ・リーガ', tab: 'laliga', pattern: /ラ・?リーガ/, type: 'league' },
+  { id: 'bundesliga', name: 'ブンデスリーガ', tab: 'bundesliga', pattern: /ブンデスリーガ/, type: 'league' },
+  { id: 'seriea', name: 'セリエA', tab: 'seriea', pattern: /セリエA/, type: 'league' },
+  { id: 'ligue1', name: 'リーグ・アン', tab: 'ligue1', pattern: /リーグ・?アン/, type: 'league' },
+  { id: 'eredivisie', name: 'エールディヴィジ', tab: 'eredivisie', pattern: /エールディ[ヴビ]ィジ|オランダリーグ/, type: 'league' },
+  { id: 'belgium', name: 'ベルギーリーグ', tab: 'belgium', pattern: /ベルギー|ジュピラー/, type: 'league' },
+  { id: 'j1', name: 'J1リーグ', tab: 'j1', pattern: /J1リーグ/, type: 'league', noJpBadge: true },
+];
+
+/** 対象外の大会・動画（国内カップ戦、J2 以下など） */
+export const EXCLUDED_COMPETITIONS =
+  /FAカップ|カラバオ|EFLカップ|コパ・デル・レイ|スーペルコパ|DFBポカール|コッパ・イタリア|スーペルコッパ|クープ・ドゥ・フランス|KNVBカップ|ルヴァン|天皇杯|J2リーグ|J3リーグ|ボクシング|ラグビー|野球|バスケ|F1|テニス|ゴルフ/;
+
+/** 試合ハイライトではない動画 */
+export const EXCLUDED_VIDEO =
+  /インタビュー|トピック|ゴール集|ベストゴール|プレー集|全ゴール|会見|プレビュー|デイリーハイライト|抽選会|切り抜き|ふりかえり|振り返り|ダイジェスト！|まとめ/;
+
+export const competitionById = (id: string) => COMPETITIONS.find((c) => c.id === id);
+
+/** 所属データの追跡開始日（初回取得分はこの日から有効とみなす） */
+export const TRACKING_START = '2026-07-01';
+
+/**
+ * 週の区切り: 火曜〜月曜（日本時間）。
+ * 欧州の月曜夜の試合は日本時間の火曜朝に動画が公開されるため、
+ * 境界は火曜 12:00 JST とし、火曜午前の公開分は前の週に含める。
+ */
+export const WEEK_BOUNDARY_HOUR_JST = 12;

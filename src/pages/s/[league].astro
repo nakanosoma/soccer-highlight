@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Tabs from '../../components/Tabs.astro';
+import { STANDINGS_TABS, standingsFor, SEASONS, seasonSlug, latestWeekForTab, WEEKS } from '../../lib/build';
+import { competitionById } from '../../lib/config';
+
+export function getStaticPaths() {
+  return STANDINGS_TABS.map((league) => ({ params: { league } }));
+}
+const { league } = Astro.params as { league: string };
+const s = standingsFor(league)!;
+const name = competitionById(league)?.name ?? league;
+const season = SEASONS.find((x) => x.competitionId === league);
+const week = latestWeekForTab(league) ?? WEEKS[0];
+const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
+---
+<Layout title={`${name} 順位表 ${s.season}`}>
+  <Tabs active={league} href={(t) => (STANDINGS_TABS.includes(t) ? `/s/${t}/` : null)} />
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="表示単位">
+      <a class="seg-link" href={`${weekUrl(week)}#${league}`}>週ごと</a>
+      {season && <a class="seg-link" href={`/r/${league}/${seasonSlug(season.season)}/`}>節ごと</a>}
+      <span class="seg-on">順位表</span>
+    </div>
+    <div class="week-label"><strong>{name} {s.season}</strong></div>
+    <span class="week-sub">出典: <a href={s.source} target="_blank" rel="noopener">{s.source.includes('football-data') ? 'football-data.org' : 'Wikipedia'}</a>{s.updated && `（${s.updated}）`}</span>
+  </div>
+  <div class="table-wrap">
+    <table class="standings">
+      <thead>
+        <tr><th class="num">順位</th><th class="team-col">チーム</th><th class="num">試合</th><th class="num">勝</th><th class="num">分</th><th class="num">敗</th><th class="num">得点</th><th class="num">失点</th><th class="num">差</th><th class="num pts">勝ち点</th></tr>
+      </thead>
+      <tbody>
+        {s.rows.map((r) => (
+          <tr>
+            <td class="num">{r.pos}</td>
+            <td class="team-col">
+              <a class="st-team" href={`/t/${r.slug}/`}>
+                {r.logo ? <img class="logo-sm" src={r.logo} alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer" /> : <span class="logo-sm logo-ph" aria-hidden="true">{r.display.slice(0, 1)}</span>}
+                <span>{r.display}</span>
+              </a>
+              {r.players.length > 0 && <span class="st-jp">{r.players.join('、')}</span>}
+            </td>
+            <td class="num">{r.played}</td><td class="num">{r.won}</td><td class="num">{r.drawn}</td><td class="num">{r.lost}</td>
+            <td class="num">{r.gf}</td><td class="num">{r.ga}</td><td class="num">{r.gd > 0 ? `+${r.gd}` : r.gd}</td><td class="num pts">{r.pts}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Layout>

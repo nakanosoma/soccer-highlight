@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { currentPlayersByCountry, PLAYERS_UPDATED } from '../lib/build';
+const groups = currentPlayersByCountry();
+const total = groups.reduce((n, g) => n + g.clubs.reduce((k, c) => k + c.players.length, 0), 0);
+---
+<Layout title="日本人選手一覧">
+  <section class="players-page">
+    <h1>日本人選手の所属クラブ</h1>
+    <p class="note">対象リーグの1部（女子含む）と、ハイライトに登場するクラブに所属する日本人 {total} 人。Wikipedia の情報をもとに自動更新（{PLAYERS_UPDATED} 時点）。移籍は次回の更新で反映されます。</p>
+    {groups.map((g) => (
+      <section class="country">
+        <h2>{g.country}</h2>
+        <ul class="club-list">
+          {g.clubs.map((c) => (
+            <li class="club">
+              {c.logo ? <img class="logo" src={c.logo} alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" /> : <span class="logo logo-ph" aria-hidden="true">{c.club.slice(0, 2)}</span>}
+              <div>
+                <div class="club-name">{c.club}<span class="league">{c.league}</span></div>
+                <div class="club-players">{c.players.join('、')}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+</Layout>

@@ -1,0 +1,64 @@
+---
+import { WEEKS, weekLabel, tabsForWeek, sectionsForWeek, latestWeekForTab, SEASONS, seasonSlug, STANDINGS_TABS } from '../lib/build';
+import MatchCard from './MatchCard.astro';
+
+interface Props { week: string }
+const { week } = Astro.props;
+const idx = WEEKS.indexOf(week);
+const older = WEEKS[idx + 1];
+const newer = idx > 0 ? WEEKS[idx - 1] : undefined;
+const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
+const tabs = tabsForWeek(week);
+const defaultTab = tabs.find((t) => t.count > 0)?.id ?? tabs[0].id;
+const roundUrl = (tab: string, comp?: string, season?: string) => {
+  const s = comp && season ? SEASONS.find((x) => x.competitionId === comp && x.season === season) : SEASONS.find((x) => x.tab === tab);
+  return s ? `/r/${s.competitionId}/${seasonSlug(s.season)}/` : null;
+};
+---
+<section class="week-view" data-default-tab={defaultTab}>
+  <nav class="tabs" aria-label="大会">
+    {tabs.map((t) => (
+      <button type="button" class={`tab ${t.count ? 'has' : 'off'}`} data-tab={t.id} data-latest={t.latest ?? ''} aria-controls={`panel-${t.id}`}>{t.name}</button>
+    ))}
+  </nav>
+
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="表示単位">
+      <span class="seg-on">週ごと</span>
+      {tabs.map((t) => { const u = roundUrl(t.id, sectionsForWeek(week, t.id)[0]?.competitionId, sectionsForWeek(week, t.id)[0]?.season); return u && <a class="seg-link" data-for-tab={t.id} href={u}>節ごと</a>; })}
+      {STANDINGS_TABS.map((id) => <a class="seg-link" data-for-tab={id} href={`/s/${id}/`}>順位表</a>)}
+    </div>
+    <div class="week-nav">
+      {older ? <a class="icon-btn" href={weekUrl(older)} aria-label="前の週">‹</a> : <span class="icon-btn disabled" aria-hidden="true">‹</span>}
+      <div class="week-label">
+        <strong>{weekLabel(week)}</strong>
+        <span class="week-sub" id="weekSub"></span>
+      </div>
+      {newer ? <a class="icon-btn" href={weekUrl(newer)} aria-label="次の週">›</a> : <span class="icon-btn disabled" aria-hidden="true">›</span>}
+    </div>
+  </div>
+
+  {tabs.map((t) => {
+    const sections = sectionsForWeek(week, t.id);
+    const fallback = sections.length ? null : latestWeekForTab(t.id, week) ?? latestWeekForTab(t.id);
+    return (
+      <div class="panel" id={`panel-${t.id}`} data-panel={t.id} data-sub={sections.map((s) => `${sections.length > 1 ? s.competitionName + ' ' : ''}主に${s.title}`).join(' / ') + (sections.length ? `・全${t.count}試合` : '')} hidden>
+        {sections.length === 0 && (
+          <p class="empty">この週の{t.name}のハイライトはありません。{fallback && <a href={`${weekUrl(fallback)}#${t.id}`}>直近のハイライトがある週へ</a>}</p>
+        )}
+        {sections.map((s) => (
+          <section class="comp-section">
+            <h2 class="section-title">{sections.length > 1 && <span class="comp-name">{s.competitionName}</span>}{s.title}</h2>
+            <div class="grid">{s.matches.map((m) => <MatchCard match={m} />)}</div>
+            {s.shifted.length > 0 && (
+              <>
+                <h3 class="section-title sub">節がずれている試合（今週実施）</h3>
+                <div class="grid">{s.shifted.map((m) => <MatchCard match={m} />)}</div>
+              </>
+            )}
+          </section>
+        ))}
+      </div>
+    );
+  })}
+</section>

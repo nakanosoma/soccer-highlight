@@ -1,0 +1,766 @@
+{
+ "teams": {
+  "1": {
+   "qid": "Q104770",
+   "name": "1. FC Köln",
+   "crest": "https://crests.football-data.org/1.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "2": {
+   "qid": "Q22707",
+   "name": "TSG 1899 Hoffenheim",
+   "crest": "https://crests.football-data.org/2.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "3": {
+   "qid": "Q104761",
+   "name": "Bayer 04 Leverkusen",
+   "crest": "https://crests.football-data.org/3.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "4": {
+   "qid": "Q41420",
+   "name": "Borussia Dortmund",
+   "crest": "https://crests.football-data.org/4.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "5": {
+   "qid": "Q15789",
+   "name": "FC Bayern München",
+   "crest": "https://crests.football-data.org/5.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "6": {
+   "qid": "Q32494",
+   "name": "FC Schalke 04",
+   "crest": "https://crests.football-data.org/6.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "7": {
+   "qid": "Q51974",
+   "name": "Hamburger SV",
+   "crest": "https://crests.football-data.org/7.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "10": {
+   "qid": "Q4512",
+   "name": "VfB Stuttgart",
+   "crest": "https://crests.football-data.org/10.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "12": {
+   "qid": "Q51976",
+   "name": "SV Werder Bremen",
+   "crest": "https://crests.football-data.org/12.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "15": {
+   "qid": "Q105254",
+   "name": "1. FSV Mainz 05",
+   "crest": "https://crests.football-data.org/15.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "16": {
+   "qid": "Q15755",
+   "name": "FC Augsburg",
+   "crest": "https://crests.football-data.org/16.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "17": {
+   "qid": "Q106394",
+   "name": "SC Freiburg",
+   "crest": "https://crests.football-data.org/17.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "18": {
+   "qid": "Q101959",
+   "name": "Borussia Mönchengladbach",
+   "crest": "https://crests.football-data.org/18.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "19": {
+   "qid": "Q38245",
+   "name": "Eintracht Frankfurt",
+   "crest": "https://crests.football-data.org/19.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "28": {
+   "qid": "Q141971",
+   "name": "1. FC Union Berlin",
+   "crest": "https://crests.football-data.org/28.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "29": {
+   "qid": "Q160532",
+   "name": "SC Paderborn 07",
+   "crest": "https://crests.football-data.org/29.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "57": {
+   "qid": "Q9617",
+   "name": "Arsenal FC",
+   "crest": "https://crests.football-data.org/57.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "58": {
+   "qid": "Q18711",
+   "name": "Aston Villa FC",
+   "crest": "https://crests.football-data.org/58.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "61": {
+   "qid": "Q9616",
+   "name": "Chelsea FC",
+   "crest": "https://crests.football-data.org/61.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "62": {
+   "qid": "Q5794",
+   "name": "Everton FC",
+   "crest": "https://crests.football-data.org/62.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "63": {
+   "qid": "Q18708",
+   "name": "Fulham FC",
+   "crest": "https://crests.football-data.org/63.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "64": {
+   "qid": "Q1130849",
+   "name": "Liverpool FC",
+   "crest": "https://crests.football-data.org/64.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "65": {
+   "qid": "Q50602",
+   "name": "Manchester City FC",
+   "crest": "https://crests.football-data.org/65.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "66": {
+   "qid": "Q18656",
+   "name": "Manchester United FC",
+   "crest": "https://crests.football-data.org/66.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "67": {
+   "qid": "Q18716",
+   "name": "Newcastle United FC",
+   "crest": "https://crests.football-data.org/67.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "71": {
+   "qid": "Q18739",
+   "name": "Sunderland AFC",
+   "crest": "https://crests.football-data.org/71.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "73": {
+   "qid": "Q18741",
+   "name": "Tottenham Hotspur FC",
+   "crest": "https://crests.football-data.org/73.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "77": {
+   "qid": "Q8687",
+   "name": "Athletic Club",
+   "crest": "https://crests.football-data.org/77.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "78": {
+   "qid": "Q8701",
+   "name": "Club Atlético de Madrid",
+   "crest": "https://crests.football-data.org/78.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "79": {
+   "qid": "Q10286",
+   "name": "CA Osasuna",
+   "crest": "https://crests.football-data.org/79.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "80": {
+   "qid": "Q8780",
+   "name": "RCD Espanyol de Barcelona",
+   "crest": "https://crests.football-data.org/80.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "81": {
+   "qid": "Q7156",
+   "name": "FC Barcelona",
+   "crest": "https://crests.football-data.org/81.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "82": {
+   "qid": "Q8806",
+   "name": "Getafe CF",
+   "crest": "https://crests.football-data.org/82.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "84": {
+   "qid": "Q8857",
+   "name": "Málaga CF",
+   "crest": "https://crests.football-data.org/84.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "86": {
+   "qid": "Q8682",
+   "name": "Real Madrid CF",
+   "crest": "https://crests.football-data.org/86.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "87": {
+   "qid": "Q10300",
+   "name": "Rayo Vallecano de Madrid",
+   "crest": "https://crests.football-data.org/87.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "88": {
+   "qid": "Q8823",
+   "name": "Levante UD",
+   "crest": "https://crests.football-data.org/88.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "90": {
+   "qid": "Q8723",
+   "name": "Real Betis Balompié",
+   "crest": "https://crests.football-data.org/90.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "92": {
+   "qid": "Q10315",
+   "name": "Real Sociedad de Fútbol",
+   "crest": "https://crests.football-data.org/92.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "94": {
+   "qid": "Q12297",
+   "name": "Villarreal CF",
+   "crest": "https://crests.football-data.org/94.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "95": {
+   "qid": "Q10333",
+   "name": "Valencia CF",
+   "crest": "https://crests.football-data.org/95.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "98": {
+   "qid": "Q1543",
+   "name": "AC Milan",
+   "crest": "https://crests.football-data.org/98.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "99": {
+   "qid": "Q2052",
+   "name": "ACF Fiorentina",
+   "crest": "https://crests.football-data.org/99.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "100": {
+   "qid": "Q2739",
+   "name": "AS Roma",
+   "crest": "https://crests.football-data.org/100.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "102": {
+   "qid": "Q1886",
+   "name": "Atalanta BC",
+   "crest": "https://crests.football-data.org/102.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "103": {
+   "qid": "Q1893",
+   "name": "Bologna FC 1909",
+   "crest": "https://crests.football-data.org/103.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "104": {
+   "qid": "Q1900",
+   "name": "Cagliari Calcio",
+   "crest": "https://crests.football-data.org/104.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "107": {
+   "qid": "Q2074",
+   "name": "Genoa CFC",
+   "crest": "https://crests.football-data.org/107.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "108": {
+   "qid": "Q631",
+   "name": "FC Internazionale Milano",
+   "crest": "https://crests.football-data.org/108.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "109": {
+   "qid": "Q1422",
+   "name": "Juventus FC",
+   "crest": "https://crests.football-data.org/109.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "110": {
+   "qid": "Q2609",
+   "name": "SS Lazio",
+   "crest": "https://crests.football-data.org/110.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "112": {
+   "qid": "Q2693",
+   "name": "Parma Calcio 1913",
+   "crest": "https://crests.football-data.org/112.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "113": {
+   "qid": "Q2641",
+   "name": "SSC Napoli",
+   "crest": "https://crests.football-data.org/113.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "115": {
+   "qid": "Q2798",
+   "name": "Udinese Calcio",
+   "crest": "https://crests.football-data.org/115.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "263": {
+   "qid": "Q223620",
+   "name": "Deportivo Alavés",
+   "crest": "https://crests.football-data.org/263.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "285": {
+   "qid": "Q10512",
+   "name": "Elche CF",
+   "crest": "https://crests.football-data.org/285.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "322": {
+   "qid": "Q19477",
+   "name": "Hull City AFC",
+   "crest": "https://crests.football-data.org/322.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "341": {
+   "qid": "Q1128631",
+   "name": "Leeds United FC",
+   "crest": "https://crests.football-data.org/341.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "349": {
+   "qid": "Q9653",
+   "name": "Ipswich Town FC",
+   "crest": "https://crests.football-data.org/349.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "351": {
+   "qid": "Q19490",
+   "name": "Nottingham Forest FC",
+   "crest": "https://crests.football-data.org/351.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "354": {
+   "qid": "Q19467",
+   "name": "Crystal Palace FC",
+   "crest": "https://crests.football-data.org/354.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "397": {
+   "qid": "Q19453",
+   "name": "Brighton & Hove Albion FC",
+   "crest": "https://crests.football-data.org/397.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "402": {
+   "qid": "Q19571",
+   "name": "Brentford FC",
+   "crest": "https://crests.football-data.org/402.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "454": {
+   "qid": "Q501245",
+   "name": "Venezia FC",
+   "crest": "https://crests.football-data.org/454.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "470": {
+   "qid": "Q845043",
+   "name": "Frosinone Calcio",
+   "crest": "https://crests.football-data.org/470.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "471": {
+   "qid": "Q8603",
+   "name": "US Sassuolo Calcio",
+   "crest": "https://crests.football-data.org/471.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "498": {
+   "qid": "Q75729",
+   "name": "Sporting Clube de Portugal",
+   "crest": "https://crests.football-data.org/498.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "503": {
+   "qid": "Q128446",
+   "name": "FC Porto",
+   "crest": "https://crests.football-data.org/503.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "511": {
+   "qid": "Q19518",
+   "name": "Toulouse FC",
+   "crest": "https://crests.football-data.org/511.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "512": {
+   "qid": "Q218372",
+   "name": "Stade Brestois 29",
+   "crest": "https://crests.football-data.org/512.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "516": {
+   "qid": "Q132885",
+   "name": "Olympique de Marseille",
+   "crest": "https://crests.football-data.org/516.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "519": {
+   "qid": "Q182876",
+   "name": "AJ Auxerre",
+   "crest": "https://crests.football-data.org/519.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "521": {
+   "qid": "Q19516",
+   "name": "Lille OSC",
+   "crest": "https://crests.football-data.org/521.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "522": {
+   "qid": "Q185163",
+   "name": "OGC Nice",
+   "crest": "https://crests.football-data.org/522.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "523": {
+   "qid": "Q704",
+   "name": "Olympique Lyonnais",
+   "crest": "https://crests.football-data.org/523.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "524": {
+   "qid": "Q483020",
+   "name": "Paris Saint-Germain FC",
+   "crest": "https://crests.football-data.org/524.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "525": {
+   "qid": "Q48911",
+   "name": "FC Lorient",
+   "crest": "https://crests.football-data.org/525.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "529": {
+   "qid": "Q19509",
+   "name": "Stade Rennais FC 1901",
+   "crest": "https://crests.football-data.org/529.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "531": {
+   "qid": "Q501693",
+   "name": "ES Troyes AC",
+   "crest": "https://crests.football-data.org/531.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "532": {
+   "qid": "Q845137",
+   "name": "Angers SCO",
+   "crest": "https://crests.football-data.org/532.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "533": {
+   "qid": "Q328658",
+   "name": "Le Havre AC",
+   "crest": "https://crests.football-data.org/533.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "535": {
+   "qid": "Q210864",
+   "name": "Le Mans FC",
+   "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "546": {
+   "qid": "Q191843",
+   "name": "Racing Club de Lens",
+   "crest": "https://crests.football-data.org/546.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "548": {
+   "qid": "Q180305",
+   "name": "AS Monaco FC",
+   "crest": "https://crests.football-data.org/548.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "558": {
+   "qid": "Q8749",
+   "name": "RC Celta de Vigo",
+   "crest": "https://crests.football-data.org/558.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "559": {
+   "qid": "Q10329",
+   "name": "Sevilla FC",
+   "crest": "https://crests.football-data.org/559.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "560": {
+   "qid": "Q8760",
+   "name": "RC Deportivo La Coruña",
+   "crest": "https://crests.football-data.org/560.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "576": {
+   "qid": "Q126334",
+   "name": "RC Strasbourg Alsace",
+   "crest": "https://crests.football-data.org/576.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "586": {
+   "qid": "Q2768",
+   "name": "Torino FC",
+   "crest": "https://crests.football-data.org/586.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "610": {
+   "qid": "Q495299",
+   "name": "Galatasaray SK",
+   "crest": "https://crests.football-data.org/610.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "613": {
+   "qid": "Q6601875",
+   "name": "Fenerbahçe SK",
+   "crest": "https://crests.football-data.org/613.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "666": {
+   "qid": "Q19603",
+   "name": "FC Twente '65",
+   "crest": "https://crests.football-data.org/666.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "670": {
+   "qid": "Q370712",
+   "name": "SBV Excelsior",
+   "crest": "https://crests.football-data.org/670.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "672": {
+   "qid": "Q332664",
+   "name": "Willem II Tilburg",
+   "crest": "https://crests.football-data.org/672.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "673": {
+   "qid": "Q200321",
+   "name": "SC Heerenveen",
+   "crest": "https://crests.football-data.org/673.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "674": {
+   "qid": "Q11938",
+   "name": "PSV",
+   "crest": "https://crests.football-data.org/674.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "675": {
+   "qid": "Q134241",
+   "name": "Feyenoord Rotterdam",
+   "crest": "https://crests.football-data.org/675.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "676": {
+   "qid": "Q24680",
+   "name": "FC Utrecht",
+   "crest": "https://crests.football-data.org/676.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "677": {
+   "qid": "Q24711",
+   "name": "FC Groningen",
+   "crest": "https://crests.football-data.org/677.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "678": {
+   "qid": "Q81888",
+   "name": "AFC Ajax",
+   "crest": "https://crests.football-data.org/678.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "680": {
+   "qid": "Q24904",
+   "name": "ADO Den Haag",
+   "crest": "https://crests.football-data.org/680.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "682": {
+   "qid": "Q191264",
+   "name": "AZ",
+   "crest": "https://crests.football-data.org/682.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "684": {
+   "qid": "Q269151",
+   "name": "PEC Zwolle",
+   "crest": "https://crests.football-data.org/684.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "718": {
+   "qid": "Q749589",
+   "name": "Go Ahead Eagles",
+   "crest": "https://crests.football-data.org/718.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "719": {
+   "qid": "Q692691",
+   "name": "SV 07 Elversberg",
+   "crest": "https://crests.football-data.org/719.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "721": {
+   "qid": "Q702455",
+   "name": "RB Leipzig",
+   "crest": "https://crests.football-data.org/721.png",
+   "checkedAt": "2026-12-15T03:32:17.416Z"
+  },
+  "851": {
+   "qid": "Q190916",
+   "name": "Club Brugge KV",
+   "crest": "https://crests.football-data.org/851.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "930": {
+   "qid": "Q194393",
+   "name": "SK Slavia Praha",
+   "crest": "https://crests.football-data.org/930.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "1044": {
+   "qid": "Q19568",
+   "name": "AFC Bournemouth",
+   "crest": "https://crests.football-data.org/bournemouth.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "1045": {
+   "qid": "Q1051013",
+   "name": "Paris FC",
+   "crest": "https://crests.football-data.org/1045.png",
+   "checkedAt": "2026-12-15T03:32:29.977Z"
+  },
+  "1076": {
+   "qid": "Q19580",
+   "name": "Coventry City FC",
+   "crest": "https://crests.football-data.org/1076.png",
+   "checkedAt": "2026-12-15T03:32:04.513Z"
+  },
+  "1887": {
+   "qid": "Q172969",
+   "name": "FK Shakhtar Donetsk",
+   "crest": "https://crests.football-data.org/1887.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "1899": {
+   "qid": "Q4122219",
+   "name": "PAE AEK",
+   "crest": "https://crests.football-data.org/1899.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "1909": {
+   "qid": "Q875120",
+   "name": "SC Cambuur-Leeuwarden",
+   "crest": "https://crests.football-data.org/1909.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "1912": {
+   "qid": "Q1071713",
+   "name": "Telstar 1963",
+   "crest": "https://crests.football-data.org/1912.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "1915": {
+   "qid": "Q318348",
+   "name": "NEC",
+   "crest": "https://crests.football-data.org/1915.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "1920": {
+   "qid": "Q854167",
+   "name": "Fortuna Sittard",
+   "crest": "https://crests.football-data.org/1920.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "2016": {
+   "qid": "Q392310",
+   "name": "LASK Linz",
+   "crest": "https://crests.football-data.org/2016.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "5335": {
+   "qid": "Q12236",
+   "name": "Real Racing Club de Santander",
+   "crest": "https://crests.football-data.org/5335.png",
+   "checkedAt": "2026-12-15T03:32:10.419Z"
+  },
+  "5720": {
+   "qid": "Q211177",
+   "name": "Viking FK",
+   "crest": "https://crests.football-data.org/5720.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "5721": {
+   "qid": "Q478167",
+   "name": "FK Bodø/Glimt",
+   "crest": "https://crests.football-data.org/5721.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "5890": {
+   "qid": "Q13391",
+   "name": "US Lecce",
+   "crest": "https://crests.football-data.org/5890.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "5911": {
+   "qid": "Q289482",
+   "name": "AC Monza",
+   "crest": "https://crests.football-data.org/5911.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "6806": {
+   "qid": "Q209895",
+   "name": "Sparta Rotterdam",
+   "crest": "https://crests.football-data.org/6806.png",
+   "checkedAt": "2026-12-15T03:32:36.462Z"
+  },
+  "7397": {
+   "qid": "Q1120838",
+   "name": "Como 1907",
+   "crest": "https://crests.football-data.org/7397.png",
+   "checkedAt": "2026-12-15T03:32:23.559Z"
+  },
+  "7509": {
+   "qid": "Q192253",
+   "name": "ŠK Slovan Bratislava",
+   "crest": "https://crests.football-data.org/7509.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  },
+  "10233": {
+   "qid": "Q43082535",
+   "name": "Sabah FK",
+   "crest": "https://crests.football-data.org/10233.png",
+   "checkedAt": "2026-12-15T03:32:54.834Z"
+  }
+ }
+}

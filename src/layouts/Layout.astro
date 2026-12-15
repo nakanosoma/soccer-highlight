@@ -1,0 +1,39 @@
+---
+import { SITE_NAME } from '../lib/config';
+import { PLAYERS_UPDATED } from '../lib/build';
+import videosJson from '../../data/videos.json';
+
+interface Props { title?: string; description?: string }
+const { title, description = '欧州サッカー・Jリーグ・CL などの公式ハイライト動画を、大会・週ごとに一覧できます。日本人選手の所属・出場もひと目でわかります。' } = Astro.props;
+const fullTitle = title ? `${title}｜${SITE_NAME}` : `${SITE_NAME}｜サッカー公式ハイライトまとめ`;
+const updated = (videosJson as { updatedAt: string }).updatedAt;
+const fmt = (iso: string) => iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') : '-';
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5l-2.5 4M8 10L3.5 8.5"/></svg>{SITE_NAME}</a>
+      <div class="header-tools">
+        <label class="jp-toggle"><input type="checkbox" id="jpOnly" /> 日本人所属チームのみ</label>
+        <a href="/players/">日本人選手一覧</a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>動画は各配信元の公式 YouTube チャンネル（U-NEXT フットボール / DAZN Japan / WOWOW サッカー）のものです。同じ試合が複数ある場合は U-NEXT → DAZN → WOWOW の順に表示します。</p>
+      <p>日本人選手の所属は Wikipedia の情報をもとに自動更新しています（{PLAYERS_UPDATED}）。順位表・ロゴ: football-data.org / Wikipedia / TheSportsDB。動画更新: {fmt(updated)}</p>
+    </footer>
+    <script is:inline src="/app.js" defer></script>
+  </body>
+</html>

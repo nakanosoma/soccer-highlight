@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WeekView from '../../components/WeekView.astro';
+import { WEEKS, weekLabel } from '../../lib/build';
+
+export function getStaticPaths() {
+  return WEEKS.map((week) => ({ params: { week } }));
+}
+const { week } = Astro.params;
+---
+<Layout title={`${weekLabel(week!)} のハイライト`}>
+  <WeekView week={week!} />
+</Layout>

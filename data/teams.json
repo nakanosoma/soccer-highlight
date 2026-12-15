@@ -1,0 +1,222 @@
+{
+ "names": {
+  "ACミラン": {
+   "qid": "Q1543",
+   "label": "ACミラン",
+   "en": "AC Milan",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/31vu4p1705226276.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "AFCアヤックス": {
+   "qid": "Q81888",
+   "label": "アヤックス・アムステルダム",
+   "en": "AFC Ajax",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/zg9tii1755495289.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "N:イタリア": {
+   "qid": null,
+   "label": "イタリア",
+   "logo": "https://flagcdn.com/it.svg",
+   "checkedAt": "2026-12-15T03:13:50.143Z"
+  },
+  "N:スペイン": {
+   "qid": null,
+   "label": "スペイン",
+   "logo": "https://flagcdn.com/es.svg",
+   "checkedAt": "2026-12-15T03:13:50.143Z"
+  },
+  "N:セネガル": {
+   "qid": null,
+   "label": "セネガル",
+   "logo": "https://flagcdn.com/sn.svg",
+   "checkedAt": "2026-12-15T03:13:50.143Z"
+  },
+  "N:フランス": {
+   "qid": null,
+   "label": "フランス",
+   "logo": "https://flagcdn.com/fr.svg",
+   "checkedAt": "2026-12-15T03:13:50.143Z"
+  },
+  "アーセナル": {
+   "qid": "Q9617",
+   "label": "アーセナルFC",
+   "en": "Arsenal F.C.",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "アタランタ": {
+   "qid": "Q1886",
+   "label": "アタランタBC",
+   "en": "Atalanta BC",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/qix5ku1780561327.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "インテル・ミラノ": {
+   "qid": "Q631",
+   "label": "インテルナツィオナーレ・ミラノ",
+   "en": "Inter Milan",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/ryhu6d1617113103.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "エスパニョール": {
+   "qid": "Q8780",
+   "label": "RCDエスパニョール",
+   "en": "RCD Espanyol de Barcelona",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/5t6uwc1681703155.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "オサスナ": {
+   "qid": "Q10286",
+   "label": "CAオサスナ",
+   "en": "Club Atlético Osasuna",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/rvspvt1473502960.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "オリンピック・リヨン": {
+   "qid": "Q704",
+   "label": "オリンピック・リヨン",
+   "en": "Olympique Lyonnais",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/blk9771656932845.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "クリスタル・パレス": {
+   "qid": "Q19467",
+   "label": "クリスタル・パレスFC",
+   "en": "Crystal Palace F.C.",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/ia6i3m1656014992.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "サンダーランド": {
+   "qid": "Q18739",
+   "label": "サンダーランドAFC",
+   "en": "Sunderland A.F.C.",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/tprtus1448813498.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ジェノア": {
+   "qid": "Q2074",
+   "label": "ジェノアCFC",
+   "en": "Genoa CFC",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/52s8dn1655553600.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "シント＝トロイデンVV": {
+   "qid": "Q138248",
+   "label": "シント＝トロイデンVV",
+   "en": "Sint-Truidense V.V.",
+   "logo": null,
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "セルタ": {
+   "qid": "Q8749",
+   "label": "セルタ・デ・ビーゴ",
+   "en": "RC Celta de Vigo",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/9ysns21734456007.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "トッテナム": {
+   "qid": "Q18741",
+   "label": "トッテナム・ホットスパーFC",
+   "en": "Tottenham Hotspur F.C.",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/dfyfhl1604094109.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "トレエンセ": {
+   "qid": null,
+   "label": "トレエンセ",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "パナシナイコス": {
+   "qid": "Q4122219",
+   "label": "パナシナイコスFC",
+   "en": "Panathinaikos F.C.",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/vtpwwt1448208397.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ハル・シティ": {
+   "qid": "Q19477",
+   "label": "ハル・シティAFC",
+   "en": "Hull City A.F.C.",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/fbqqda1601726113.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ブライトン": {
+   "qid": "Q19453",
+   "label": "ブライトン・アンド・ホーヴ・アルビオンFC",
+   "en": "Brighton & Hove Albion F.C.",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "フライブルク": {
+   "qid": "Q106394",
+   "label": "SCフライブルク",
+   "en": "SC Freiburg",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/urwtup1473453288.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ボルシア・ドルトムント": {
+   "qid": "Q41420",
+   "label": "ボルシア・ドルトムント",
+   "en": "Borussia Dortmund",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/tqo8ge1716960353.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "マンチェスター・ユナイテッド": {
+   "qid": "Q18656",
+   "label": "マンチェスター・ユナイテッドFC",
+   "en": "Manchester United F.C.",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "モナコ": {
+   "qid": "Q180305",
+   "label": "ASモナコ",
+   "en": "AS Monaco FC",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/exjf5l1678808044.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "モンツァ": {
+   "qid": "Q289482",
+   "label": "モンツァ1912",
+   "en": "AC Monza",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/bxearg1603170113.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ヤギエロニア": {
+   "qid": "Q189170",
+   "label": "ヤギエロニア・ビャウィストク",
+   "en": "Jagiellonia Białystok",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/ucze1y1601404699.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ユヴェントス": {
+   "qid": "Q1422",
+   "label": "ユヴェントスFC",
+   "en": "Juventus FC",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/uxf0gr1742983727.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "レアル・ソシエダ": {
+   "qid": "Q10315",
+   "label": "レアル・ソシエダ",
+   "en": "Real Sociedad",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/vptvpr1473502986.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "レアル・マドリード": {
+   "qid": "Q8682",
+   "label": "レアル・マドリード",
+   "en": "Real Madrid Club de Fútbol",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "ロイヤル・ユニオン・サン＝ジロワーズ": {
+   "qid": "Q196160",
+   "label": "ロイヤル・ユニオン・サン＝ジロワーズ",
+   "en": "Royale Union Saint-Gilloise",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/iwweio1771171723.png/small",
+   "checkedAt": "2026-12-15T02:41:34.337Z"
+  }
+ }
+}
