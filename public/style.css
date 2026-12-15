@@ -62,7 +62,12 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 12px 32px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .team-part { margin-top: 18px; }
 .part-title { font-size: 16px; font-weight: 700; margin: 0 4px 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-.team-part .section-title { margin-top: 14px; }
+.team-part .section-title { margin: 0 4px; }
+.group-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 8px; }
+.seg-sm { font-size: 12px; }
+.seg button { font: inherit; border: 0; background: none; padding: 3px 10px; color: var(--text-2); cursor: pointer; }
+.seg button.seg-on { background: var(--fill-2); color: var(--text); font-weight: 600; }
+.sort-item { display: contents; }
 .section-title .count { font-size: 12px; font-weight: 400; color: var(--text-2); }
 .empty { color: var(--text-2); padding: 24px 4px; }
 

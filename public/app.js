@@ -79,11 +79,22 @@
     f.title = 'ハイライト動画';
     thumb.replaceChildren(f);
   };
+  // チームページ: 大会ごとに 新着順（新しい順）/ 節順（シーズン・節の古い順）を切り替え
+  const sortGroup = (btn) => {
+    const seg = btn.closest('.seg');
+    const grid = seg.closest('.group-head').nextElementSibling;
+    const key = btn.dataset.sort;
+    seg.querySelectorAll('button').forEach((b) => { b.classList.toggle('seg-on', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
+    const items = [...grid.children];
+    items.sort((x, y) => key === 'new' ? y.dataset.new.localeCompare(x.dataset.new) : x.dataset.round.localeCompare(y.dataset.round));
+    grid.append(...items);
+  };
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     const card = btn.closest('.card');
     const a = btn.dataset.action;
     if (a === 'play' && card) play(card);
+    if (a === 'sort') sortGroup(btn);
   });
 })();

@@ -40,8 +40,22 @@ const parts = [
         <h2 class="part-title">{p.title}</h2>
         {p.groups.map((g) => (
           <>
-            <h3 class="section-title">{g.name}<span class="count">{g.matches.length}試合・新しい順</span></h3>
-            <div class="grid">{g.matches.map((m) => <MatchCard match={m} />)}</div>
+            <div class="group-head">
+              <h3 class="section-title">{g.name}<span class="count">{g.matches.length}試合</span></h3>
+              {g.matches.length > 1 && (
+                <div class="seg seg-sm" role="group" aria-label={`${g.name}の並び順`}>
+                  <button type="button" class="seg-on" data-action="sort" data-sort="new" aria-pressed="true">新着順</button>
+                  <button type="button" data-action="sort" data-sort="round" aria-pressed="false">節順</button>
+                </div>
+              )}
+            </div>
+            <div class="grid sortable">
+              {g.matches.map((m) => (
+                <div class="sort-item" data-new={m.publishedAt} data-round={`${m.season}|${String(m.round.order + 100000).padStart(7, '0')}|${m.publishedAt}`}>
+                  <MatchCard match={m} />
+                </div>
+              ))}
+            </div>
           </>
         ))}
       </section>
