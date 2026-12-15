@@ -136,6 +136,8 @@ html { scroll-padding-top: calc(var(--header-h, 53px) + var(--bar-h, 110px) + 8p
 .round-btn:hover { border-color: var(--text-2); color: var(--text); }
 .round-btn.shift-pre { color: var(--pre); background: var(--pre-bg); border-color: transparent; }
 .round-btn.shift-post { color: var(--post); background: var(--post-bg); border-color: transparent; }
+.round-btn.shift-pre:hover { border-color: var(--pre); background: rgba(150,120,255,.28); }
+.round-btn.shift-post:hover { border-color: var(--post); background: rgba(255,170,40,.28); }
 .round-btn.current { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); box-shadow: 0 0 14px var(--accent-bg-2); }
 .round-jump { font-family: var(--font); font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: 999px; text-decoration: none; letter-spacing: 0; }
 .round-jump.shift-pre { color: var(--pre); background: var(--pre-bg); }
