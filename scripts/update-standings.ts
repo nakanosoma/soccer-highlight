@@ -151,12 +151,14 @@ export async function updateStandings(): Promise<{ changed: boolean; errors: str
   const prevLogo = new Map<string, string | null>();
   for (const l of Object.values(file.leagues)) for (const r of l.rows) if (r.qid && r.logo) prevLogo.set(r.qid, r.logo);
 
+  // 手動指定のロゴ（data/logo-overrides.json）を最優先
+  const overrides = readJson<Record<string, { logo?: string }>>('logo-overrides.json', {});
   async function finish(rows: (BaseRow & { qid: string | null; crest?: string | null })[]): Promise<StandingRow[]> {
     const lab = await labels([...new Set(rows.map((r) => r.qid).filter((x): x is string => !!x))]);
     const out: StandingRow[] = [];
     for (const { crest, ...r } of rows) {
       const known = r.qid ? byQid.get(r.qid) : undefined;
-      let logo = crest ?? known?.logo ?? (r.qid ? prevLogo.get(r.qid) : null) ?? null;
+      let logo = (r.qid ? overrides[r.qid]?.logo : undefined) ?? crest ?? known?.logo ?? (r.qid ? prevLogo.get(r.qid) : null) ?? null;
       if (!logo && r.qid && newLogos < MAX_NEW_LOGOS) {
         newLogos++;
         logo = await findLogo(lab.get(r.qid)?.en ?? r.title, false);

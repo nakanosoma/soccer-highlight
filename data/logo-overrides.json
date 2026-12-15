@@ -1,0 +1,23 @@
+{
+ "_説明": "自動で取れないロゴを手動で指定する（キー: Wikidata の Q-ID）。ここにあるロゴが最優先で使われる",
+ "Q376635": {
+  "name": "SVズルテ・ワレヘム",
+  "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/67/Zulte-Waregem_logo.svg/120px-Zulte-Waregem_logo.svg.png"
+ },
+ "Q916199": {
+  "name": "OHルーヴェン",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/OH_LEUVEN.png/120px-OH_LEUVEN.png"
+ },
+ "Q138248": {
+  "name": "シント＝トロイデンVV",
+  "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/60/Sint-Truidense_VV_logo.svg/120px-Sint-Truidense_VV_logo.svg.png"
+ },
+ "Q823384": {
+  "name": "清水エスパルス",
+  "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/60/Shimizu_S-Pulse_logo.svg/120px-Shimizu_S-Pulse_logo.svg.png"
+ },
+ "Q3029309": {
+  "name": "V・ファーレン長崎",
+  "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/e/e5/V-Varen_Nagasaki_logo.svg/120px-V-Varen_Nagasaki_logo.svg.png"
+ }
+}

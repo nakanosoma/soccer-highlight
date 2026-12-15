@@ -6,6 +6,7 @@ import videosJson from '../../data/videos.json';
 import playersJson from '../../data/players.json';
 import teamsJson from '../../data/teams.json';
 import fdTeamsJson from '../../data/fd-teams.json';
+import logoOverridesJson from '../../data/logo-overrides.json';
 import { CHANNELS, TABS, WEEK_BOUNDARY_HOUR_JST, channelById, competitionById, WOMEN_LEAGUE } from './config';
 import { extractAppearances, parseVideo, stripEmoji } from './parse';
 import { canonicalTeamName, countryName, shortHash, teamInitials, teamKey } from './teams';
@@ -24,6 +25,9 @@ const teams = (teamsJson as TeamsFile).names as Record<string, TeamEntry>;
 const crestByQid = new Map(
   Object.values((fdTeamsJson as FdTeamsFile).teams).filter((t) => t.qid && t.crest).map((t) => [t.qid!, t.crest!]),
 );
+// 手動指定のロゴ（data/logo-overrides.json）を最優先
+for (const [qid, v] of Object.entries(logoOverridesJson as Record<string, { logo?: string } | string>))
+  if (qid.startsWith('Q') && typeof v === 'object' && v.logo) crestByQid.set(qid, v.logo);
 // 8 リーグのクラブは順位表のロゴも使う
 for (const l of Object.values((standingsJson as StandingsFile).leagues))
   for (const r of l.rows) if (r.qid && r.logo && !crestByQid.has(r.qid)) crestByQid.set(r.qid, r.logo);
@@ -370,6 +374,7 @@ export function standingsFor(league: string): { season: string; updated: string 
     rows: l.rows.map((r) => ({
       ...r,
       slug: r.qid ?? `x-${shortHash(r.title)}`,
+      logo: (r.qid && crestByQid.get(r.qid)) || r.logo,
       display: shortClubName(r.name),
       players: league === 'j1' ? [] : currentPlayersOf(r.qid),
     })),
