@@ -1,5 +1,5 @@
 ---
-import { OTHER_URL, roundGroups, shiftedLinks, WEEKS, weekLabel, tabsForWeek, sectionsForWeek, latestWeekForTab, neighborWeeks, SEASONS, seasonSlug, STANDINGS_TABS } from '../lib/build';
+import { ONE_PAGE_TABS, onePageUrl, roundGroups, shiftedLinks, WEEKS, weekLabel, tabsForWeek, sectionsForWeek, latestWeekForTab, neighborWeeks, SEASONS, seasonSlug, STANDINGS_TABS } from '../lib/build';
 import MatchCard from './MatchCard.astro';
 
 interface Props { week: string }
@@ -19,8 +19,8 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
   <div class="sticky-bar">
   <nav class="tabs" aria-label="大会">
     <a class="tab has tab-new" href="/">新着</a>
-    {tabs.map((t) => t.id === 'other'
-      ? (OTHER_URL ? <a class="tab has" href={OTHER_URL} data-latest={t.latest ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>)
+    {tabs.map((t) => ONE_PAGE_TABS.includes(t.id)
+      ? (onePageUrl(t.id) ? <a class="tab has" href={onePageUrl(t.id)} data-latest={t.latest ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>)
       : <button type="button" class={`tab ${t.count ? 'has' : 'off'}`} data-tab={t.id} data-latest={t.latest ?? ''} aria-controls={`panel-${t.id}`}>{t.name}</button>
     )}
   </nav>
@@ -44,7 +44,7 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
   </div>
   </div>
 
-  {tabs.filter((t) => t.id !== 'other').map((t) => {
+  {tabs.filter((t) => !ONE_PAGE_TABS.includes(t.id)).map((t) => {
     const sections = sectionsForWeek(week, t.id);
     const fallback = sections.length ? null : latestWeekForTab(t.id, week) ?? latestWeekForTab(t.id);
     const nb = neighborWeeks(t.id, week);

@@ -2,7 +2,7 @@
 // 全節表示: シーズンの全ハイライトを節ごとのまとまりで時系列に（前倒し・延期分は実施した位置に別のまとまりで）
 import Layout from '../../../layouts/Layout.astro';
 import MatchCard from '../../../components/MatchCard.astro';
-import { OTHER_URL, SEASONS, allRoundsFor, type RoundGroup, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
+import { ONE_PAGE_TABS, onePageUrl, SEASONS, allRoundsFor, type RoundGroup, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS } from '../../../lib/build';
 import { TABS } from '../../../lib/config';
 
 export function getStaticPaths() {
@@ -12,6 +12,8 @@ const { ref } = Astro.props;
 const tabName = TABS.find((t) => t.id === ref.tab)?.name ?? '';
 // その他タブは種類（プレシーズンマッチ・スーパーカップなど）をまとめて 1 ページに。大会ごとのまとまりを最初の試合順に
 const merged = ref.tab === 'other';
+// その他・代表は 1 ページだけ（全節・週ごと・節ごとの切り替えなし）
+const onePage = ONE_PAGE_TABS.includes(ref.tab);
 const groups: RoundGroup[] = merged
   ? SEASONS.filter((s) => s.tab === 'other' && s.season === ref.season)
       .flatMap((s) => allRoundsFor(s.competitionId, s.season).map((g) => ({ ...g, label: g.label === s.competitionName ? g.label : `${s.competitionName} ${g.label}` })))
@@ -28,19 +30,19 @@ const slug = seasonSlug(ref.season);
 // 各まとまりに番号を振り、元の節の見出しから同じ節の前倒し・延期分へリンクする
 const gid = (i: number) => `g${i}`;
 ---
-<Layout title={`${pageTitle} ${ref.season}${merged ? "" : " 全節"}`}>
+<Layout title={`${pageTitle} ${ref.season}${onePage ? "" : " 全節"}`}>
   <section class="all-view">
     <div class="sticky-bar">
       <nav class="tabs" aria-label="大会">
         <a class="tab has tab-new" href="/">新着</a>
         {TABS.map((t) => {
           const s = SEASONS.find((x) => x.tab === t.id);
-          if (t.id === 'other') return OTHER_URL ? <a class={`tab has${ref.tab === 'other' ? ' active' : ''}`} href={OTHER_URL}>{t.name}</a> : <span class="tab off">{t.name}</span>;
+          if (ONE_PAGE_TABS.includes(t.id)) return onePageUrl(t.id) ? <a class={`tab has${ref.tab === t.id ? ' active' : ''}`} href={onePageUrl(t.id)!}>{t.name}</a> : <span class="tab off">{t.name}</span>;
           return s ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={`/a/${s.competitionId}/${seasonSlug(s.season)}/`}>{t.name}</a> : <span class="tab off">{t.name}</span>;
         })}
       </nav>
       <div class="toolbar">
-        {merged ? <span></span> : (
+        {onePage ? <span></span> : (
           <div class="seg" role="group" aria-label="表示単位">
             <span class="seg-on">全節</span>
             <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>
