@@ -51,6 +51,14 @@ const gid = (i: number) => `g${i}`;
           </select>
         </div>
       </div>
+      {/* 節へ移動するボタン（今見ている節は app.js が強調） */}
+      <nav class="round-jumps" aria-label="節へ移動">
+        {groups.map((g, gi) => (
+          <a class={`round-btn${g.shift ? ` shift-${g.shift}` : ''}`} href={`#${gid(gi)}`} data-target={gid(gi)}>
+            {g.label.replace(/^第/, '').replace(/節（前倒し）$/, '節 前倒し').replace(/節（延期分）$/, '節 延期')}
+          </a>
+        ))}
+      </nav>
     </div>
     {groups.map((g, gi) => (
       <section class="comp-section" id={gid(gi)}>

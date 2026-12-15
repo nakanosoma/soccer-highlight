@@ -17,6 +17,27 @@
   if (window.ResizeObserver) new ResizeObserver(setHeights).observe(header);
   addEventListener('resize', setHeights);
 
+  // ---- 全節: 節ボタン。押すとその節へ、スクロールに合わせて今の節を強調 ----
+  const jumps = $('.round-jumps');
+  if (jumps) {
+    const btns = $$('.round-btn', jumps);
+    const mark = () => {
+      const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0) + ($('.sticky-bar')?.offsetHeight ?? 0) + 12;
+      let cur = btns[0];
+      for (const b of btns) {
+        const sec = document.getElementById(b.dataset.target);
+        if (sec && !sec.closest('[hidden]') && sec.offsetParent && sec.getBoundingClientRect().top <= line) cur = b;
+      }
+      btns.forEach((b) => b.classList.toggle('current', b === cur));
+      if (cur) {
+        const r = cur.getBoundingClientRect(), jr = jumps.getBoundingClientRect();
+        if (r.left < jr.left || r.right > jr.right) jumps.scrollLeft += r.left - jr.left - jr.width / 2 + r.width / 2;
+      }
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+
   // ---- 日本人所属チームのみ ----
   const jp = $('#jpOnly');
   const applyJp = () => {
