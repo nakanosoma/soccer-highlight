@@ -53,7 +53,7 @@
     if (fromHash >= 0) cur = fromHash;
     const show = () => {
       panels.forEach((p, i) => (p.hidden = i !== cur));
-      $('#roundLabel').textContent = panels[cur]?.dataset.label ?? '';
+      $('#roundSelect').value = String(cur);
       $('[data-action="round-prev"]').disabled = cur <= 0;
       $('[data-action="round-next"]').disabled = cur >= panels.length - 1;
       if (panels[cur]) history.replaceState(null, '', '#' + encodeURIComponent(panels[cur].dataset.label));
@@ -62,6 +62,7 @@
       if (e.target.closest('[data-action="round-prev"]') && cur > 0) { cur--; show(); }
       if (e.target.closest('[data-action="round-next"]') && cur < panels.length - 1) { cur++; show(); }
     });
+    $('#roundSelect').addEventListener('change', (e) => { cur = Number(e.target.value); show(); });
     show();
   }
   $$('select[data-action="navigate"]').forEach((s) => s.addEventListener('change', () => (location.href = s.value)));

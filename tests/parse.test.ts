@@ -126,3 +126,7 @@ test('見出しからの出場情報', () => {
   assert.deepEqual(extractAppearances('久保建英がフル出場！PK誘発など攻守に存在感', []), [{ name: '久保建英', appearance: 'フル出場' }]);
   assert.deepEqual(extractAppearances('日本人6選手が出場', []), []);
 });
+
+test('ピッチレベルハイライトは種類 pitch', () => {
+  assert.equal(parseVideo(v('【ピッチレベルハイライト｜リヴァプール v アーセナル】プレミアリーグ2026/27 第9節'))!.kind, 'pitch');
+});

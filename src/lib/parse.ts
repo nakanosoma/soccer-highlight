@@ -61,6 +61,7 @@ function findMatchup(segments: string[]): { index: number; home: string; away: s
 }
 
 export function parseKind(title: string): HighlightKind {
+  if (/ピッチレベル/.test(title)) return 'pitch';
   if (/ロングハイライト|フルハイライト|長尺/.test(title)) return 'long';
   if (/ショートハイライト|\d+分ハイライト/.test(title)) return 'short';
   return 'normal';

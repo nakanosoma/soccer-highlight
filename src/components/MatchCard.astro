@@ -7,7 +7,7 @@ interface Props { match: MatchView; showRound?: boolean; showCompetition?: boole
 const { match: m, showRound = true, showCompetition = false } = Astro.props;
 const shiftLabel = m.shift === 'pre' ? `${m.round.label}・前倒し` : m.shift === 'post' ? `${m.round.label}・延期分` : m.round.label;
 const hasJp = m.jp.length > 0 || m.home.isJapan || m.away.isJapan;
-const KIND: Record<string, string> = { long: 'ロング', normal: '', short: 'ショート' };
+const KIND: Record<string, string> = { long: 'ロング', normal: '', short: 'ショート', pitch: 'ピッチレベル' };
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const homeJp = m.jp.filter((p) => p.team === 'home');
 const awayJp = m.jp.filter((p) => p.team === 'away');

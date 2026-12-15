@@ -6,9 +6,9 @@ U-NEXT フットボール / DAZN Japan / WOWOW サッカーの公式 YouTube ハ
 ## 仕組み
 
 ```
-GitHub Actions（毎時）
+GitHub Actions（4 時間ごと）
   ├ 動画収集      scripts/collect-videos.ts   → data/videos.json
-  ├ 日本人選手    scripts/update-players.ts   → data/players.json（Wikipedia、毎時。移籍を日時つきで記録）
+  ├ 日本人選手    scripts/update-players.ts   → data/players.json（Wikipedia、更新のたび。移籍を日時つきで記録）
   ├ チーム・ロゴ  scripts/resolve-teams.ts    → data/teams.json（Wikidata + TheSportsDB、代表は国旗）
   ├ 順位表        scripts/update-standings.ts → data/standings.json
   │                 6 リーグ: football-data.org（キー未設定・失敗時は Wikipedia）／ベルギー・J1: 英語版 Wikipedia
@@ -38,7 +38,7 @@ npm test         # タイトル解析のテスト
 5. Actions タブ →「ハイライト自動更新」→ Run workflow で `backfill` にチェックして実行（過去分の取り込み）
 6. **Vercel** で「Add New → Project」→ このリポジトリを選択 → そのまま Deploy
 
-以降は毎時自動で更新されます。失敗した場合は GitHub からメールが届きます。
+以降は 4 時間ごとに自動で更新されます。失敗した場合は GitHub からメールが届きます。
 
 ## よくある調整
 

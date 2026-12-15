@@ -28,7 +28,7 @@ const crestByQid = new Map(
 for (const l of Object.values((standingsJson as StandingsFile).leagues))
   for (const r of l.rows) if (r.qid && r.logo && !crestByQid.has(r.qid)) crestByQid.set(r.qid, r.logo);
 
-const KIND_RANK: Record<HighlightKind, number> = { long: 0, normal: 1, short: 2 };
+const KIND_RANK: Record<HighlightKind, number> = { long: 0, normal: 1, short: 2, pitch: 3 };
 
 // ---- 週 ----
 
@@ -116,11 +116,29 @@ function videoView(p: ParsedVideo): VideoView {
   };
 }
 
+/** 8 リーグのクラブ（順位表に載っているクラブ）の所属リーグ */
+const leagueOfQid = new Map<string, string>();
+for (const [id, l] of Object.entries((standingsJson as StandingsFile).leagues))
+  for (const r of l.rows) if (r.qid) leagueOfQid.set(r.qid, id);
+
+/**
+ * 動画タイトルのリーグ名が間違っている場合（例: PSV の試合が「プレミアリーグ」）に、チームの所属リーグで正す。
+ * タイトルがリーグ戦で、両チームとも同じ別リーグのクラブの場合のみ変更する。
+ */
+function fixLeague(p: ParsedVideo): ParsedVideo {
+  if (competitionById(p.competitionId)?.type !== 'league' || !leagueOfQid.size) return p;
+  const lh = leagueOfQid.get(teamEntry(p.home, false)?.qid ?? '');
+  const la = leagueOfQid.get(teamEntry(p.away, false)?.qid ?? '');
+  if (lh && lh === la && lh !== p.competitionId) return { ...p, competitionId: lh };
+  return p;
+}
+
 function buildMatches(): MatchView[] {
   const groups = new Map<string, ParsedVideo[]>();
   for (const v of videos) {
-    const p = parseVideo(v);
-    if (!p) continue;
+    const parsed = parseVideo(v);
+    if (!parsed) continue;
+    const p = fixLeague(parsed);
     const comp = competitionById(p.competitionId);
     const women = !!comp?.women;
     const id = (n: string) => teamEntry(n, women)?.qid ?? canonicalTeamName(n);
@@ -132,7 +150,9 @@ function buildMatches(): MatchView[] {
   const out: MatchView[] = [];
   for (const [key, list] of groups) {
     const prio = (p: ParsedVideo) => channelById(p.video.channel).priority;
-    list.sort((a, b) => prio(a) - prio(b) || KIND_RANK[a.kind] - KIND_RANK[b.kind] || a.video.publishedAt.localeCompare(b.video.publishedAt));
+    // ピッチレベルは配信元にかかわらず最後（通常・ショートがなければ使う）
+    const pitch = (p: ParsedVideo) => (p.kind === 'pitch' ? 1 : 0);
+    list.sort((a, b) => pitch(a) - pitch(b) || prio(a) - prio(b) || KIND_RANK[a.kind] - KIND_RANK[b.kind] || a.video.publishedAt.localeCompare(b.video.publishedAt));
     const primary = list[0];
     const comp = competitionById(primary.competitionId);
     const women = !!comp?.women;

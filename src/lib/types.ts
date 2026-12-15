@@ -76,7 +76,8 @@ export interface ParsedRound {
   order: number;
 }
 
-export type HighlightKind = 'long' | 'normal' | 'short';
+/** pitch: ピッチレベルハイライト（他の種類がない場合のみ使う） */
+export type HighlightKind = 'long' | 'normal' | 'short' | 'pitch';
 
 export interface ParsedVideo {
   video: RawVideo;

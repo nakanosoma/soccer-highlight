@@ -32,7 +32,12 @@ const weekUrl = (w: string) => (w === WEEKS[0] ? '/' : `/w/${w}/`);
       </div>
       <div class="week-nav">
         <button type="button" class="icon-btn" data-action="round-prev" aria-label="前の節">‹</button>
-        <div class="week-label"><strong id="roundLabel"></strong><span class="week-sub">{ref.competitionName}</span></div>
+        <div class="week-label">
+          <select id="roundSelect" class="round-select" aria-label="節を選ぶ">
+            {rounds.map((r, i) => <option value={i}>{r.label}</option>)}
+          </select>
+          <span class="week-sub">{ref.competitionName}</span>
+        </div>
         <button type="button" class="icon-btn" data-action="round-next" aria-label="次の節">›</button>
       </div>
       <div class="selects">

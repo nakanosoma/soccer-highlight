@@ -60,6 +60,9 @@ main { max-width: 1480px; margin: 0 auto; padding: 0 12px 32px; }
 .comp-name { color: var(--text-2); font-weight: 500; }
 .comp-section + .comp-section { margin-top: 24px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; align-items: start; }
+.round-select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 16px; font-weight: 700; color: var(--text); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 4px center; border: 1px solid transparent; border-radius: 6px; padding: 2px 20px 2px 8px; cursor: pointer; text-align: center; }
+.round-select:hover, .round-select:focus { border-color: var(--border-strong); }
+.round-select option { font-weight: 400; color: #000; }
 .team-part { margin-top: 18px; }
 .part-title { font-size: 16px; font-weight: 700; margin: 0 4px 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .team-part .section-title { margin: 0 4px; }
