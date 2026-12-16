@@ -147,6 +147,14 @@ for (const [id, l] of Object.entries((standingsJson as StandingsFile).leagues))
   for (const r of l.rows) if (r.qid) leagueOfQid.set(r.qid, id);
 
 /**
+ * トップチームではない所属（ユース・下部組織）。Wikipedia の一覧で U19・ユースなどの区分、
+ * または 8 リーグのクラブなのに「その他」区分（例: バルセロナの下部組織の選手）。
+ * 「その他」でも下部リーグのクラブ（アンテケラなど）はトップチームとして扱う。
+ */
+const isAcademy = (m: Membership) =>
+  /U\d{2}|ユース|フベニール/.test(m.league) || (/^(男子)?その他$/.test(m.league) && !!m.clubQid && leagueOfQid.has(m.clubQid));
+
+/**
  * 動画タイトルのリーグ名が間違っている場合（例: PSV の試合が「プレミアリーグ」）に、チームの所属リーグで正す。
  * タイトルがリーグ戦で、両チームとも同じ別リーグのクラブの場合のみ変更する。
  */
@@ -196,7 +204,7 @@ function buildMatches(): MatchView[] {
       };
       for (const side of ['home', 'away'] as const) {
         for (const m of (sideQid[side] && membershipsByQid.get(sideQid[side]!)) || []) {
-          if (activeAt(m, firstAt)) jp.set(m.player, { name: m.player, team: side });
+          if (activeAt(m, firstAt) && !isAcademy(m)) jp.set(m.player, { name: m.player, team: side });
         }
       }
       for (const a of extractAppearances(headline, knownNames)) {
@@ -471,7 +479,7 @@ function leagueLabel(m: Membership): string {
 export function currentPlayersByCountry() {
   const videoClubs = new Set(Object.values(teams).map((t) => t.qid).filter(Boolean));
   const TOP = /^プレミアリーグ$|プリメーラ・ディビシオン|ラ・リーガ|男子1部|ブンデスリーガ$|セリエA$|リーグ・アン|エールディヴィジ$|^1部|その他の1部|ウィメンズ・スーパーリーグ|リーガF|女子1部|フラウエン・エールディヴィジ/;
-  const cur = players.memberships.filter((m) => m.until === null && (TOP.test(m.league) || (m.clubQid && videoClubs.has(m.clubQid))));
+  const cur = players.memberships.filter((m) => m.until === null && !isAcademy(m) && (TOP.test(m.league) || (m.clubQid && videoClubs.has(m.clubQid))));
   const byCountry = new Map<string, Map<string, Membership[]>>();
   for (const m of cur) {
     const c = byCountry.get(m.country) ?? new Map<string, Membership[]>();
@@ -513,7 +521,7 @@ export const shortClubName = (n: string) => {
 const currentPlayersOf = (qid: string | null | undefined) =>
   qid
     ? (membershipsByQid.get(qid) ?? [])
-        .filter((m) => activeAt(m, new Date().toISOString()) && !/U\d{2}|ユース|フベニール|^その他$/.test(m.league))
+        .filter((m) => activeAt(m, new Date().toISOString()) && !isAcademy(m))
         .map((m) => m.player)
     : [];
 
