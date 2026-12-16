@@ -3,7 +3,7 @@
   "premier": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "rows": [
     {
      "pos": 1,
@@ -330,7 +330,7 @@
   "laliga": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "rows": [
     {
      "pos": 1,
@@ -657,7 +657,7 @@
   "bundesliga": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "rows": [
     {
      "pos": 1,
@@ -952,7 +952,7 @@
   "seriea": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "rows": [
     {
      "pos": 1,
@@ -1279,7 +1279,7 @@
   "ligue1": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "rows": [
     {
      "pos": 1,
@@ -1487,7 +1487,7 @@
      "title": "Le Mans FC",
      "qid": "Q210864",
      "name": "ルマン",
-     "logo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
+     "logo": "https://crests.football-data.org/535.png"
     },
     {
      "pos": 14,
@@ -1574,7 +1574,7 @@
   "eredivisie": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "rows": [
     {
      "pos": 1,
@@ -1874,14 +1874,14 @@
     {
      "code": "USG",
      "title": "Royale Union Saint-Gilloise",
-     "played": 13,
-     "won": 11,
+     "played": 14,
+     "won": 12,
      "drawn": 2,
      "lost": 0,
-     "gf": 34,
+     "gf": 38,
      "ga": 8,
-     "gd": 26,
-     "pts": 35,
+     "gd": 30,
+     "pts": 38,
      "pos": 1,
      "qid": "Q196160",
      "name": "ロイヤル・ユニオン・サン＝ジロワーズ",
@@ -1890,18 +1890,34 @@
     {
      "code": "CLU",
      "title": "Club Brugge KV",
-     "played": 13,
-     "won": 10,
+     "played": 14,
+     "won": 11,
      "drawn": 1,
      "lost": 2,
-     "gf": 33,
-     "ga": 13,
-     "gd": 20,
-     "pts": 31,
+     "gf": 35,
+     "ga": 14,
+     "gd": 21,
+     "pts": 34,
      "pos": 2,
      "qid": "Q190916",
      "name": "クラブ・ブルッヘ",
      "logo": "https://crests.football-data.org/851.png"
+    },
+    {
+     "code": "GNT",
+     "title": "KAA Gent",
+     "played": 14,
+     "won": 9,
+     "drawn": 2,
+     "lost": 3,
+     "gf": 23,
+     "ga": 12,
+     "gd": 11,
+     "pts": 29,
+     "pos": 3,
+     "qid": "Q18232",
+     "name": "ヘント",
+     "logo": "https://r2.thesportsdb.com/images/media/team/badge/48e27o1750703124.png/small"
     },
     {
      "code": "CHA",
@@ -1914,7 +1930,7 @@
      "ga": 18,
      "gd": 10,
      "pts": 29,
-     "pos": 3,
+     "pos": 4,
      "qid": "Q19585",
      "name": "シャルルロワ",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/xai3my1774152125.png/small"
@@ -1930,26 +1946,10 @@
      "ga": 12,
      "gd": 7,
      "pts": 29,
-     "pos": 4,
+     "pos": 5,
      "qid": "Q187528",
      "name": "アンデルレヒト",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/auindn1771129464.png/small"
-    },
-    {
-     "code": "GNT",
-     "title": "KAA Gent",
-     "played": 13,
-     "won": 9,
-     "drawn": 1,
-     "lost": 3,
-     "gf": 21,
-     "ga": 10,
-     "gd": 11,
-     "pts": 28,
-     "pos": 5,
-     "qid": "Q18232",
-     "name": "ヘント",
-     "logo": "https://r2.thesportsdb.com/images/media/team/badge/48e27o1750703124.png/small"
     },
     {
      "code": "STA",
@@ -2000,22 +2000,6 @@
      "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/67/Zulte-Waregem_logo.svg/120px-Zulte-Waregem_logo.svg.png"
     },
     {
-     "code": "LOM",
-     "title": "Lommel SK",
-     "played": 14,
-     "won": 4,
-     "drawn": 5,
-     "lost": 5,
-     "gf": 17,
-     "ga": 17,
-     "gd": 0,
-     "pts": 17,
-     "pos": 9,
-     "qid": "Q1668203",
-     "name": "ロンメル",
-     "logo": "https://r2.thesportsdb.com/images/media/team/badge/gj2c1v1658141968.png/small"
-    },
-    {
      "code": "BEV",
      "title": "SK Beveren",
      "played": 14,
@@ -2026,10 +2010,26 @@
      "ga": 23,
      "gd": -6,
      "pts": 17,
-     "pos": 10,
+     "pos": 9,
      "qid": "Q509170",
      "name": "ベフェレン",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/w40kf11657733729.png/small"
+    },
+    {
+     "code": "LOM",
+     "title": "Lommel SK",
+     "played": 14,
+     "won": 4,
+     "drawn": 5,
+     "lost": 5,
+     "gf": 17,
+     "ga": 17,
+     "gd": 0,
+     "pts": 17,
+     "pos": 10,
+     "qid": "Q1668203",
+     "name": "ロンメル",
+     "logo": "https://r2.thesportsdb.com/images/media/team/badge/gj2c1v1658141968.png/small"
     },
     {
      "code": "OHL",
@@ -2066,13 +2066,13 @@
     {
      "code": "WES",
      "title": "KVC Westerlo",
-     "played": 13,
+     "played": 14,
      "won": 4,
      "drawn": 2,
-     "lost": 7,
-     "gf": 26,
-     "ga": 33,
-     "gd": -7,
+     "lost": 8,
+     "gf": 27,
+     "ga": 35,
+     "gd": -8,
      "pts": 14,
      "pos": 13,
      "qid": "Q849544",
@@ -2082,14 +2082,14 @@
     {
      "code": "STR",
      "title": "Sint-Truidense VV",
-     "played": 13,
+     "played": 14,
      "won": 3,
-     "drawn": 4,
+     "drawn": 5,
      "lost": 6,
-     "gf": 27,
-     "ga": 27,
+     "gf": 29,
+     "ga": 29,
      "gd": 0,
-     "pts": 13,
+     "pts": 14,
      "pos": 14,
      "qid": "Q138248",
      "name": "シント＝トロイデンVV",
@@ -2114,13 +2114,13 @@
     {
      "code": "MEC",
      "title": "KV Mechelen",
-     "played": 13,
+     "played": 14,
      "won": 3,
      "drawn": 3,
-     "lost": 7,
+     "lost": 8,
      "gf": 15,
-     "ga": 28,
-     "gd": -13,
+     "ga": 32,
+     "gd": -17,
      "pts": 12,
      "pos": 16,
      "qid": "Q113000",
