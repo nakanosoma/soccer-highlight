@@ -324,3 +324,9 @@ body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only 
 .standings .team-col { white-space: nowrap; }
 .st-team-row { display: flex; align-items: center; }
 .st-team-row .fav-btn { margin-left: 8px; padding: 0 4px; height: 22px; }
+/* ☆は図形で描く（枠線のみ→登録済みは塗りつぶし） */
+.fav-btn svg { display: block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.fav-btn.on svg { fill: currentColor; }
+.st-team-row .fav-btn { height: auto; padding: 2px; }
+/* 順位表: 日本人選手以外の数字は中央寄せ */
+.standings .num { text-align: center; padding-left: 8px; padding-right: 8px; }

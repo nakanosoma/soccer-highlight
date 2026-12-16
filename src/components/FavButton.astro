@@ -1,6 +1,7 @@
 ---
 // お気に入り登録ボタン（☆/★）。登録はこのブラウザ内のみ（app.js が localStorage に保存）
+// 文字の☆はフォントによって下にずれるため、図形（SVG）で描く
 interface Props { slug: string; name: string; logo?: string | null; size?: 'sm' | 'lg' }
 const { slug, name, logo, size = 'sm' } = Astro.props;
 ---
-<button type="button" class={`fav-btn fav-${size}`} data-fav={slug} data-fav-name={name} data-fav-logo={logo ?? ''} aria-pressed="false" aria-label={`${name} をお気に入りに登録`} title="お気に入りに登録"><span class="fav-off" aria-hidden="true">☆</span><span class="fav-on" aria-hidden="true">★</span></button>
+<button type="button" class={`fav-btn fav-${size}`} data-fav={slug} data-fav-name={name} data-fav-logo={logo ?? ''} aria-pressed="false" aria-label={`${name} をお気に入りに登録`} title="お気に入りに登録"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3-4.57-4.46 6.32-.92z" /></svg></button>
