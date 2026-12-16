@@ -394,6 +394,11 @@ export const leagueAllUrl = (tab: string): string | null => {
 
 /** 1 ページのタブの行き先: 最新の試合がある大会・シーズンのページ */
 export const onePageUrl = (tab: string): string | null => {
+  // 代表タブは日本代表を最初に表示する（年代別代表の試合が新しくても）
+  if (tab === 'national') {
+    const j = MATCHES.filter((x) => x.competitionId === 'japan').sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
+    if (j) return `/a/japan/${seasonSlug(j.season)}/`;
+  }
   const m = LATEST_BY_TAB.get(tab);
   return m ? `/a/${m.competitionId}/${seasonSlug(m.season)}/` : null;
 };
