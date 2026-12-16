@@ -3,6 +3,7 @@
  *  - 動画: 毎回
  *  - 日本人選手の所属: 移籍期間中（6/1〜9/5, 1/1〜2/5）は毎日、それ以外は週 1 回（月曜）
  *  - チーム（ロゴ・国旗）: 新しいチーム名が出たときだけ問い合わせ
+ *  - クラブの国・所属リーグ: 新しいクラブはすぐ、それ以外は 30 日ごと（Wikidata）
  *  - 順位表: 毎回（6 リーグは football-data.org、ベルギー・J1 は Wikipedia）
  *  - CL 出場クラブのロゴ: 週 1 回（football-data.org）
  * 失敗した処理があれば最後に終了コード 1 で終わる（GitHub からメール通知が届く）。
@@ -11,6 +12,7 @@ import { collectVideos } from './collect-videos';
 import { updatePlayers } from './update-players';
 import { resolveTeams } from './resolve-teams';
 import { updateStandings } from './update-standings';
+import { updateClubInfo } from './update-club-info';
 import { FD_KEY, updateClCrests } from './football-data';
 import { readJson, writeJson } from './util';
 
@@ -46,6 +48,12 @@ async function main() {
     const t = await resolveTeams();
     if (t.unresolved.length) console.log(`[update] 未解決のチーム名（data/team-aliases.json に追加すると改善）: ${t.unresolved.join(', ')}`);
   } catch (e) { errors.push(`チーム解決: ${(e as Error).message}`); }
+
+  // クラブの国・所属リーグ（新しいクラブはすぐ、それ以外は 30 日ごと）
+  try {
+    const c = await updateClubInfo();
+    if (c.updated) console.log(`[update] クラブの国・リーグ: ${c.updated} クラブを確認`);
+  } catch (e) { errors.push(`クラブの国・リーグ: ${(e as Error).message}`); }
 
   try {
     const s = await updateStandings();

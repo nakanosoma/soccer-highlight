@@ -7,11 +7,12 @@ import playersJson from '../../data/players.json';
 import teamsJson from '../../data/teams.json';
 import fdTeamsJson from '../../data/fd-teams.json';
 import logoOverridesJson from '../../data/logo-overrides.json';
+import clubInfoJson from '../../data/club-info.json';
 import { CHANNELS, TABS, WEEK_BOUNDARY_HOUR_JST, channelById, competitionById, WOMEN_LEAGUE } from './config';
 import { extractAppearances, parseVideo, stripEmoji } from './parse';
 import { canonicalTeamName, countryName, shortHash, teamInitials, teamKey } from './teams';
 import type {
-  FdTeamsFile, HighlightKind, JpPlayer, MatchView, Membership, ParsedVideo, PlayersFile, TeamEntry, TeamView, TeamsFile, VideoView, VideosFile,
+  ClubInfoFile, FdTeamsFile, HighlightKind, JpPlayer, MatchView, Membership, ParsedVideo, PlayersFile, TeamEntry, TeamView, TeamsFile, VideoView, VideosFile,
 } from './types';
 
 const videosFile = loadVideos();
@@ -472,6 +473,9 @@ export const PLAYERS_UPDATED = players.updatedAt;
 function leagueLabel(m: Membership): string {
   const lg = m.clubQid ? leagueOfQid.get(m.clubQid) : undefined;
   if (lg) return competitionById(lg)?.name ?? m.league;
+  // 8 リーグ以外: Wikidata の所属リーグ（「プリメーラ・フェデラシオン」など）
+  const info = m.clubQid ? clubInfo.clubs[m.clubQid] : undefined;
+  if (info?.league) return info.league;
   if (/^(その他の)?\d部$/.test(m.league)) return `${m.country} ${m.league.replace('その他の', '')}`;
   return m.league;
 }
@@ -493,6 +497,7 @@ export function currentPlayersByCountry() {
     .map(([country, clubs]) => ({
       country,
       clubs: [...clubs].map(([, ms]) => ({
+        slug: ms[0].clubQid && TEAM_PAGES.has(ms[0].clubQid) ? ms[0].clubQid : null,
         club: ms[0].clubName + (/女子|ウィメン|フラウエン|リーガF|プルミエール/.test(ms[0].league) && !/女子|ウィメン|WFC|LFC/.test(ms[0].clubName) ? '（女子）' : ''),
         league: leagueLabel(ms[0]),
         // ロゴ: 順位表・手動指定のロゴ（crestByQid）→ 動画に出たチームのロゴ
@@ -546,8 +551,18 @@ export const STANDINGS_TABS = Object.keys(standings.leagues);
 
 // ---- チームページ ----
 
+/** 8 リーグの国 */
+const LEAGUE_COUNTRY: Record<string, string> = {
+  premier: 'イングランド', laliga: 'スペイン', bundesliga: 'ドイツ', seriea: 'イタリア',
+  ligue1: 'フランス', eredivisie: 'オランダ', belgium: 'ベルギー', j1: '日本',
+};
+const clubInfo = clubInfoJson as ClubInfoFile;
+
 export interface TeamPage {
   slug: string;
+  /** 国と所属リーグ（8 リーグは順位表、それ以外は Wikidata） */
+  country: string | null;
+  leagueName: string | null;
   name: string;
   logo: string | null;
   flag: boolean;
@@ -561,7 +576,7 @@ export const TEAM_PAGES: Map<string, TeamPage> = (() => {
   const map = new Map<string, TeamPage>();
   for (const m of MATCHES) {
     for (const t of [m.home, m.away]) {
-      const p = map.get(t.slug) ?? { slug: t.slug, name: t.name, logo: t.logo, flag: t.flag, qid: t.slug.startsWith('Q') ? t.slug : null, matches: [], players: [], standing: null };
+      const p = map.get(t.slug) ?? { slug: t.slug, name: t.name, logo: t.logo, flag: t.flag, qid: t.slug.startsWith('Q') ? t.slug : null, country: null, leagueName: null, matches: [], players: [], standing: null };
       p.matches.push(m);
       map.set(t.slug, p);
     }
@@ -570,13 +585,28 @@ export const TEAM_PAGES: Map<string, TeamPage> = (() => {
     const s = standingsFor(league)!;
     const leagueName = competitionById(league)?.name ?? league;
     for (const row of s.rows) {
-      const p = map.get(row.slug) ?? { slug: row.slug, name: row.display, logo: row.logo, flag: false, qid: row.qid, matches: [], players: [], standing: null };
+      const p = map.get(row.slug) ?? { slug: row.slug, name: row.display, logo: row.logo, flag: false, qid: row.qid, country: null, leagueName: null, matches: [], players: [], standing: null };
       p.logo ??= row.logo;
       p.standing = { league, leagueName, row };
       map.set(row.slug, p);
     }
   }
+  // 日本人選手の所属クラブは、ハイライトがなくてもページを作る（日本人選手一覧から移動できるように）
+  for (const m of players.memberships) {
+    if (!m.clubQid || m.until !== null || map.has(m.clubQid) || WOMEN_LEAGUE.test(m.league)) continue;
+    const logo = crestByQid.get(m.clubQid) || Object.values(teams).find((t) => t.qid === m.clubQid)?.logo || null;
+    map.set(m.clubQid, { slug: m.clubQid, name: m.clubName, logo, flag: false, qid: m.clubQid, country: null, leagueName: null, matches: [], players: [], standing: null });
+  }
+  const countryOfClub = new Map(players.memberships.filter((m) => m.clubQid).map((m) => [m.clubQid!, m.country]));
   for (const p of map.values()) {
+    if (p.standing) {
+      p.country = LEAGUE_COUNTRY[p.standing.league] ?? null;
+      p.leagueName = p.standing.leagueName;
+    } else if (p.qid) {
+      const info = clubInfo.clubs[p.qid];
+      p.country = info?.country ?? countryOfClub.get(p.qid) ?? null;
+      p.leagueName = info?.league ?? null;
+    }
     p.matches.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
     p.players = p.standing?.league === 'j1' ? [] : currentPlayersOf(p.qid);
   }

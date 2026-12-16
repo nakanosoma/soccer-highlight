@@ -294,3 +294,11 @@ body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only 
 .doc-page ul { padding-left: 20px; }
 .site-footer a { color: var(--text-2); }
 .site-footer a:hover { color: var(--accent); }
+
+/* チームページ: 国 */
+.team-country { color: var(--text); margin-right: 8px; }
+/* 日本人選手一覧: カード全体をチームページへのリンクに */
+.club-list .club { position: relative; }
+.club-link { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+.club:has(.club-link) { cursor: pointer; transition: border-color .15s, background .15s; }
+.club:has(.club-link):hover { border-color: var(--accent); }

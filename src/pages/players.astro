@@ -14,6 +14,7 @@ const total = groups.reduce((n, g) => n + g.clubs.reduce((k, c) => k + c.players
         <ul class="club-list">
           {g.clubs.map((c) => (
             <li class="club">
+              {c.slug && <a class="club-link" href={`/t/${c.slug}/`} aria-label={`${c.club} のチームページ`}></a>}
               {c.logo ? <img class="logo" src={c.logo} alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" /> : <span class="logo logo-ph" aria-hidden="true">{c.club.slice(0, 2)}</span>}
               <div>
                 <div class="club-name">{c.club}<span class="league">{c.league}</span></div>

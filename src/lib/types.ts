@@ -179,3 +179,8 @@ export interface StandingsFile {
 export interface FdTeamsFile {
   teams: Record<string, { qid: string | null; name: string; crest: string | null; checkedAt: string }>;
 }
+
+/** クラブの国と所属リーグ（Wikidata）。キーは Q-ID */
+export interface ClubInfoFile {
+  clubs: Record<string, { country?: string; league?: string; checkedAt: string }>;
+}
