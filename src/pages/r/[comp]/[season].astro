@@ -21,6 +21,7 @@ const weekUrl = (w: string) => `/w/${w}/`;
     <div class="sticky-bar">
     <nav class="tabs" aria-label="大会">
       <a class="tab has tab-new" href="/">新着</a>
+        <a class="tab has tab-fav" href="/f/">お気に入り</a>
       {TABS.map((t) => {
         const s = SEASONS.find((x) => x.tab === t.id);
         if (ONE_PAGE_TABS.includes(t.id)) return onePageUrl(t.id) ? <a class="tab has" href={onePageUrl(t.id)!}>{t.name}</a> : <span class="tab off">{t.name}</span>;

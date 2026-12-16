@@ -182,5 +182,81 @@
     if (a === 'play' && card) play(card);
     if (a === 'sort') sortGroup(btn);
   });
+  // ---- お気に入りのチーム（このブラウザ内のみ）: ☆ボタンで登録・解除 ----
+  const FAV = 'favTeams';
+  const loadFav = () => { try { return JSON.parse(store.get(FAV) || '[]'); } catch { return []; } };
+  let favs = loadFav();
+  const isFav = (slug) => favs.some((f) => f.slug === slug);
+  const paintFav = () => $$('.fav-btn').forEach((b) => {
+    const on = isFav(b.dataset.fav);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.title = on ? 'お気に入りから外す' : 'お気に入りに登録';
+    b.setAttribute('aria-label', `${b.dataset.favName} を${on ? 'お気に入りから外す' : 'お気に入りに登録'}`);
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.fav-btn');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const slug = b.dataset.fav;
+    favs = isFav(slug) ? favs.filter((f) => f.slug !== slug) : [...favs, { slug, name: b.dataset.favName, logo: b.dataset.favLogo || '' }];
+    store.set(FAV, JSON.stringify(favs));
+    paintFav();
+  }, true);
+  paintFav();
+
+  // ---- お気に入りタブ: 登録したチームのページから試合を集め、新しい順に表示 ----
+  const favView = $('.fav-view');
+  if (favView) {
+    const grid = $('#favGrid'), filter = $('#favFilter'), sub = $('#favSub');
+    const LIMIT = 60;
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    (async () => {
+      $('#favEmpty').hidden = favs.length > 0;
+      if (!favs.length) { $('#favLoading').hidden = true; return; }
+      const items = new Map(); // 動画 ID → { el, at, teams }
+      await Promise.all(favs.map(async (f) => {
+        try {
+          const html = await (await fetch(`/t/${f.slug}/`)).text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          for (const it of doc.querySelectorAll('.sort-item')) {
+            const card = it.querySelector('.card');
+            const id = card?.dataset.id;
+            if (!id) continue;
+            const cur = items.get(id) ?? { el: card, at: it.dataset.new, teams: new Set() };
+            cur.teams.add(f.slug);
+            items.set(id, cur);
+          }
+        } catch {}
+      }));
+      $('#favLoading').hidden = true;
+      let active = '';
+      const show = () => {
+        const list = [...items.values()].filter((x) => !active || x.teams.has(active)).sort((a, b) => b.at.localeCompare(a.at));
+        const shown = active ? list : list.slice(0, LIMIT);
+        grid.replaceChildren(...shown.map((x) => {
+          const card = document.importNode(x.el, true);
+          // チームページのカードには大会名がないため付け足す
+          const meta = $('.card-meta', card);
+          if (meta && !$('.comp', meta) && card.dataset.comp) meta.insertAdjacentHTML('afterbegin', `<span class="comp">${esc(card.dataset.comp)}</span>`);
+          card.classList.toggle('watched', watched.has(card.dataset.id));
+          return card;
+        }));
+        sub.textContent = active
+          ? `${favs.find((f) => f.slug === active)?.name ?? ''} ${list.length}試合`
+          : `${favs.length}チームの新しいハイライト ${shown.length}試合`;
+        $$('.fav-chip', filter).forEach((c) => c.classList.toggle('on', c.dataset.team === active));
+        if (jp) applyJp();
+      };
+      filter.innerHTML = `<button type="button" class="fav-chip" data-team="">すべて</button>` +
+        favs.map((f) => `<button type="button" class="fav-chip" data-team="${esc(f.slug)}">${f.logo ? `<img src="${esc(f.logo)}" alt="" width="18" height="18" referrerpolicy="no-referrer">` : ''}${esc(f.name)}</button>`).join('') +
+        `<span class="fav-note">解除はチームページ・順位表・日本人選手一覧の ★ から</span>`;
+      filter.addEventListener('click', (e) => { const c = e.target.closest('.fav-chip'); if (c) { active = c.dataset.team; show(); } });
+      show();
+      setHeights();
+    })();
+  }
+
   document.documentElement.classList.remove('js-loading');
 })();

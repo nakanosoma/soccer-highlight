@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import MatchCard from '../../components/MatchCard.astro';
+import FavButton from '../../components/FavButton.astro';
 import { TEAM_PAGES } from '../../lib/build';
 import { TABS, competitionById } from '../../lib/config';
 
@@ -25,7 +26,7 @@ const sorted = [...groups.entries()]
     <header class="team-head sticky-bar">
       {team.logo ? <img class={team.flag ? 'logo-lg flag' : 'logo-lg'} src={team.logo} alt="" width="56" height="56" referrerpolicy="no-referrer" /> : <span class="logo-lg logo-ph" aria-hidden="true">{team.name.slice(0, 2)}</span>}
       <div>
-        <h1>{team.name}</h1>
+        <h1>{team.name}<FavButton slug={team.slug} name={team.name} logo={team.logo} size="lg" /></h1>
         {team.standing ? (
           <p class="team-standing">{team.country && <span class="team-country">{team.country}</span>}<a href={`/s/${team.standing.league}/`}>{team.standing.leagueName} {team.standing.row.pos}位</a>　{team.standing.row.played}試合 {team.standing.row.won}勝 {team.standing.row.drawn}分 {team.standing.row.lost}敗 勝ち点{team.standing.row.pts}</p>
         ) : (team.country || team.leagueName) && (

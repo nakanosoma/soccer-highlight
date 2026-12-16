@@ -43,6 +43,7 @@ const startIdx = onePage ? -1 : groups.map((g, i) => (g.shift ? -1 : i)).filter(
     <div class="sticky-bar">
       <nav class="tabs" aria-label="大会">
         <a class="tab has tab-new" href="/">新着</a>
+        <a class="tab has tab-fav" href="/f/">お気に入り</a>
         {TABS.map((t) => {
           const s = SEASONS.find((x) => x.tab === t.id && !isDomesticCup(x.competitionId)) ?? SEASONS.find((x) => x.tab === t.id);
           if (ONE_PAGE_TABS.includes(t.id)) return onePageUrl(t.id) ? <a class={`tab has${ref.tab === t.id ? ' active' : ''}`} href={onePageUrl(t.id)!}>{t.name}</a> : <span class="tab off">{t.name}</span>;

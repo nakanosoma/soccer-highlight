@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Tabs from '../../components/Tabs.astro';
+import FavButton from '../../components/FavButton.astro';
 import { STANDINGS_TABS, standingsFor, SEASONS, seasonSlug, latestWeekForTab, WEEKS, cupPageUrl } from '../../lib/build';
 import { competitionById, SHOW_WEEK_AND_ROUND_VIEWS } from '../../lib/config';
 
@@ -48,6 +49,7 @@ const weekUrl = (w: string) => `/w/${w}/`;
                 {r.logo ? <img class="logo-sm" src={r.logo} alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer" /> : <span class="logo-sm logo-ph" aria-hidden="true">{r.display.slice(0, 1)}</span>}
                 <span>{r.display}</span>
               </a>
+              <FavButton slug={r.slug} name={r.display} logo={r.logo} />
             </td>
             <td class="num">{r.played}</td><td class="num">{r.won}</td><td class="num">{r.drawn}</td><td class="num">{r.lost}</td>
             <td class="num">{r.gf}</td><td class="num">{r.ga}</td><td class="num">{r.gd > 0 ? `+${r.gd}` : r.gd}</td><td class="num pts">{r.pts}</td>

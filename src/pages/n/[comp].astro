@@ -23,6 +23,7 @@ const cupUrl = cupPageUrl(ref.tab, ref.season);
     <div class="sticky-bar">
       <nav class="tabs" aria-label="大会">
         <a class="tab has tab-new" href="/">新着</a>
+        <a class="tab has tab-fav" href="/f/">お気に入り</a>
         {TABS.map((t) => {
           const u = ONE_PAGE_TABS.includes(t.id) ? onePageUrl(t.id) : leagueNewUrl(t.id);
           return u ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={u} data-latest={LATEST_BY_TAB.get(t.id)?.publishedAt ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;

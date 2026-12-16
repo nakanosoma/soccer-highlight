@@ -13,7 +13,7 @@ const homeJp = m.jp.filter((p) => p.team === 'home');
 const awayJp = m.jp.filter((p) => p.team === 'away');
 const otherJp = m.jp.filter((p) => p.team === null);
 ---
-<article class="card" data-jp={hasJp ? '1' : '0'} data-id={m.primary.id} data-embed={m.primary.embeddable ? '1' : '0'}>
+<article class="card" data-comp={m.competitionName} data-jp={hasJp ? '1' : '0'} data-id={m.primary.id} data-embed={m.primary.embeddable ? '1' : '0'}>
   <div class="thumb">
     <button class="thumb-cover" type="button" data-action="play" aria-label={`${m.home.name} 対 ${m.away.name} のハイライトを再生`}>
       <img class="thumb-img" alt="" src={`https://i.ytimg.com/vi/${m.primary.id}/mqdefault.jpg`} loading="lazy" decoding="async" />

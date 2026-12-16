@@ -19,6 +19,7 @@ const roundUrl = (tab: string, comp?: string, season?: string) => {
   <div class="sticky-bar">
   <nav class="tabs" aria-label="大会">
     <a class="tab has tab-new" href="/">新着</a>
+        <a class="tab has tab-fav" href="/f/">お気に入り</a>
     {tabs.map((t) => ONE_PAGE_TABS.includes(t.id)
       ? (onePageUrl(t.id) ? <a class="tab has" href={onePageUrl(t.id)} data-latest={t.latest ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>)
       : <button type="button" class={`tab ${t.count ? 'has' : 'off'}`} data-tab={t.id} data-latest={t.latest ?? ''} aria-controls={`panel-${t.id}`}>{t.name}</button>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { currentPlayersByCountry, PLAYERS_UPDATED } from '../lib/build';
+import FavButton from '../components/FavButton.astro';
 const groups = currentPlayersByCountry();
 const total = groups.reduce((n, g) => n + g.clubs.reduce((k, c) => k + c.players.length, 0), 0);
 ---
@@ -20,6 +21,7 @@ const total = groups.reduce((n, g) => n + g.clubs.reduce((k, c) => k + c.players
                 <div class="club-name">{c.club}<span class="league">{c.league}</span></div>
                 <div class="club-players">{c.players.join('、')}</div>
               </div>
+              {c.slug && <FavButton slug={c.slug} name={c.club} logo={c.logo} />}
             </li>
           ))}
         </ul>

@@ -302,3 +302,23 @@ body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only 
 .club-link { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
 .club:has(.club-link) { cursor: pointer; transition: border-color .15s, background .15s; }
 .club:has(.club-link):hover { border-color: var(--accent); }
+
+/* お気に入り */
+.tab-fav, .tab-fav.active { color: #ffd84d; }
+.fav-btn { position: relative; z-index: 2; flex: none; display: inline-grid; place-items: center; background: none; border: 0; padding: 2px 4px; margin-left: 6px; cursor: pointer; color: var(--text-2); font-size: 18px; line-height: 1; border-radius: 6px; vertical-align: middle; transition: color .15s, transform .15s; }
+.fav-btn:hover { color: #ffd84d; transform: scale(1.15); }
+.fav-btn .fav-on { display: none; }
+.fav-btn.on { color: #ffd84d; }
+.fav-btn.on .fav-on { display: inline; }
+.fav-btn.on .fav-off { display: none; }
+.fav-lg { font-size: 28px; margin-left: 12px; font-style: normal; }
+.club .fav-btn { margin-left: auto; align-self: flex-start; }
+.fav-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 0 10px; }
+.fav-filter:empty { display: none; }
+.fav-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fav-chip img { width: 18px; height: 18px; object-fit: contain; }
+.fav-chip:hover { border-color: var(--border-strong); color: var(--text); }
+.fav-chip.on { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.fav-note { font-size: 12px; color: var(--off); margin-left: 4px; }
+/* 順位表: チーム名と ☆ を 1 行に */
+.standings .team-col { white-space: nowrap; }

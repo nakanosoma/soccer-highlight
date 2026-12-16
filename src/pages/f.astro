@@ -1,0 +1,34 @@
+---
+// お気に入り: このブラウザで登録したチームの試合を新しい順に。中身は app.js が各チームページから集めて表示する
+import Layout from '../layouts/Layout.astro';
+import { LATEST_BY_TAB, ONE_PAGE_TABS, onePageUrl, leagueNewUrl } from '../lib/build';
+import { TABS } from '../lib/config';
+
+const target = (tab: string) => (ONE_PAGE_TABS.includes(tab) ? onePageUrl(tab) : leagueNewUrl(tab));
+---
+<Layout title="お気に入り">
+  <section class="fav-view">
+    <div class="sticky-bar">
+      <nav class="tabs" aria-label="大会">
+        <a class="tab has tab-new" href="/">新着</a>
+        <span class="tab has tab-fav active">お気に入り</span>
+        {TABS.map((t) => {
+          const u = target(t.id);
+          return u ? <a class="tab has" href={u} data-latest={LATEST_BY_TAB.get(t.id)?.publishedAt ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
+        })}
+      </nav>
+      <div class="toolbar">
+        <span></span>
+        <div class="week-label">
+          <strong>お気に入り</strong>
+          <span class="week-sub" id="favSub"></span>
+        </div>
+        <span></span>
+      </div>
+      <nav class="fav-filter" id="favFilter" aria-label="チームで絞り込み"></nav>
+    </div>
+    <p class="empty" id="favEmpty" hidden>お気に入りのチームはまだありません。チームページ・順位表・日本人選手一覧の ☆ を押すと登録できます（このブラウザ内に保存）。</p>
+    <p class="empty" id="favLoading">読み込み中…</p>
+    <div class="grid" id="favGrid"></div>
+  </section>
+</Layout>

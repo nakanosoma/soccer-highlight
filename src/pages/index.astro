@@ -13,6 +13,7 @@ const target = (tab: string) => (ONE_PAGE_TABS.includes(tab) ? onePageUrl(tab) :
     <div class="sticky-bar">
       <nav class="tabs" aria-label="大会">
         <span class="tab has tab-new active">新着</span>
+        <a class="tab has tab-fav" href="/f/">お気に入り</a>
         {TABS.map((t) => {
           const u = target(t.id);
           return u ? <a class="tab has" href={u} data-latest={LATEST_BY_TAB.get(t.id)?.publishedAt ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
