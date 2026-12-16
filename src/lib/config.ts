@@ -55,6 +55,8 @@ export interface CompetitionConfig {
   national?: boolean;
   /** 日本人所属バッジを付けない（J リーグ等） */
   noJpBadge?: boolean;
+  /** 国内カップ戦（リーグのタブの中の「カップ戦」ページにまとめる） */
+  domesticCup?: boolean;
 }
 
 /**
@@ -74,6 +76,17 @@ export const COMPETITIONS: CompetitionConfig[] = [
   { id: 'supercup', name: 'スーパーカップ', tab: 'other', pattern: /スーパーカップ|スーパー杯|スハール|コミュニティ・?シールド|スーペルコ(パ|ッパ)|トロフェ・デ・シャンピオン/, type: 'cup' },
   // U-NEXT は「プレシーズンマッチ」、DAZN は「親善試合」と表記するが同じ種類の試合なのでまとめる
   { id: 'preseason', name: 'プレシーズンマッチ', tab: 'other', pattern: /プレシーズン|親善試合|フレンドリーマッチ/, type: 'cup' },
+  // 国内カップ戦: 各リーグのタブの中にまとめる（リーグ名より先に判定）
+  { id: 'facup', name: 'FAカップ', tab: 'premier', pattern: /FAカップ/, type: 'cup', domesticCup: true },
+  { id: 'carabao', name: 'カラバオカップ', tab: 'premier', pattern: /カラバオ|EFLカップ/, type: 'cup', domesticCup: true },
+  { id: 'copadelrey', name: 'コパ・デル・レイ', tab: 'laliga', pattern: /コパ・?デル・?レイ|国王杯/, type: 'cup', domesticCup: true },
+  { id: 'dfbpokal', name: 'DFBポカール', tab: 'bundesliga', pattern: /DFB\s?ポカール|DFBカップ/, type: 'cup', domesticCup: true },
+  { id: 'coppaitalia', name: 'コッパ・イタリア', tab: 'seriea', pattern: /コッパ・?イタリア/, type: 'cup', domesticCup: true },
+  { id: 'coupedefrance', name: 'クープ・ドゥ・フランス', tab: 'ligue1', pattern: /クープ・?ドゥ・?フランス|フランス杯/, type: 'cup', domesticCup: true },
+  { id: 'knvbcup', name: 'KNVBカップ', tab: 'eredivisie', pattern: /KNVB/, type: 'cup', domesticCup: true },
+  { id: 'belgiancup', name: 'ベルギーカップ', tab: 'belgium', pattern: /ベルギーカップ|クロッキー・?カップ/, type: 'cup', domesticCup: true },
+  { id: 'levain', name: 'ルヴァンカップ', tab: 'j1', pattern: /ルヴァン/, type: 'cup', domesticCup: true, noJpBadge: true },
+  { id: 'emperorscup', name: '天皇杯', tab: 'j1', pattern: /天皇杯/, type: 'cup', domesticCup: true, noJpBadge: true },
   { id: 'uecl', name: 'カンファレンスリーグ', tab: 'uecl', pattern: /カンファレンスリーグ|(^|[^A-Z])ECL/, type: 'cup' },
   { id: 'uel', name: 'ヨーロッパリーグ', tab: 'uel', pattern: /ヨーロッパリーグ|(^|[^A-Z])EL\s?\d{4}|【ELトピック/, type: 'cup' },
   { id: 'ucl', name: 'チャンピオンズリーグ', tab: 'ucl', pattern: /チャンピオンズリーグ|(^|[^A-Z])CL\s?\d{4}/, type: 'cup' },
@@ -87,7 +100,7 @@ export const COMPETITIONS: CompetitionConfig[] = [
   { id: 'j1', name: 'J1リーグ', tab: 'j1', pattern: /J1リーグ/, type: 'league', noJpBadge: true },
 ];
 
-/** 対象外の大会・動画（国内カップ戦、J2 以下など） */
+/** 対象外の大会・動画（J2 以下、サッカー以外など） */
 /** 日本が出ていなければ対象外にする A 代表の大会 */
 export const OTHER_NATIONAL = /ネーションズリーグ|国際親善試合|ワールドカップ.*予選|欧州選手権予選|EURO.*予選/;
 
@@ -95,7 +108,7 @@ export const OTHER_NATIONAL = /ネーションズリーグ|国際親善試合|�
 export const WOMEN_LEAGUE = /女子|ウィメン|Women|Frauen|フラウエン|リーガF|プルミエール|WSL|スーパーリーグ/;
 
 export const EXCLUDED_COMPETITIONS =
-  /FAカップ|カラバオ|EFLカップ|コパ・デル・レイ|スーペルコパ|DFBポカール|コッパ・イタリア|スーペルコッパ|クープ・ドゥ・フランス|KNVBカップ|ルヴァン|天皇杯|J2リーグ|J3リーグ|ボクシング|ラグビー|野球|バスケ|F1|テニス|ゴルフ/;
+  /スーペルコパ|スーペルコッパ|J2リーグ|J3リーグ|ボクシング|ラグビー|野球|バスケ|F1|テニス|ゴルフ/;
 
 /** 試合ハイライトではない動画 */
 export const EXCLUDED_VIDEO =

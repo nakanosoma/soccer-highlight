@@ -74,6 +74,8 @@ const KO_ROUNDS: [RegExp, string, number][] = [
   [/決勝/, '決勝', 1040],
   [/ラウンド16|ベスト16|R16/, 'ラウンド16', 1010],
   [/ラウンド32|ベスト32/, 'ラウンド32', 1005],
+  [/ラウンド64|ベスト64/, 'ラウンド64', 1003],
+  [/ラウンド128/, 'ラウンド128', 1002],
   [/プレーオフ/, 'プレーオフ', 1000],
   [/グループ\s*([A-Z])/, 'グループ$1', 500],
 ];
@@ -96,6 +98,12 @@ export function parseRound(text: string): ParsedRound {
     const n = Number(md[1]);
     return { label: `第${n}節`, num: n, order: n };
   }
+  // カップ戦の「3回戦」など
+  const kai = t.match(/(\d+)\s?回戦/);
+  if (kai) {
+    const n = Number(kai[1]);
+    return { label: `${n}回戦${leg}`, num: null, order: 900 + n + (leg.includes('2') ? 0.5 : 0) };
+  }
   for (const [re, label, order] of KO_ROUNDS) {
     const m = t.match(re);
     if (m) {
@@ -115,11 +123,14 @@ export function seasonFromDate(iso: string): string {
 }
 
 export function parseSeason(text: string, comp: CompetitionConfig, publishedAt: string): string {
+  // 国内カップ戦はクラブのシーズン中に行うので公開日で決める（「2025-26」のようなタイトルの書き間違いがあるため）
+  if (comp.domesticCup) return seasonFromDate(publishedAt);
   const t = normalizeText(text);
   const m = t.match(/(20\d{2})\s?[\/\-–]\s?(\d{2})(?!\d)/);
   if (m) return `${m[1]}/${m[2]}`;
   // プレシーズンマッチ・スーパーカップはクラブのシーズン（2026/27）の始まりの試合なので、年だけの表記でもシーズンで数える
-  if (comp.type === 'cup' && comp.id !== 'preseason' && comp.id !== 'supercup') {
+  // 国内カップ戦も「26/27」のような表記が多く、クラブのシーズンで数える
+  if (comp.type === 'cup' && comp.id !== 'preseason' && comp.id !== 'supercup' && !comp.domesticCup) {
     const y = t.match(/(20\d{2})/);
     if (y) return y[1];
     return String(new Date(publishedAt).getUTCFullYear());

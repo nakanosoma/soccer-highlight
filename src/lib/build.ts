@@ -361,10 +361,26 @@ export const ONE_PAGE_TABS = ['other', 'national'];
 /** 大会ごとの新着に出す試合数 */
 export const LEAGUE_NEW_COUNT = 30;
 
-/** 大会タブの最初の表示（大会ごとの新着）。同じタブに複数の大会があれば最新の試合がある大会 */
+export const isDomesticCup = (competitionId: string) => !!competitionById(competitionId)?.domesticCup;
+
+/** 大会タブの最初の表示（大会ごとの新着）。リーグのタブはリーグの新着（カップ戦も含む）。なければ最新の試合がある大会 */
 export const leagueNewUrl = (tab: string): string | null => {
+  if (MATCHES.some((m) => m.competitionId === tab)) return `/n/${tab}/`;
   const m = LATEST_BY_TAB.get(tab);
   return m ? `/n/${m.competitionId}/` : null;
+};
+
+/** リーグのタブの「カップ戦」ページ（そのタブの国内カップ戦をまとめた 1 ページ）。同じシーズンがなければ最新のシーズン */
+export const cupPageUrl = (tab: string, season?: string): string | null => {
+  const cups = SEASONS.filter((s) => s.tab === tab && isDomesticCup(s.competitionId));
+  const s = cups.find((x) => x.season === season) ?? cups[0];
+  return s ? `/a/${s.competitionId}/${s.slug}/` : null;
+};
+
+/** 全節ページの行き先: リーグ本体（カップ戦ではない大会）の最新シーズン */
+export const leagueAllUrl = (tab: string): string | null => {
+  const s = SEASONS.find((x) => x.tab === tab && !isDomesticCup(x.competitionId));
+  return s ? `/a/${s.competitionId}/${s.slug}/` : null;
 };
 
 /** 1 ページのタブの行き先: 最新の試合がある大会・シーズンのページ */

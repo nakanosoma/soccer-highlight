@@ -104,8 +104,18 @@ test('除外: 切り抜き・インタビュー・ゴール集・トピック・
   ]) assert.equal(parseVideo(v(t)), null, t);
 });
 
-test('除外: 国内カップ戦', () => {
-  assert.equal(parseVideo(v('【アーセナル v チェルシー｜ハイライト】FAカップ 2026/27 3回戦')), null);
+test('国内カップ戦: リーグのタブに入り、クラブのシーズンと「n回戦」で数える', () => {
+  const fa = parseVideo(v('【アーセナル v チェルシー｜ハイライト】FAカップ 2026/27 3回戦'))!;
+  assert.equal(fa.competitionId, 'facup');
+  assert.equal(fa.round.label, '3回戦');
+  const cdr = parseVideo(v('【カルタヘナ v セビージャ｜ショートハイライト】コパ・デル・レイ26/27 3回戦'))!;
+  assert.equal(cdr.competitionId, 'copadelrey');
+  assert.equal(cdr.season, '2026/27');
+  const cb = parseVideo(v('【マンチェスター・シティ×ブラッドフォード｜ハイライト】カラバオカップ 準々決勝｜2026-27シーズン'))!;
+  assert.equal(cb.competitionId, 'carabao');
+  assert.equal(cb.round.label, '準々決勝');
+  assert.equal(parseVideo(v('【フランクフルト v ドルトムント｜ハイライト】DFBポカール 2026/27 3回戦'))!.competitionId, 'dfbpokal');
+  assert.equal(parseVideo(v('【ボローニャ×パレルモ｜ハイライト】コッパ・イタリア ラウンド16｜2026-27シーズン'))!.competitionId, 'coppaitalia');
 });
 
 test('節・ラウンドの解析', () => {
