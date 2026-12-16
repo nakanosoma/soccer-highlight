@@ -603,6 +603,13 @@
    "label": "アルトグリーニッケ",
    "checkedAt": "2026-12-16T06:13:08.404Z"
   },
+  "アルバセテ": {
+   "qid": "Q576285",
+   "label": "アルバセテ・バロンピエ",
+   "en": "Albacete Balompié",
+   "logo": null,
+   "checkedAt": "2026-12-16T23:00:10.623Z"
+  },
   "アンジェ": {
    "qid": "Q845137",
    "label": "アンジェSCO",
@@ -789,6 +796,11 @@
    "en": "1. FC Kaiserslautern",
    "logo": null,
    "checkedAt": "2026-12-16T06:13:08.404Z"
+  },
+  "カステジョン": {
+   "qid": null,
+   "label": "カステジョン",
+   "checkedAt": "2026-12-16T23:00:10.623Z"
   },
   "ガラタサライ": {
    "qid": "Q495299",
@@ -1598,6 +1610,13 @@
    "logo": null,
    "checkedAt": "2026-12-16T06:13:08.404Z"
   },
+  "マメロディ・サンダウンズ": {
+   "qid": "Q784965",
+   "label": "マメロディ・サンダウンズFC",
+   "en": "Mamelodi Sundowns F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-16T23:00:10.623Z"
+  },
   "マラガ": {
    "qid": "Q8857",
    "label": "マラガCF",
@@ -1840,6 +1859,11 @@
    "en": "Real Madrid Club de Fútbol",
    "logo": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png/small",
    "checkedAt": "2026-12-15T02:41:34.337Z"
+  },
+  "レウスFCR": {
+   "qid": null,
+   "label": "レウスFCR",
+   "checkedAt": "2026-12-16T23:00:10.623Z"
   },
   "レッチェ": {
    "qid": "Q13391",
