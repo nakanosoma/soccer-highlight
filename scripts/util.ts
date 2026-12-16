@@ -8,7 +8,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 if (existsSync(join(ROOT, '.env'))) process.loadEnvFile(join(ROOT, '.env'));
 export const dataPath = (name: string) => join(ROOT, 'data', name);
 
-export const UA = 'soccer-highlight-bot/1.0 (+https://github.com/)';
+export const UA = 'soccer-highlight-bot/1.0 (+https://github.com/nakanosoma/soccer-highlight)';
 
 export function readJson<T>(name: string, fallback: T): T {
   const p = dataPath(name);
@@ -26,18 +26,22 @@ export function writeJson(name: string, value: unknown): boolean {
   return true;
 }
 
-export async function fetchText(url: string, init: RequestInit = {}, retries = 3): Promise<string> {
+export async function fetchText(url: string, init: RequestInit = {}, retries = 5): Promise<string> {
   let lastErr: unknown;
   for (let i = 0; i < retries; i++) {
     try {
       const res = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...(init.headers ?? {}) } });
-      if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status} ${url}`);
+      if (res.status === 429 || res.status >= 500) {
+        // 混雑で断られたときは、相手が指定する秒数（なければ 5, 10, 20… 秒）待ってやり直す
+        const wait = Number(res.headers.get('retry-after')) || 5 * 2 ** i;
+        throw Object.assign(new Error(`HTTP ${res.status} ${url}`), { wait: Math.min(wait, 60) * 1000 });
+      }
       if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} ${url}: ${(await res.text()).slice(0, 300)}`), { fatal: true });
       return await res.text();
     } catch (e) {
       lastErr = e;
       if ((e as { fatal?: boolean }).fatal) throw e;
-      await sleep(1000 * 2 ** i);
+      if (i < retries - 1) await sleep((e as { wait?: number }).wait ?? 1000 * 2 ** i);
     }
   }
   throw lastErr;
