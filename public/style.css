@@ -330,3 +330,5 @@ body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only 
 .st-team-row .fav-btn { height: auto; padding: 2px; }
 /* 順位表: 日本人選手以外の数字は中央寄せ */
 .standings .num { text-align: center; padding-left: 8px; padding-right: 8px; }
+/* 新着の枠はホバー中も消さない（ホバーの影と重ねる） */
+.new-item.unseen .card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 14px 34px rgba(0,0,0,.5), 0 0 24px var(--accent-bg-2); }
