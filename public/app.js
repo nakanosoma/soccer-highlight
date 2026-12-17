@@ -65,11 +65,11 @@
     applyJp();
   }
 
-  // ---- 前回の訪問以降の新着: 大会タブの色と、新着一覧の枠 ----
+  // ---- 前回の訪問以降の新着: 大会タブの色と、新着一覧の枠。動画の公開日時ではなく、サイトに載った日時で比べる ----
   const lastVisit = store.get('lastVisit');
   if (lastVisit) {
     $$('.tab[data-latest]').forEach((t) => t.classList.toggle('new', !!t.dataset.latest && t.dataset.latest > lastVisit));
-    $$('.new-item').forEach((x) => x.classList.toggle('unseen', x.dataset.pub > lastVisit));
+    $$('.new-item').forEach((x) => x.classList.toggle('unseen', x.dataset.added > lastVisit));
   }
   // 前回の訪問日時はトップページ・週ごとのページを離れるときに記録（ブラウザ内のみ）
   // 大会ごとの新着（.league-new）では記録しない（トップページの新着の印が消えないように）

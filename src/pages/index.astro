@@ -2,7 +2,7 @@
 // トップページ: 新着（全大会の新しいハイライト）。大会タブは各大会の新着へ
 import Layout from '../layouts/Layout.astro';
 import MatchCard from '../components/MatchCard.astro';
-import { LATEST, LATEST_BY_TAB, ONE_PAGE_TABS, onePageUrl, leagueNewUrl } from '../lib/build';
+import { LATEST, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, leagueNewUrl } from '../lib/build';
 import { TABS } from '../lib/config';
 
 // 大会タブ → その大会の新着（その他・代表は 1 ページ）
@@ -16,7 +16,7 @@ const target = (tab: string) => (ONE_PAGE_TABS.includes(tab) ? onePageUrl(tab) :
         <a class="tab has tab-fav" href="/f/">お気に入り</a>
         {TABS.map((t) => {
           const u = target(t.id);
-          return u ? <a class="tab has" href={u} data-latest={LATEST_BY_TAB.get(t.id)?.publishedAt ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
+          return u ? <a class="tab has" href={u} data-latest={ADDED_BY_TAB.get(t.id) ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
         })}
       </nav>
       <div class="toolbar">
@@ -29,7 +29,7 @@ const target = (tab: string) => (ONE_PAGE_TABS.includes(tab) ? onePageUrl(tab) :
       </div>
     </div>
     {LATEST.length
-      ? <div class="grid">{LATEST.map((m) => <div class="new-item" data-pub={m.publishedAt}><MatchCard match={m} showCompetition /></div>)}</div>
+      ? <div class="grid">{LATEST.map((m) => <div class="new-item" data-added={m.addedAt}><MatchCard match={m} showCompetition /></div>)}</div>
       : <p class="empty">まだハイライトがありません。</p>}
   </section>
 </Layout>

@@ -2,7 +2,7 @@
 // 大会ごとの新着: その大会の新しいハイライト（大会タブを押したときの最初の表示）
 import Layout from '../../layouts/Layout.astro';
 import MatchCard from '../../components/MatchCard.astro';
-import { MATCHES, SEASONS, LATEST_BY_TAB, ONE_PAGE_TABS, onePageUrl, seasonSlug, latestWeekForTab, WEEKS, STANDINGS_TABS, LEAGUE_NEW_COUNT, leagueNewUrl, isDomesticCup, cupPageUrl } from '../../lib/build';
+import { MATCHES, SEASONS, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, seasonSlug, latestWeekForTab, WEEKS, STANDINGS_TABS, LEAGUE_NEW_COUNT, leagueNewUrl, isDomesticCup, cupPageUrl } from '../../lib/build';
 import { TABS, SHOW_WEEK_AND_ROUND_VIEWS } from '../../lib/config';
 
 export function getStaticPaths() {
@@ -26,7 +26,7 @@ const cupUrl = cupPageUrl(ref.tab, ref.season);
         <a class="tab has tab-fav" href="/f/">お気に入り</a>
         {TABS.map((t) => {
           const u = ONE_PAGE_TABS.includes(t.id) ? onePageUrl(t.id) : leagueNewUrl(t.id);
-          return u ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={u} data-latest={LATEST_BY_TAB.get(t.id)?.publishedAt ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
+          return u ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={u} data-latest={ADDED_BY_TAB.get(t.id) ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
         })}
       </nav>
       <div class="toolbar">
@@ -45,6 +45,6 @@ const cupUrl = cupPageUrl(ref.tab, ref.season);
         <span></span>
       </div>
     </div>
-    <div class="grid">{list.map((m) => <div class="new-item" data-pub={m.publishedAt}><MatchCard match={m} showCompetition={m.competitionId !== comp} /></div>)}</div>
+    <div class="grid">{list.map((m) => <div class="new-item" data-added={m.addedAt}><MatchCard match={m} showCompetition={m.competitionId !== comp} /></div>)}</div>
   </section>
 </Layout>

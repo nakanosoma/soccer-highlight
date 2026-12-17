@@ -125,7 +125,7 @@ export async function collectVideos(): Promise<{ added: number; changed: boolean
       const prev = byId.get(v.id);
       if (!prev) { added++; n++; addedIds.add(v.id); }
       // タイトル変更にも追従（埋め込み情報は保持）
-      byId.set(v.id, { ...prev, ...v, embeddable: v.embeddable ?? prev?.embeddable, fetchedAt: KEY ? now : prev?.fetchedAt });
+      byId.set(v.id, { ...prev, ...v, embeddable: v.embeddable ?? prev?.embeddable, fetchedAt: KEY ? now : prev?.fetchedAt, addedAt: prev ? prev.addedAt : now });
     }
     console.log(`[videos] ${ch.name}: ${list.length} 件取得 / 新規 ${n} 件 (${KEY ? 'API' : 'RSS'})`);
   }

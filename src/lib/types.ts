@@ -13,6 +13,8 @@ export interface RawVideo {
   embeddable?: boolean;
   /** YouTube から最後に取得した日時（ISO8601）。規約により 30 日以内に取り直す */
   fetchedAt?: string;
+  /** このサイトに初めて取り込んだ日時（ISO8601）。新着の印（NEW）の判定に使う。古いデータにはない（公開日時で代用） */
+  addedAt?: string;
 }
 
 export interface VideosFile {
@@ -115,6 +117,8 @@ export interface MatchView {
   home: TeamView;
   away: TeamView;
   publishedAt: string;
+  /** サイトに初めて載った日時（どれかの配信元の動画を最初に取り込んだ日時） */
+  addedAt: string;
   week: string;
   primary: VideoView;
   alternates: VideoView[];

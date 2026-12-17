@@ -192,6 +192,8 @@ function buildMatches(): MatchView[] {
     const women = !!comp?.women;
     const national = !!comp?.national;
     const firstAt = list.map((p) => p.video.publishedAt).sort()[0];
+    // 公開より後に取り込んだ動画もあるため、新着の印は「サイトに載った日時」で判定する
+    const addedAt = list.map((p) => p.video.addedAt ?? p.video.publishedAt).sort()[0];
     const headline = [...new Set(list.map((p) => p.headline).filter(Boolean))].join(' ／ ');
     const home = teamView(primary.home, women, national, primary.competitionId);
     const away = teamView(primary.away, women, national, primary.competitionId);
@@ -235,6 +237,7 @@ function buildMatches(): MatchView[] {
       home,
       away,
       publishedAt: firstAt,
+      addedAt,
       week: weekOf(firstAt),
       primary: videoView(primary),
       alternates: list.slice(1).map(videoView),
@@ -302,7 +305,7 @@ export interface TabState {
 export function tabsForWeek(week: string): TabState[] {
   return TABS.map((t) => {
     const ms = MATCHES.filter((m) => m.week === week && m.tab === t.id);
-    const latest = ms.map((m) => m.publishedAt).sort().pop() ?? null;
+    const latest = ms.map((m) => m.addedAt).sort().pop() ?? null;
     return { id: t.id, name: t.name, count: ms.length, latest };
   });
 }
@@ -319,9 +322,12 @@ export const LATEST = [...MATCHES].sort((a, b) => b.publishedAt.localeCompare(a.
 
 /** 大会タブごとの最新の試合 */
 export const LATEST_BY_TAB = new Map<string, MatchView>();
+/** 大会タブごとの、最後に試合が載った日時（タブの新着の印） */
+export const ADDED_BY_TAB = new Map<string, string>();
 for (const m of MATCHES) {
   const cur = LATEST_BY_TAB.get(m.tab);
   if (!cur || m.publishedAt > cur.publishedAt) LATEST_BY_TAB.set(m.tab, m);
+  if (m.addedAt > (ADDED_BY_TAB.get(m.tab) ?? '')) ADDED_BY_TAB.set(m.tab, m.addedAt);
 }
 
 /** 大会タブごとに、ハイライトがある直近の週 */
