@@ -872,6 +872,13 @@
    "logo": null,
    "checkedAt": "2026-12-16T06:13:08.404Z"
   },
+  "グラナダ": {
+   "qid": "Q8812",
+   "label": "グラナダCF",
+   "en": "Granada CF",
+   "logo": null,
+   "checkedAt": "2026-12-17T23:45:18.468Z"
+  },
   "クラブ・ブルッヘ": {
    "qid": "Q190916",
    "label": "クラブ・ブルッヘ",
@@ -1901,6 +1908,13 @@
    "en": "Le Mans F.C.",
    "logo": "https://crests.football-data.org/535.png",
    "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "レアル・アビラ": {
+   "qid": "Q7301187",
+   "label": "レアル・アビラCF",
+   "en": "Real Ávila CF",
+   "logo": null,
+   "checkedAt": "2026-12-17T23:45:18.468Z"
   },
   "レアル・サラゴサ": {
    "qid": "Q10308",
