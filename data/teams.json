@@ -610,6 +610,13 @@
    "logo": null,
    "checkedAt": "2026-12-16T23:00:10.623Z"
   },
+  "アローサ": {
+   "qid": "Q698403",
+   "label": "アローサSC",
+   "en": "Arosa SC",
+   "logo": null,
+   "checkedAt": "2026-12-17T01:35:11.247Z"
+  },
   "アンジェ": {
    "qid": "Q845137",
    "label": "アンジェSCO",
@@ -953,6 +960,13 @@
    "en": "FC Red Bull Salzburg",
    "logo": null,
    "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "サン・アンドレウ": {
+   "qid": "Q908820",
+   "label": "UEサン・アンドレウ",
+   "en": "UE Sant Andreu",
+   "logo": null,
+   "checkedAt": "2026-12-17T01:35:11.247Z"
   },
   "ザンクト・トゥーニス": {
    "qid": null,
@@ -1652,6 +1666,13 @@
    "logo": null,
    "checkedAt": "2026-12-16T06:13:08.404Z"
   },
+  "ミランデス": {
+   "qid": "Q11997",
+   "label": "CDミランデス",
+   "en": "CD Mirandés",
+   "logo": null,
+   "checkedAt": "2026-12-17T01:35:11.247Z"
+  },
   "ミルウォール": {
    "qid": "Q19487",
    "label": "ミルウォールFC",
@@ -1726,6 +1747,13 @@
    "en": "Rayo Vallecano",
    "logo": "https://crests.football-data.org/87.png",
    "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "ラージョ・マハダオンダ": {
+   "qid": "Q2511257",
+   "label": "CFラージョ・マハダオンダ",
+   "en": "CF Rayo Majadahonda",
+   "logo": null,
+   "checkedAt": "2026-12-17T01:35:11.247Z"
   },
   "ラーチャブリー": {
    "qid": "Q4352413",
