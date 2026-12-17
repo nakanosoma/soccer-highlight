@@ -638,6 +638,13 @@
    "logo": null,
    "checkedAt": "2026-12-15T04:27:08.279Z"
   },
+  "アンドラ": {
+   "qid": "Q1386854",
+   "label": "FCアンドラ",
+   "en": "FC Andorra",
+   "logo": null,
+   "checkedAt": "2026-12-17T23:29:56.059Z"
+  },
   "イプスウィッチ": {
    "qid": "Q9653",
    "label": "イプスウィッチ・タウンFC",
@@ -804,10 +811,24 @@
    "logo": null,
    "checkedAt": "2026-12-16T06:13:08.404Z"
   },
+  "カウノ・ジャルギリス": {
+   "qid": "Q12654411",
+   "label": "FKカウノ・ジャルギリス",
+   "en": "FK Kauno Žalgiris",
+   "logo": null,
+   "checkedAt": "2026-12-17T23:29:56.059Z"
+  },
   "カステジョン": {
    "qid": null,
    "label": "カステジョン",
    "checkedAt": "2026-12-16T23:00:10.623Z"
+  },
+  "カディス": {
+   "qid": "Q460448",
+   "label": "カディスCF",
+   "en": "Cádiz Club de Fútbol",
+   "logo": null,
+   "checkedAt": "2026-12-17T23:29:56.059Z"
   },
   "ガラタサライ": {
    "qid": "Q495299",
@@ -1083,6 +1104,13 @@
    "logo": "https://crests.football-data.org/6806.png",
    "checkedAt": "2026-12-15T04:27:08.279Z"
   },
+  "スポルティング・ヒホン": {
+   "qid": "Q12278",
+   "label": "スポルティング・デ・ヒホン",
+   "en": "Sporting de Gijón",
+   "logo": null,
+   "checkedAt": "2026-12-17T23:29:56.059Z"
+  },
   "スポルティングCP": {
    "qid": "Q75729",
    "label": "スポルティング・クルーベ・デ・ポルトゥガル",
@@ -1171,6 +1199,13 @@
    "en": "FK Crvena zvezda",
    "logo": null,
    "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "テネリフェ": {
+   "qid": "Q216661",
+   "label": "CDテネリフェ",
+   "en": "C.D. Tenerife",
+   "logo": null,
+   "checkedAt": "2026-12-17T23:29:56.059Z"
   },
   "デポルティーボ・ラ・コルーニャ": {
    "qid": "Q8760",
@@ -1817,6 +1852,13 @@
    "en": "Lillestrøm SK",
    "logo": null,
    "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "リンカーン・レッド・インプス": {
+   "qid": "Q3241301",
+   "label": "リンカーン・レッド・インプスFC",
+   "en": "Lincoln Red Imps F.C.",
+   "logo": null,
+   "checkedAt": "2026-12-17T23:29:56.059Z"
   },
   "ル・アーヴルAC": {
    "qid": "Q328658",
