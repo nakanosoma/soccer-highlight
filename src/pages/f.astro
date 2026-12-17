@@ -1,7 +1,7 @@
 ---
 // お気に入り: このブラウザで登録したチームの試合を新しい順に。中身は app.js が各チームページから集めて表示する
 import Layout from '../layouts/Layout.astro';
-import { LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, leagueNewUrl } from '../lib/build';
+import { VISIBLE_TABS, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, leagueNewUrl } from '../lib/build';
 import { TABS } from '../lib/config';
 
 const target = (tab: string) => (ONE_PAGE_TABS.includes(tab) ? onePageUrl(tab) : leagueNewUrl(tab));
@@ -12,7 +12,7 @@ const target = (tab: string) => (ONE_PAGE_TABS.includes(tab) ? onePageUrl(tab) :
       <nav class="tabs" aria-label="大会">
         <a class="tab has tab-new" href="/">新着</a>
         <span class="tab has tab-fav active">お気に入り</span>
-        {TABS.map((t) => {
+        {VISIBLE_TABS.map((t) => {
           const u = target(t.id);
           return u ? <a class="tab has" href={u} data-latest={ADDED_BY_TAB.get(t.id) ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
         })}

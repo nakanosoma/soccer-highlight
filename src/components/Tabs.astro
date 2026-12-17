@@ -1,12 +1,12 @@
 ---
-import { TABS } from '../lib/config';
+import { VISIBLE_TABS } from '../lib/build';
 interface Props { active: string; href: (tab: string) => string | null }
 const { active, href } = Astro.props;
 ---
 <nav class="tabs" aria-label="大会">
   <a class="tab has tab-new" href="/">新着</a>
   <a class="tab has tab-fav" href="/f/">お気に入り</a>
-  {TABS.map((t) => {
+  {VISIBLE_TABS.map((t) => {
     const u = href(t.id);
     return u ? <a class={`tab has${t.id === active ? ' active' : ''}`} href={u}>{t.name}</a> : <span class="tab off">{t.name}</span>;
   })}

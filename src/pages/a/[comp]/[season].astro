@@ -2,7 +2,7 @@
 // 全節表示: シーズンの全ハイライトを節ごとのまとまりで時系列に（前倒し・延期分は実施した位置に別のまとまりで）
 import Layout from '../../../layouts/Layout.astro';
 import MatchCard from '../../../components/MatchCard.astro';
-import { ONE_PAGE_TABS, onePageUrl, SEASONS, allRoundsFor, type RoundGroup, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS, isDomesticCup, cupPageUrl, leagueAllUrl } from '../../../lib/build';
+import { VISIBLE_TABS, ONE_PAGE_TABS, onePageUrl, SEASONS, allRoundsFor, type RoundGroup, shiftedLinks, seasonSlug, WEEKS, latestWeekForTab, STANDINGS_TABS, isDomesticCup, cupPageUrl, leagueAllUrl, isConfedTab, confedComps, leagueNewUrl } from '../../../lib/build';
 import { TABS, SHOW_WEEK_AND_ROUND_VIEWS } from '../../../lib/config';
 
 export function getStaticPaths() {
@@ -30,6 +30,9 @@ const seasons = merged ? [...new Map(SEASONS.filter(inMerge).map((s) => [s.seaso
 const sameTab = [...new Map(SEASONS.filter((s) => s.tab === ref.tab && !isDomesticCup(s.competitionId)).map((s) => [s.competitionId, s])).values()];
 const leagueId = isCup ? (leagueAllUrl(ref.tab)?.split('/')[2] ?? ref.tab) : ref.competitionId;
 const cupUrl = cupPageUrl(ref.tab, ref.season);
+// 連盟のタブ（UEFA・AFC など）: 新着はタブ単位、大会はボタンで切り替え
+const confed = isConfedTab(ref.tab);
+const comps = confed ? confedComps(ref.tab, ref.season) : [];
 const backWeek = latestWeekForTab(ref.tab) ?? WEEKS[0];
 const weekUrl = (w: string) => `/w/${w}/`;
 const slug = seasonSlug(ref.season);
@@ -44,16 +47,15 @@ const startIdx = onePage ? -1 : groups.map((g, i) => (g.shift ? -1 : i)).filter(
       <nav class="tabs" aria-label="大会">
         <a class="tab has tab-new" href="/">新着</a>
         <a class="tab has tab-fav" href="/f/">お気に入り</a>
-        {TABS.map((t) => {
-          const s = SEASONS.find((x) => x.tab === t.id && !isDomesticCup(x.competitionId)) ?? SEASONS.find((x) => x.tab === t.id);
-          if (ONE_PAGE_TABS.includes(t.id)) return onePageUrl(t.id) ? <a class={`tab has${ref.tab === t.id ? ' active' : ''}`} href={onePageUrl(t.id)!}>{t.name}</a> : <span class="tab off">{t.name}</span>;
-          return s ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={`/a/${s.competitionId}/${seasonSlug(s.season)}/`}>{t.name}</a> : <span class="tab off">{t.name}</span>;
+        {VISIBLE_TABS.map((t) => {
+          const u = ONE_PAGE_TABS.includes(t.id) ? onePageUrl(t.id) : leagueNewUrl(t.id);
+          return u ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={u}>{t.name}</a> : <span class="tab off">{t.name}</span>;
         })}
       </nav>
       <div class="toolbar">
         {onePage ? <span></span> : (
           <div class="seg" role="group" aria-label="表示単位">
-            <a class="seg-link" href={`/n/${leagueId}/`}>新着</a>
+            <a class="seg-link" href={confed ? `/n/${ref.tab}/` : `/n/${leagueId}/`}>新着</a>
             {isCup ? <a class="seg-link" href={leagueAllUrl(ref.tab)!}>全節</a> : <span class="seg-on">全節</span>}
             {cupUrl && (isCup ? <span class="seg-on">カップ戦</span> : <a class="seg-link" href={cupUrl}>カップ戦</a>)}
             {SHOW_WEEK_AND_ROUND_VIEWS && <a class="seg-link" href={`${weekUrl(backWeek)}#${ref.tab}`}>週ごと</a>}
@@ -66,7 +68,12 @@ const startIdx = onePage ? -1 : groups.map((g, i) => (g.shift ? -1 : i)).filter(
           <span class="week-sub">全{total}試合</span>
         </div>
         <div class="selects">
-          {!merged && sameTab.length > 1 && (
+          {confed && comps.length > 1 && (
+            <div class="seg comp-switch" role="group" aria-label={`${tabName}の大会`}>
+              {comps.map((c) => (c.id === ref.competitionId ? <span class="seg-on">{c.label}</span> : <a class="seg-link" href={c.url}>{c.label}</a>))}
+            </div>
+          )}
+          {!merged && !confed && sameTab.length > 1 && (
             <select data-action="navigate" aria-label={`${tabName}の大会`}>
               {sameTab.map((s) => <option value={`/a/${s.competitionId}/${s.slug}/`} selected={s.competitionId === ref.competitionId}>{s.competitionName}</option>)}
             </select>

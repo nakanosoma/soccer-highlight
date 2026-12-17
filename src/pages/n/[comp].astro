@@ -2,29 +2,37 @@
 // 大会ごとの新着: その大会の新しいハイライト（大会タブを押したときの最初の表示）
 import Layout from '../../layouts/Layout.astro';
 import MatchCard from '../../components/MatchCard.astro';
-import { MATCHES, SEASONS, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, seasonSlug, latestWeekForTab, WEEKS, STANDINGS_TABS, LEAGUE_NEW_COUNT, leagueNewUrl, isDomesticCup, cupPageUrl } from '../../lib/build';
+import { VISIBLE_TABS, MATCHES, SEASONS, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, seasonSlug, latestWeekForTab, WEEKS, STANDINGS_TABS, LEAGUE_NEW_COUNT, leagueNewUrl, isDomesticCup, cupPageUrl, isConfedTab } from '../../lib/build';
 import { TABS, SHOW_WEEK_AND_ROUND_VIEWS } from '../../lib/config';
 
 export function getStaticPaths() {
   // 国内カップ戦はリーグの新着に含めるので、カップ戦だけの新着ページは作らない
-  const comps = [...new Set(SEASONS.filter((s) => !ONE_PAGE_TABS.includes(s.tab) && !isDomesticCup(s.competitionId)).map((s) => s.competitionId))];
-  return comps.map((comp) => ({ params: { comp } }));
+  // 連盟のタブ（UEFA・AFC など）は大会ごとではなくタブ単位の新着（/n/uefa/）
+  const comps = [...new Set(SEASONS.filter((s) => !ONE_PAGE_TABS.includes(s.tab) && !isDomesticCup(s.competitionId) && !isConfedTab(s.tab)).map((s) => s.competitionId))];
+  const confeds = [...new Set(SEASONS.filter((s) => isConfedTab(s.tab)).map((s) => s.tab))];
+  return [...comps, ...confeds].map((comp) => ({ params: { comp } }));
 }
 const { comp } = Astro.params as { comp: string };
 // リーグの新着には、同じタブの国内カップ戦も含める
-const list = MATCHES.filter((m) => m.competitionId === comp || (m.tab === comp && isDomesticCup(m.competitionId))).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, LEAGUE_NEW_COUNT);
-const ref = SEASONS.filter((s) => s.competitionId === comp).sort((a, b) => b.season.localeCompare(a.season))[0];
+const confed = isConfedTab(comp);
+const list = MATCHES.filter((m) => (confed ? m.tab === comp : m.competitionId === comp || (m.tab === comp && isDomesticCup(m.competitionId)))).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, LEAGUE_NEW_COUNT);
+// 連盟のタブ: 全節ボタンの行き先は最新の試合がある大会
+const latest = confed ? LATEST_BY_TAB.get(comp)! : null;
+const ref = latest
+  ? SEASONS.find((s) => s.competitionId === latest.competitionId && s.season === latest.season)!
+  : SEASONS.filter((s) => s.competitionId === comp).sort((a, b) => b.season.localeCompare(a.season))[0];
+const title = confed ? (VISIBLE_TABS.find((t) => t.id === comp)?.name ?? comp) : ref.competitionName;
 const slug = seasonSlug(ref.season);
 const backWeek = latestWeekForTab(ref.tab) ?? WEEKS[0];
-const cupUrl = cupPageUrl(ref.tab, ref.season);
+const cupUrl = confed ? null : cupPageUrl(ref.tab, ref.season);
 ---
-<Layout title={`${ref.competitionName} 新着`}>
+<Layout title={`${title} 新着`}>
   <section class="new-view league-new">
     <div class="sticky-bar">
       <nav class="tabs" aria-label="大会">
         <a class="tab has tab-new" href="/">新着</a>
         <a class="tab has tab-fav" href="/f/">お気に入り</a>
-        {TABS.map((t) => {
+        {VISIBLE_TABS.map((t) => {
           const u = ONE_PAGE_TABS.includes(t.id) ? onePageUrl(t.id) : leagueNewUrl(t.id);
           return u ? <a class={`tab has${t.id === ref.tab ? ' active' : ''}`} href={u} data-latest={ADDED_BY_TAB.get(t.id) ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
         })}
@@ -32,19 +40,19 @@ const cupUrl = cupPageUrl(ref.tab, ref.season);
       <div class="toolbar">
         <div class="seg" role="group" aria-label="表示単位">
           <span class="seg-on">新着</span>
-          <a class="seg-link" href={`/a/${comp}/${slug}/`}>全節</a>
+          <a class="seg-link" href={`/a/${ref.competitionId}/${slug}/`}>全節</a>
           {cupUrl && <a class="seg-link" href={cupUrl}>カップ戦</a>}
           {SHOW_WEEK_AND_ROUND_VIEWS && <a class="seg-link" href={`/w/${backWeek}/#${ref.tab}`}>週ごと</a>}
           {SHOW_WEEK_AND_ROUND_VIEWS && <a class="seg-link" href={`/r/${comp}/${slug}/`}>節ごと</a>}
           {STANDINGS_TABS.includes(comp) && <a class="seg-link" href={`/s/${comp}/`}>順位表</a>}
         </div>
         <div class="week-label">
-          <strong>{ref.competitionName}</strong>
+          <strong>{title}</strong>
           <span class="week-sub">新しいハイライト {list.length}試合</span>
         </div>
         <span></span>
       </div>
     </div>
-    <div class="grid">{list.map((m) => <div class="new-item" data-added={m.addedAt}><MatchCard match={m} showCompetition={m.competitionId !== comp} /></div>)}</div>
+    <div class="grid">{list.map((m) => <div class="new-item" data-added={m.addedAt}><MatchCard match={m} showCompetition={confed || m.competitionId !== comp} /></div>)}</div>
   </section>
 </Layout>

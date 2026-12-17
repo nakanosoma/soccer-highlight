@@ -8,7 +8,7 @@ import teamsJson from '../../data/teams.json';
 import fdTeamsJson from '../../data/fd-teams.json';
 import logoOverridesJson from '../../data/logo-overrides.json';
 import clubInfoJson from '../../data/club-info.json';
-import { CHANNELS, TABS, WEEK_BOUNDARY_HOUR_JST, channelById, competitionById, WOMEN_LEAGUE } from './config';
+import { CHANNELS, CONFED_TABS, TABS, WEEK_BOUNDARY_HOUR_JST, channelById, competitionById, WOMEN_LEAGUE } from './config';
 import { extractAppearances, parseVideo, stripEmoji } from './parse';
 import { canonicalTeamName, countryName, shortHash, teamInitials, teamKey } from './teams';
 import type {
@@ -303,7 +303,7 @@ export interface TabState {
 }
 
 export function tabsForWeek(week: string): TabState[] {
-  return TABS.map((t) => {
+  return VISIBLE_TABS.map((t) => {
     const ms = MATCHES.filter((m) => m.week === week && m.tab === t.id);
     const latest = ms.map((m) => m.addedAt).sort().pop() ?? null;
     return { id: t.id, name: t.name, count: ms.length, latest };
@@ -377,9 +377,27 @@ export const ONE_PAGE_TABS = ['other', 'national'];
 export const LEAGUE_NEW_COUNT = 30;
 
 export const isDomesticCup = (competitionId: string) => !!competitionById(competitionId)?.domesticCup;
+export const isConfedTab = (tab: string) => CONFED_TABS.includes(tab);
+
+/** 表示するタブ: 連盟のタブはハイライトがあるものだけ */
+export const VISIBLE_TABS = TABS.filter((t) => !isConfedTab(t.id) || MATCHES.some((m) => m.tab === t.id));
+
+/** 連盟のタブの大会（切り替えボタン）。シーズンが同じページがあればそこへ、なければ最新シーズン */
+export function confedComps(tab: string, season: string): { id: string; label: string; url: string }[] {
+  const ids = [...new Set(SEASONS.filter((s) => s.tab === tab).map((s) => s.competitionId))];
+  const order = (id: string) => COMPETITION_ORDER.indexOf(id);
+  return ids.sort((a, b) => order(a) - order(b)).map((id) => {
+    const s = SEASONS.find((x) => x.competitionId === id && x.season === season) ?? SEASONS.find((x) => x.competitionId === id)!;
+    const c = competitionById(id);
+    return { id, label: c?.short ?? c?.name ?? id, url: `/a/${id}/${s.slug}/` };
+  });
+}
+/** 切り替えボタンの並び（CL → EL → ECL → スーパーカップ など） */
+const COMPETITION_ORDER = ['ucl', 'uel', 'uecl', 'uefasupercup', 'acle', 'acl2', 'clubwc', 'intercontinental'];
 
 /** 大会タブの最初の表示（大会ごとの新着）。リーグのタブはリーグの新着（カップ戦も含む）。なければ最新の試合がある大会 */
 export const leagueNewUrl = (tab: string): string | null => {
+  if (isConfedTab(tab)) return MATCHES.some((m) => m.tab === tab) ? `/n/${tab}/` : null;
   if (MATCHES.some((m) => m.competitionId === tab)) return `/n/${tab}/`;
   const m = LATEST_BY_TAB.get(tab);
   return m ? `/n/${m.competitionId}/` : null;

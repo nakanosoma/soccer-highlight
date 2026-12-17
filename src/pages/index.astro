@@ -2,7 +2,7 @@
 // トップページ: 新着（全大会の新しいハイライト）。大会タブは各大会の新着へ
 import Layout from '../layouts/Layout.astro';
 import MatchCard from '../components/MatchCard.astro';
-import { LATEST, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, leagueNewUrl } from '../lib/build';
+import { VISIBLE_TABS, LATEST, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, leagueNewUrl } from '../lib/build';
 import { TABS } from '../lib/config';
 
 // 大会タブ → その大会の新着（その他・代表は 1 ページ）
@@ -14,7 +14,7 @@ const target = (tab: string) => (ONE_PAGE_TABS.includes(tab) ? onePageUrl(tab) :
       <nav class="tabs" aria-label="大会">
         <span class="tab has tab-new active">新着</span>
         <a class="tab has tab-fav" href="/f/">お気に入り</a>
-        {TABS.map((t) => {
+        {VISIBLE_TABS.map((t) => {
           const u = target(t.id);
           return u ? <a class="tab has" href={u} data-latest={ADDED_BY_TAB.get(t.id) ?? ''}>{t.name}</a> : <span class="tab off">{t.name}</span>;
         })}

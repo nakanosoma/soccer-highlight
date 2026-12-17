@@ -34,12 +34,18 @@ export const TABS: TabConfig[] = [
   { id: 'eredivisie', name: 'オランダ' },
   { id: 'belgium', name: 'ベルギー' },
   { id: 'j1', name: 'J1' },
-  { id: 'ucl', name: 'CL' },
-  { id: 'uel', name: 'EL' },
-  { id: 'uecl', name: 'ECL' },
+  { id: 'uefa', name: 'UEFA' },
+  { id: 'afc', name: 'AFC' },
+  { id: 'fifa', name: 'FIFA' },
   { id: 'national', name: '代表' },
   { id: 'other', name: 'その他' },
 ];
+
+/**
+ * 連盟（協会）のタブ: その連盟の大会（UEFA なら CL・EL・ECL・UEFAスーパーカップ）をまとめ、中で大会を切り替える。
+ * ハイライトがある連盟だけタブを出す。
+ */
+export const CONFED_TABS = ['uefa', 'afc', 'fifa'];
 
 export interface CompetitionConfig {
   id: string;
@@ -57,6 +63,8 @@ export interface CompetitionConfig {
   noJpBadge?: boolean;
   /** 国内カップ戦（リーグのタブの中の「カップ戦」ページにまとめる） */
   domesticCup?: boolean;
+  /** 連盟のタブの中の切り替えボタンに出す短い名前 */
+  short?: string;
 }
 
 /**
@@ -70,8 +78,14 @@ export const COMPETITIONS: CompetitionConfig[] = [
   { id: 'women-other', name: '女子その他', tab: 'women', pattern: /女子|ウィメンズ/, type: 'cup', women: true },
   { id: 'youth', name: '年代別代表', tab: 'national', pattern: /U-?\d{2}\s*(ワールドカップ|W杯|アジアカップ|欧州選手権|日本代表)/, type: 'cup', national: true },
   { id: 'japan', name: '日本代表', tab: 'national', pattern: /日本代表(?!・|[MDFG][FWK]|選手)|ワールドカップ.*(予選|アジア)|キリン(チャレンジ|カップ)|MIZUHO BLUE CHALLENGE|E-1|アジアカップ/, type: 'cup', national: true },
-  { id: 'intercontinental', name: 'インターコンチネンタルカップ', tab: 'other', pattern: /インターコンチネンタル/, type: 'cup' },
-  { id: 'clubwc', name: 'クラブワールドカップ', tab: 'other', pattern: /クラブワールドカップ|クラブW杯/, type: 'cup' },
+  // FIFA の大会
+  { id: 'intercontinental', name: 'インターコンチネンタルカップ', short: 'インターコンチネンタル', tab: 'fifa', pattern: /インターコンチネンタル/, type: 'cup' },
+  { id: 'clubwc', name: 'クラブワールドカップ', short: 'クラブW杯', tab: 'fifa', pattern: /クラブワールドカップ|クラブW杯/, type: 'cup' },
+  // UEFA スーパーカップは国内のスーパーカップより先に判定する
+  { id: 'uefasupercup', name: 'UEFAスーパーカップ', short: 'スーパーカップ', tab: 'uefa', pattern: /UEFA\s?スーパーカップ/, type: 'cup' },
+  // AFC の大会（「チャンピオンズリーグ」を含むため CL より先に判定する）
+  { id: 'acle', name: 'AFCチャンピオンズリーグエリート', short: 'ACLエリート', tab: 'afc', pattern: /AFC\s?チャンピオンズリーグ\s?エリート|ACL\s?エリート|ACLE/, type: 'cup' },
+  { id: 'acl2', name: 'AFCチャンピオンズリーグ2', short: 'ACL2', tab: 'afc', pattern: /AFC\s?チャンピオンズリーグ\s?2|ACL\s?2/, type: 'cup' },
   // その他タブの中を種類ごとに分ける（リーグ名より先に判定）
   { id: 'supercup', name: 'スーパーカップ', tab: 'other', pattern: /スーパーカップ|スーパー杯|スハール|コミュニティ・?シールド|スーペルコ(パ|ッパ)|トロフェ・デ・シャンピオン/, type: 'cup' },
   // U-NEXT は「プレシーズンマッチ」、DAZN は「親善試合」と表記するが同じ種類の試合なのでまとめる
@@ -87,9 +101,9 @@ export const COMPETITIONS: CompetitionConfig[] = [
   { id: 'belgiancup', name: 'ベルギーカップ', tab: 'belgium', pattern: /ベルギーカップ|クロッキー・?カップ/, type: 'cup', domesticCup: true },
   { id: 'levain', name: 'ルヴァンカップ', tab: 'j1', pattern: /ルヴァン/, type: 'cup', domesticCup: true, noJpBadge: true },
   { id: 'emperorscup', name: '天皇杯', tab: 'j1', pattern: /天皇杯/, type: 'cup', domesticCup: true, noJpBadge: true },
-  { id: 'uecl', name: 'カンファレンスリーグ', tab: 'uecl', pattern: /カンファレンスリーグ|(^|[^A-Z])ECL/, type: 'cup' },
-  { id: 'uel', name: 'ヨーロッパリーグ', tab: 'uel', pattern: /ヨーロッパリーグ|(^|[^A-Z])EL\s?\d{4}|【ELトピック/, type: 'cup' },
-  { id: 'ucl', name: 'チャンピオンズリーグ', tab: 'ucl', pattern: /チャンピオンズリーグ|(^|[^A-Z])CL\s?\d{4}/, type: 'cup' },
+  { id: 'uecl', name: 'カンファレンスリーグ', short: 'ECL', tab: 'uefa', pattern: /カンファレンスリーグ|(^|[^A-Z])ECL/, type: 'cup' },
+  { id: 'uel', name: 'ヨーロッパリーグ', short: 'EL', tab: 'uefa', pattern: /ヨーロッパリーグ|(^|[^A-Z])EL\s?\d{4}|【ELトピック/, type: 'cup' },
+  { id: 'ucl', name: 'チャンピオンズリーグ', short: 'CL', tab: 'uefa', pattern: /チャンピオンズリーグ|(^|[^A-Z])CL\s?\d{4}/, type: 'cup' },
   { id: 'premier', name: 'プレミアリーグ', tab: 'premier', pattern: /プレミアリーグ/, type: 'league' },
   { id: 'laliga', name: 'ラ・リーガ', tab: 'laliga', pattern: /ラ・?リーガ/, type: 'league' },
   { id: 'bundesliga', name: 'ブンデスリーガ', tab: 'bundesliga', pattern: /ブンデスリーガ/, type: 'league' },
