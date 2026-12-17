@@ -2,7 +2,7 @@
 // 大会ごとの新着: その大会の新しいハイライト（大会タブを押したときの最初の表示）
 import Layout from '../../layouts/Layout.astro';
 import MatchCard from '../../components/MatchCard.astro';
-import { VISIBLE_TABS, MATCHES, SEASONS, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, seasonSlug, latestWeekForTab, WEEKS, STANDINGS_TABS, LEAGUE_NEW_COUNT, leagueNewUrl, isDomesticCup, cupPageUrl, isConfedTab } from '../../lib/build';
+import { VISIBLE_TABS, MATCHES, SEASONS, LATEST_BY_TAB, ADDED_BY_TAB, ONE_PAGE_TABS, onePageUrl, seasonSlug, latestWeekForTab, WEEKS, STANDINGS_TABS, LEAGUE_NEW_COUNT, leagueNewUrl, isDomesticCup, cupPageUrl, isConfedTab, confedComps } from '../../lib/build';
 import { TABS, SHOW_WEEK_AND_ROUND_VIEWS } from '../../lib/config';
 
 export function getStaticPaths() {
@@ -16,11 +16,9 @@ const { comp } = Astro.params as { comp: string };
 // リーグの新着には、同じタブの国内カップ戦も含める
 const confed = isConfedTab(comp);
 const list = MATCHES.filter((m) => (confed ? m.tab === comp : m.competitionId === comp || (m.tab === comp && isDomesticCup(m.competitionId)))).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, LEAGUE_NEW_COUNT);
-// 連盟のタブ: 全節ボタンの行き先は最新の試合がある大会
-const latest = confed ? LATEST_BY_TAB.get(comp)! : null;
-const ref = latest
-  ? SEASONS.find((s) => s.competitionId === latest.competitionId && s.season === latest.season)!
-  : SEASONS.filter((s) => s.competitionId === comp).sort((a, b) => b.season.localeCompare(a.season))[0];
+// 連盟のタブ: 全節ボタンの行き先は最上位の大会（UEFA なら CL）の最新シーズン
+const top = confed ? confedComps(comp, LATEST_BY_TAB.get(comp)!.season)[0].id : comp;
+const ref = SEASONS.filter((s) => s.competitionId === top).sort((a, b) => b.season.localeCompare(a.season))[0];
 const title = confed ? (VISIBLE_TABS.find((t) => t.id === comp)?.name ?? comp) : ref.competitionName;
 const slug = seasonSlug(ref.season);
 const backWeek = latestWeekForTab(ref.tab) ?? WEEKS[0];
