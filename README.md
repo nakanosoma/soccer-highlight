@@ -6,7 +6,7 @@ U-NEXT フットボール / DAZN Japan / WOWOW サッカーの公式 YouTube ハ
 ## 仕組み
 
 ```
-GitHub Actions（4 時間ごと）
+GitHub Actions（cron-job.org から 1 日 9 回起動）
   ├ 動画収集      scripts/collect-videos.ts   → data/videos/<シーズン>.json
   ├ 日本人選手    scripts/update-players.ts   → data/players.json（Wikipedia、更新のたび。移籍を日時つきで記録）
   ├ チーム・ロゴ  scripts/resolve-teams.ts    → data/teams.json（Wikidata + TheSportsDB、代表は国旗）
@@ -38,7 +38,7 @@ npm test         # タイトル解析のテスト
 5. Actions タブ →「ハイライト自動更新」→ Run workflow で `backfill` にチェックして実行（過去分の取り込み）
 6. **Vercel** で「Add New → Project」→ このリポジトリを選択 → そのまま Deploy
 
-以降は 4 時間ごとに自動で更新されます。失敗した場合は GitHub からメールが届きます。
+以降は cron-job.org（外部の時計サービス）が日本時間 0・6〜10・14・19・23 時の 17 分に GitHub Actions を起動して自動で更新されます。失敗した場合は GitHub からメールが届きます。
 
 ## よくある調整
 
