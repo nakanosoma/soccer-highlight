@@ -976,9 +976,9 @@
      "won": 11,
      "drawn": 4,
      "lost": 1,
-     "gf": 47,
+     "gf": 48,
      "ga": 25,
-     "gd": 22,
+     "gd": 23,
      "pts": 37,
      "code": "INT",
      "title": "FC Internazionale Milano",
@@ -1185,8 +1185,8 @@
      "drawn": 1,
      "lost": 11,
      "gf": 15,
-     "ga": 32,
-     "gd": -17,
+     "ga": 33,
+     "gd": -18,
      "pts": 13,
      "code": "USL",
      "title": "US Lecce",
@@ -1487,7 +1487,7 @@
      "title": "Le Mans FC",
      "qid": "Q210864",
      "name": "ルマン",
-     "logo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
+     "logo": "https://crests.football-data.org/535.png"
     },
     {
      "pos": 14,
@@ -1869,7 +1869,7 @@
   "belgium": {
    "season": "2026/27",
    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Pro_League",
-   "updated": "13 December 2026",
+   "updated": "18 December 2026",
    "rows": [
     {
      "code": "USG",
@@ -2034,18 +2034,34 @@
     {
      "code": "OHL",
      "title": "Oud-Heverlee Leuven",
-     "played": 14,
+     "played": 15,
      "won": 4,
      "drawn": 4,
-     "lost": 6,
+     "lost": 7,
      "gf": 16,
-     "ga": 20,
-     "gd": -4,
+     "ga": 21,
+     "gd": -5,
      "pts": 16,
      "pos": 11,
      "qid": "Q916199",
      "name": "ルーヴェン",
      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/OH_LEUVEN.png/120px-OH_LEUVEN.png"
+    },
+    {
+     "code": "ANT",
+     "title": "Royal Antwerp FC",
+     "played": 15,
+     "won": 4,
+     "drawn": 4,
+     "lost": 7,
+     "gf": 23,
+     "ga": 29,
+     "gd": -6,
+     "pts": 16,
+     "pos": 12,
+     "qid": "Q732002",
+     "name": "ロイヤル・アントワープFC",
+     "logo": "https://r2.thesportsdb.com/images/media/team/badge/gawwcf1691182178.png/small"
     },
     {
      "code": "CER",
@@ -2058,7 +2074,7 @@
      "ga": 26,
      "gd": -8,
      "pts": 15,
-     "pos": 12,
+     "pos": 13,
      "qid": "Q364698",
      "name": "セルクル・ブルッヘ",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/0v6uv41656017321.png/small"
@@ -2074,7 +2090,7 @@
      "ga": 35,
      "gd": -8,
      "pts": 14,
-     "pos": 13,
+     "pos": 14,
      "qid": "Q849544",
      "name": "KVCウェステルロー",
      "logo": "https://r2.thesportsdb.com/images/media/team/badge/xrxtrq1447620014.png/small"
@@ -2090,26 +2106,10 @@
      "ga": 29,
      "gd": 0,
      "pts": 14,
-     "pos": 14,
+     "pos": 15,
      "qid": "Q138248",
      "name": "シント＝トロイデンVV",
      "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/60/Sint-Truidense_VV_logo.svg/120px-Sint-Truidense_VV_logo.svg.png"
-    },
-    {
-     "code": "ANT",
-     "title": "Royal Antwerp FC",
-     "played": 14,
-     "won": 3,
-     "drawn": 4,
-     "lost": 7,
-     "gf": 22,
-     "ga": 29,
-     "gd": -7,
-     "pts": 13,
-     "pos": 15,
-     "qid": "Q732002",
-     "name": "ロイヤル・アントワープFC",
-     "logo": "https://r2.thesportsdb.com/images/media/team/badge/gawwcf1691182178.png/small"
     },
     {
      "code": "MEC",
