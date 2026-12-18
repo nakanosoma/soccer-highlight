@@ -15,12 +15,14 @@ const fmt = (iso: string) => iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOS
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- 週・節の表示はスクリプトでタブや節を選んでから見せる（切り替え前の状態が一瞬見えるのを防ぐ。3 秒で必ず表示） -->
     <script is:inline>document.documentElement.classList.add('js-loading');setTimeout(function(){document.documentElement.classList.remove('js-loading')},3000);</script>
+    <!-- 視聴済み・NEW の印は、カードが読み込まれた瞬間（画面に描く前）に付ける（後から付くと一瞬変わって見えるため） -->
+    <script is:inline>(function(){try{var w=new Set((localStorage.getItem('watched')||'').split(',').filter(Boolean)),lv=localStorage.getItem('lastVisit');var mark=function(el){if(el.nodeType!==1)return;var c=el.classList;if(c.contains('card')&&w.has(el.dataset.id))c.add('watched');if(lv){if(c.contains('new-item'))c.toggle('unseen',el.dataset.added>lv);if(c.contains('tab')&&el.dataset.latest)c.toggle('new',el.dataset.latest>lv);}};var mo=new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;for(var j=0;j<a.length;j++){mark(a[j]);if(a[j].querySelectorAll)a[j].querySelectorAll('.card,.new-item,.tab').forEach(mark);}}});mo.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',function(){mo.disconnect();});}catch(e){}})();</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=block" />
     <meta name="theme-color" content="#07090d" />
     <link rel="stylesheet" href="/style.css" />
   </head>
