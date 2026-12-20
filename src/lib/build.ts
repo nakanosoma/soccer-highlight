@@ -507,14 +507,14 @@ function leagueLabel(m: Membership): string {
   if (info?.league) return info.league;
   // Wikipedia の {{仮リンク|記事名|...}} が残っている場合は記事名だけにする
   const league = m.league.replace(/\{\{仮リンク\|([^|}]+)[^}]*\}\}/g, '$1');
-  if (/^(その他の)?\d部$/.test(league)) return `${m.country} ${league.replace('その他の', '')}`;
+  if (/^(その他の)?(男子)?\d部$/.test(league)) return `${m.country} ${league.replace(/その他の|男子/g, '')}`;
   return league;
 }
 
 export function currentPlayersByCountry() {
   const videoClubs = new Set(Object.values(teams).map((t) => t.qid).filter(Boolean));
   const TOP = /^プレミアリーグ$|プリメーラ・ディビシオン|ラ・リーガ|男子1部|ブンデスリーガ$|セリエA$|リーグ・アン|エールディヴィジ$|^1部|その他の1部|ウィメンズ・スーパーリーグ|リーガF|女子1部|フラウエン・エールディヴィジ|1部$|スーパーリーグ/;
-  // 2 部まで載せる（イングランドのチャンピオンシップ、ドイツ・スペインの 2 部など。女子 2 部も含む）
+  // 2 部まで載せる（イングランドのチャンピオンシップ、ドイツ・スペインの 2 部など）
   const SECOND = /2部|チャンピオンシップ|セグンダ・ディビシオン/;
   const tier = (m: Membership) => (TOP.test(m.league) || (m.clubQid && leagueOfQid.has(m.clubQid)) ? 1 : SECOND.test(m.league) ? 2 : 3);
   const cur = players.memberships

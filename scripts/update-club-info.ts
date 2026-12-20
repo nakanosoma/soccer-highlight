@@ -34,13 +34,29 @@ async function query(qids: string[]): Promise<B[]> {
   return res.results.bindings;
 }
 
-/** 今のリーグ: 推奨ランク → 終了日なし → 開始日が新しいもの */
-function pickLeague(rows: B[]): B | undefined {
+/**
+ * 今のリーグ: 推奨ランク → 終了日なし → 開始日が新しいもの。
+ * 同点の候補が複数ある（日付のない昇格・降格前後のリーグが並んでいる）ときは、
+ * Wikipedia の日本人選手一覧の「n部」と合う候補を選ぶ。決められなければリーグなし（Wikipedia の表記を使う）。
+ */
+function pickLeague(rows: B[], tierHint?: number): B | undefined {
   const score = (b: B) =>
     (b.rank?.value.endsWith('PreferredRank') ? 4 : b.rank?.value.endsWith('DeprecatedRank') ? -4 : 0) + (b.end ? 0 : 2);
-  return rows
+  const label = (b: B) => b.lgJa?.value ?? b.lgEn?.value ?? '';
+  const sorted = rows
     .filter((b) => b.lgJa || b.lgEn)
-    .sort((a, b) => score(b) - score(a) || (b.start?.value ?? '').localeCompare(a.start?.value ?? ''))[0];
+    .sort((a, b) => score(b) - score(a) || (b.start?.value ?? '').localeCompare(a.start?.value ?? ''));
+  const top = sorted[0];
+  if (!top) return undefined;
+  const tied = sorted.filter((b) => score(b) === score(top) && (b.start?.value ?? '') === (top.start?.value ?? ''));
+  const names = new Set(tied.map(label));
+  if (names.size <= 1) return top;
+  if (tierHint) {
+    const re = new RegExp(`^${tierHint}\\.|${tierHint}部|${['', 'ファースト', 'セカンド', 'サード'][tierHint] ?? '(?!)'}`);
+    const hit = tied.filter((b) => re.test(label(b)));
+    if (new Set(hit.map(label)).size === 1) return hit[0];
+  }
+  return undefined;
 }
 
 export async function updateClubInfo(): Promise<{ changed: boolean; updated: number }> {
@@ -50,6 +66,12 @@ export async function updateClubInfo(): Promise<{ changed: boolean; updated: num
   const all = new Set<string>();
   for (const [k, t] of Object.entries(teams.names)) if (t.qid && !k.startsWith('N:')) all.add(t.qid);
   for (const m of players.memberships) if (m.clubQid && m.until === null) all.add(m.clubQid);
+  // Wikipedia の日本人選手一覧にある「男子2部」などの部（同点のリーグ候補を選ぶのに使う）
+  const tierFromPlayers = new Map(
+    players.memberships
+      .filter((m) => m.clubQid && m.until === null && /^(男子|女子)?\d部/.test(m.league))
+      .map((m) => [m.clubQid!, Number(m.league.match(/\d/)![0])]),
+  );
   const countryFromPlayers = new Map(players.memberships.filter((m) => m.clubQid).map((m) => [m.clubQid!, m.country]));
 
   const now = new Date();
@@ -64,7 +86,7 @@ export async function updateClubInfo(): Promise<{ changed: boolean; updated: num
     const rows = await query(chunk);
     for (const q of chunk) {
       const mine = rows.filter((b) => qidOf(b.club.value) === q);
-      const lg = pickLeague(mine);
+      const lg = pickLeague(mine, tierFromPlayers.get(q));
       const clubCountry = mine.find((b) => b.clubCountry)?.clubCountry?.value;
       let country = lg?.lgCountry?.value ?? clubCountry;
       // イギリスのクラブはサッカーでは国（協会）ごとに分かれる。日本人選手一覧の国、なければリーグ名で決める
