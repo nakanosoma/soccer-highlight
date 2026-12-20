@@ -505,14 +505,22 @@ function leagueLabel(m: Membership): string {
   // 8 リーグ以外: Wikidata の所属リーグ（「プリメーラ・フェデラシオン」など）
   const info = m.clubQid ? clubInfo.clubs[m.clubQid] : undefined;
   if (info?.league) return info.league;
-  if (/^(その他の)?\d部$/.test(m.league)) return `${m.country} ${m.league.replace('その他の', '')}`;
-  return m.league;
+  // Wikipedia の {{仮リンク|記事名|...}} が残っている場合は記事名だけにする
+  const league = m.league.replace(/\{\{仮リンク\|([^|}]+)[^}]*\}\}/g, '$1');
+  if (/^(その他の)?\d部$/.test(league)) return `${m.country} ${league.replace('その他の', '')}`;
+  return league;
 }
 
 export function currentPlayersByCountry() {
   const videoClubs = new Set(Object.values(teams).map((t) => t.qid).filter(Boolean));
-  const TOP = /^プレミアリーグ$|プリメーラ・ディビシオン|ラ・リーガ|男子1部|ブンデスリーガ$|セリエA$|リーグ・アン|エールディヴィジ$|^1部|その他の1部|ウィメンズ・スーパーリーグ|リーガF|女子1部|フラウエン・エールディヴィジ/;
-  const cur = players.memberships.filter((m) => m.until === null && !isAcademy(m) && (TOP.test(m.league) || (m.clubQid && videoClubs.has(m.clubQid))));
+  const TOP = /^プレミアリーグ$|プリメーラ・ディビシオン|ラ・リーガ|男子1部|ブンデスリーガ$|セリエA$|リーグ・アン|エールディヴィジ$|^1部|その他の1部|ウィメンズ・スーパーリーグ|リーガF|女子1部|フラウエン・エールディヴィジ|1部$|スーパーリーグ/;
+  // 2 部まで載せる（イングランドのチャンピオンシップ、ドイツ・スペインの 2 部など。女子 2 部も含む）
+  const SECOND = /2部|チャンピオンシップ|セグンダ・ディビシオン/;
+  const tier = (m: Membership) => (TOP.test(m.league) || (m.clubQid && leagueOfQid.has(m.clubQid)) ? 1 : SECOND.test(m.league) ? 2 : 3);
+  const cur = players.memberships
+    .filter((m) => m.until === null && !isAcademy(m) && (tier(m) <= 2 || (m.clubQid && videoClubs.has(m.clubQid))))
+    // 国の中では 1 部のクラブを先に並べる
+    .sort((a, b) => tier(a) - tier(b));
   const byCountry = new Map<string, Map<string, Membership[]>>();
   for (const m of cur) {
     const c = byCountry.get(m.country) ?? new Map<string, Membership[]>();
