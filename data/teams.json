@@ -1299,6 +1299,13 @@
    "logo": "https://crests.football-data.org/113.png",
    "checkedAt": "2026-12-15T04:27:08.279Z"
   },
+  "ナンシー": {
+   "qid": "Q19523",
+   "label": "ASナンシー",
+   "en": "A.S. Nancy-Lorraine",
+   "logo": null,
+   "checkedAt": "2026-12-20T21:17:53.242Z"
+  },
   "ニース": {
    "qid": "Q185163",
    "label": "OGCニース",
@@ -1857,6 +1864,13 @@
    "en": "Liverpool F.C.",
    "logo": "https://crests.football-data.org/64.png",
    "checkedAt": "2026-12-15T04:27:08.279Z"
+  },
+  "リエージュ": {
+   "qid": "Q190561",
+   "label": "スタンダール・リエージュ",
+   "en": "Standard Liège",
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/0ynlvb1771130035.png/small",
+   "checkedAt": "2026-12-20T21:17:53.242Z"
   },
   "リレストロム": {
    "qid": "Q214374",
