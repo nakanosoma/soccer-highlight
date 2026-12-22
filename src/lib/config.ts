@@ -31,7 +31,7 @@ export const TABS: TabConfig[] = [
   { id: 'bundesliga', name: 'ブンデス' },
   { id: 'seriea', name: 'セリエA' },
   { id: 'ligue1', name: 'リーグ・アン' },
-  { id: 'eredivisie', name: 'エール' },
+  { id: 'eredivisie', name: 'エールディヴィジ' },
   { id: 'belgium', name: 'ジュピラー' },
   { id: 'j1', name: 'J1' },
   { id: 'uefa', name: 'UEFA' },
