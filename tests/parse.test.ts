@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseVideo, extractAppearances, parseRound } from '../src/lib/parse';
+import { competitionById } from '../src/lib/config';
 import type { RawVideo } from '../src/lib/types';
 
 const v = (title: string, channel: RawVideo['channel'] = 'unext', description = ''): RawVideo => ({
@@ -145,7 +146,23 @@ test('その他タブの種類分け: プレシーズンマッチ（親善試合
   const v = (title: string) => parseVideo({ id: 'x', title, description: '', publishedAt: '2026-08-10T00:00:00Z', channelId: 'c', thumbnail: '' } as any);
   assert.equal(v('【ジローナ v アーセナル｜ハイライト】プレシーズンマッチ 2026/27')?.competitionId, 'preseason');
   assert.equal(v('【チェルシー×ミラン｜ハイライト】親善試合｜2026-27シーズン')?.competitionId, 'preseason');
-  assert.equal(v('【アーセナル v マンチェスター・C｜ショートハイライト】2026 FAコミュニティ・シールド')?.competitionId, 'supercup');
+  assert.equal(v('【アーセナル v マンチェスター・C｜ショートハイライト】2026 FAコミュニティ・シールド')?.competitionId, 'communityshield');
   assert.equal(v('【アーセナル v マンチェスター・C｜ショートハイライト】2026 FAコミュニティ・シールド')?.season, '2026/27');
-  assert.equal(v('【PSVアイントホーフェン v AZアルクマール｜ハイライト】ヨハン・クライフ・スハール 2026/27')?.competitionId, 'supercup');
+  assert.equal(v('【PSVアイントホーフェン v AZアルクマール｜ハイライト】ヨハン・クライフ・スハール 2026/27')?.competitionId, 'cruijffschaal');
+});
+
+test('各国のカップ戦・スーパーカップはその国のリーグに入る', () => {
+  const tabOf = (t: string) => competitionById(parseVideo(v(t, 'dazn'))?.competitionId ?? '')?.tab;
+  assert.equal(tabOf('【中村敬斗が華麗な技あり弾！｜リヨン×ナンシー｜ハイライト】フランス・カップ ラウンド64｜2026-27シーズン'), 'ligue1');
+  assert.equal(tabOf('【RCランス×PSG｜ハイライト】フランス スーパーカップ｜2026-27'), 'ligue1');
+  assert.equal(tabOf('【ドルトムント×バイエルン｜ハイライト】DFLスーパーカップ｜2026-27シーズン'), 'bundesliga');
+  assert.equal(tabOf('【インテル×ナポリ｜ハイライト】スーペルコッパ・イタリアーナ｜2026-27シーズン'), 'seriea');
+  assert.equal(tabOf('【バルセロナ v レアル・マドリー｜ハイライト】スーペルコパ・デ・エスパーニャ 2027'), 'laliga');
+  assert.equal(tabOf('【ヘント×アントワープ｜ハイライト】ベルギー・カップ 準々決勝｜2026-27シーズン'), 'belgium');
+});
+
+test('見出しと対戦カードの間の区切りが抜けたタイトル', () => {
+  const p = parseVideo(v('【途中出場の上田綺世が豪快弾！ヴァランシエンヌ×リール｜ハイライト】フランス・カップ ラウンド64｜2026-27シーズン', 'dazn'))!;
+  assert.deepEqual([p.home, p.away, p.competitionId, p.round.label], ['ヴァランシエンヌ', 'リール', 'coupedefrance', 'ラウンド64']);
+  assert.match(p.headline, /上田綺世/);
 });

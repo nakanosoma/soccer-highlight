@@ -31,8 +31,8 @@ export const TABS: TabConfig[] = [
   { id: 'bundesliga', name: 'ブンデス' },
   { id: 'seriea', name: 'セリエA' },
   { id: 'ligue1', name: 'リーグ・アン' },
-  { id: 'eredivisie', name: 'オランダ' },
-  { id: 'belgium', name: 'ベルギー' },
+  { id: 'eredivisie', name: 'エール' },
+  { id: 'belgium', name: 'ジュピラー' },
   { id: 'j1', name: 'J1' },
   { id: 'uefa', name: 'UEFA' },
   { id: 'afc', name: 'AFC' },
@@ -86,19 +86,27 @@ export const COMPETITIONS: CompetitionConfig[] = [
   // AFC の大会（「チャンピオンズリーグ」を含むため CL より先に判定する）
   { id: 'acle', name: 'AFCチャンピオンズリーグエリート', short: 'ACLエリート', tab: 'afc', pattern: /AFC\s?チャンピオンズリーグ\s?エリート|ACL\s?エリート|ACLE/, type: 'cup' },
   { id: 'acl2', name: 'AFCチャンピオンズリーグ2', short: 'ACL2', tab: 'afc', pattern: /AFC\s?チャンピオンズリーグ\s?2|ACL\s?2/, type: 'cup' },
+  // 国内のスーパーカップ: その国のリーグのカップ戦に入れる
+  { id: 'communityshield', name: 'コミュニティ・シールド', tab: 'premier', pattern: /コミュニティ・?シールド/, type: 'cup', domesticCup: true },
+  { id: 'supercopa', name: 'スーペルコパ', tab: 'laliga', pattern: /スーペルコパ|スペイン[・\s]?スーパー(カップ|杯)/, type: 'cup', domesticCup: true },
+  { id: 'dflsupercup', name: 'DFLスーパーカップ', tab: 'bundesliga', pattern: /(DFL|ドイツ)[・\s]?スーパー(カップ|杯)|フランツ・?ベッケンバウアー・?スーパーカップ/, type: 'cup', domesticCup: true },
+  { id: 'supercoppa', name: 'スーペルコッパ', tab: 'seriea', pattern: /スーペルコッパ|イタリア[・\s]?スーパー(カップ|杯)/, type: 'cup', domesticCup: true },
+  { id: 'francesupercup', name: 'フランス・スーパーカップ', tab: 'ligue1', pattern: /フランス[・\s]?スーパー(カップ|杯)|トロフェ・?デ・?シャンピオン/, type: 'cup', domesticCup: true },
+  { id: 'cruijffschaal', name: 'ヨハン・クライフ・スハール', tab: 'eredivisie', pattern: /スハール|オランダ[・\s]?スーパー(カップ|杯)/, type: 'cup', domesticCup: true },
+  { id: 'belgiansupercup', name: 'ベルギー・スーパーカップ', tab: 'belgium', pattern: /ベルギー[・\s]?スーパー(カップ|杯)/, type: 'cup', domesticCup: true },
   // その他タブの中を種類ごとに分ける（リーグ名より先に判定）
-  { id: 'supercup', name: 'スーパーカップ', tab: 'other', pattern: /スーパーカップ|スーパー杯|スハール|コミュニティ・?シールド|スーペルコ(パ|ッパ)|トロフェ・デ・シャンピオン/, type: 'cup' },
+  { id: 'supercup', name: 'スーパーカップ', tab: 'other', pattern: /スーパーカップ|スーパー杯/, type: 'cup' },
   // U-NEXT は「プレシーズンマッチ」、DAZN は「親善試合」と表記するが同じ種類の試合なのでまとめる
   { id: 'preseason', name: 'プレシーズンマッチ', tab: 'other', pattern: /プレシーズン|親善試合|フレンドリーマッチ/, type: 'cup' },
   // 国内カップ戦: 各リーグのタブの中にまとめる（リーグ名より先に判定）
   { id: 'facup', name: 'FAカップ', tab: 'premier', pattern: /FAカップ/, type: 'cup', domesticCup: true },
-  { id: 'carabao', name: 'カラバオカップ', tab: 'premier', pattern: /カラバオ|EFLカップ/, type: 'cup', domesticCup: true },
+  { id: 'carabao', name: 'カラバオカップ', tab: 'premier', pattern: /カラバオ|EFLカップ|イングランド[・\s]?リーグカップ/, type: 'cup', domesticCup: true },
   { id: 'copadelrey', name: 'コパ・デル・レイ', tab: 'laliga', pattern: /コパ・?デル・?レイ|国王杯/, type: 'cup', domesticCup: true },
-  { id: 'dfbpokal', name: 'DFBポカール', tab: 'bundesliga', pattern: /DFB\s?ポカール|DFBカップ/, type: 'cup', domesticCup: true },
-  { id: 'coppaitalia', name: 'コッパ・イタリア', tab: 'seriea', pattern: /コッパ・?イタリア/, type: 'cup', domesticCup: true },
-  { id: 'coupedefrance', name: 'クープ・ドゥ・フランス', tab: 'ligue1', pattern: /クープ・?ドゥ・?フランス|フランス杯/, type: 'cup', domesticCup: true },
-  { id: 'knvbcup', name: 'KNVBカップ', tab: 'eredivisie', pattern: /KNVB/, type: 'cup', domesticCup: true },
-  { id: 'belgiancup', name: 'ベルギーカップ', tab: 'belgium', pattern: /ベルギーカップ|クロッキー・?カップ/, type: 'cup', domesticCup: true },
+  { id: 'dfbpokal', name: 'DFBポカール', tab: 'bundesliga', pattern: /DFB\s?ポカール|(DFB|ドイツ)[・\s]?(カップ|杯)/, type: 'cup', domesticCup: true },
+  { id: 'coppaitalia', name: 'コッパ・イタリア', tab: 'seriea', pattern: /コッパ・?イタリア|イタリア[・\s]?(カップ|杯)/, type: 'cup', domesticCup: true },
+  { id: 'coupedefrance', name: 'フランスカップ', tab: 'ligue1', pattern: /クープ・?(ドゥ|ド)・?フランス|フランス[・\s]?(カップ|杯)/, type: 'cup', domesticCup: true },
+  { id: 'knvbcup', name: 'KNVBカップ', tab: 'eredivisie', pattern: /KNVB|オランダ[・\s]?(カップ|杯)/, type: 'cup', domesticCup: true },
+  { id: 'belgiancup', name: 'ベルギーカップ', tab: 'belgium', pattern: /ベルギー[・\s]?(カップ|杯)|クロッキー・?カップ/, type: 'cup', domesticCup: true },
   { id: 'levain', name: 'ルヴァンカップ', tab: 'j1', pattern: /ルヴァン/, type: 'cup', domesticCup: true, noJpBadge: true },
   { id: 'emperorscup', name: '天皇杯', tab: 'j1', pattern: /天皇杯/, type: 'cup', domesticCup: true, noJpBadge: true },
   { id: 'uecl', name: 'カンファレンスリーグ', short: 'ECL', tab: 'uefa', pattern: /カンファレンスリーグ|(^|[^A-Z])ECL/, type: 'cup' },
@@ -122,7 +130,7 @@ export const OTHER_NATIONAL = /ネーションズリーグ|国際親善試合|�
 export const WOMEN_LEAGUE = /女子|ウィメン|Women|Frauen|フラウエン|リーガF|プルミエール|WSL|スーパーリーグ/;
 
 export const EXCLUDED_COMPETITIONS =
-  /スーペルコパ|スーペルコッパ|J2リーグ|J3リーグ|ボクシング|ラグビー|野球|バスケ|F1|テニス|ゴルフ/;
+  /J2リーグ|J3リーグ|ボクシング|ラグビー|野球|バスケ|F1|テニス|ゴルフ/;
 
 /** 試合ハイライトではない動画 */
 export const EXCLUDED_VIDEO =

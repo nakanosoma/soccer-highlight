@@ -154,12 +154,17 @@ export function detectCompetition(text: string): CompetitionConfig | null {
  * 大会が判定できない場合は「その他」大会として扱う（取りこぼし防止）。
  */
 export function parseVideo(video: RawVideo): ParsedVideo | null {
-  const title = normalizeText(video.title);
+  let title = normalizeText(video.title);
   if (!/ハイライト/.test(title)) return null;
   if (EXCLUDED_VIDEO.test(title)) return null;
 
-  const segments = title.split(SEGMENT_SPLIT).map((s) => s.trim()).filter(Boolean);
-  const mu = findMatchup(segments);
+  const matchupOf = (t: string) => findMatchup(t.split(SEGMENT_SPLIT).map((s) => s.trim()).filter(Boolean));
+  let mu = matchupOf(title);
+  if (!mu) {
+    // 「…が豪快弾！ヴァランシエンヌ×リール｜ハイライト」のように、見出しと対戦カードの間の区切りが抜けている場合
+    title = title.replace(/([！!])\s*([^！!【】｜|]+(?:×|\s(?:v|vs)\s)[^！!【】｜|]+)(?=[｜|]\s*(?:ショート)?ハイライト)/i, '$1｜$2');
+    mu = matchupOf(title);
+  }
   if (!mu) return null;
 
   // 見出し: 先頭の【】内で、対戦カードとハイライト種別以外のもの
