@@ -3,7 +3,7 @@
   "premier": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "rows": [
     {
      "pos": 1,
@@ -330,7 +330,7 @@
   "laliga": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "rows": [
     {
      "pos": 1,
@@ -657,7 +657,7 @@
   "bundesliga": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "rows": [
     {
      "pos": 1,
@@ -952,7 +952,7 @@
   "seriea": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "rows": [
     {
      "pos": 1,
@@ -1279,7 +1279,7 @@
   "ligue1": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "rows": [
     {
      "pos": 1,
@@ -1487,7 +1487,7 @@
      "title": "Le Mans FC",
      "qid": "Q210864",
      "name": "ルマン",
-     "logo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
+     "logo": "https://crests.football-data.org/535.png"
     },
     {
      "pos": 14,
@@ -1574,7 +1574,7 @@
   "eredivisie": {
    "season": "2026/27",
    "source": "https://www.football-data.org/",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "rows": [
     {
      "pos": 1,
