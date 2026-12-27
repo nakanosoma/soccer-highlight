@@ -173,7 +173,8 @@ export function parseVideo(video: RawVideo): ParsedVideo | null {
   if (bracket) {
     const inner = bracket[1].split(/｜|\s*\|\s*/).map((s) => s.trim());
     headline = stripEmoji(
-      inner.filter((s) => !MATCH_SEP.test(s) && !/ハイライト$/.test(s)).join('｜'),
+      // 「田中碧 vs 前田大然 日本人対決が実現」のような見出しは残し、対戦カードだけを除く
+      inner.filter((s) => !findMatchup([s]) && !/ハイライト$|INT付き$/.test(s)).join('｜'),
     );
   }
 

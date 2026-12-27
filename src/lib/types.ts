@@ -123,6 +123,8 @@ export interface MatchView {
   primary: VideoView;
   alternates: VideoView[];
   jp: JpPlayer[];
+  /** 動画タイトルの見出し（「久保建英がフル出場」など）。配信元ごとに違えば複数 */
+  headlines: string[];
 }
 
 export interface TeamView {

@@ -332,3 +332,10 @@ body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only 
 .standings .num { text-align: center; padding-left: 8px; padding-right: 8px; }
 /* 新着の枠はホバー中も消さない（ホバーの影と重ねる） */
 .new-item.unseen .card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 14px 34px rgba(0,0,0,.5), 0 0 24px var(--accent-bg-2); }
+/* 動画タイトルの見出し: カードのどこかにカーソルを乗せると、サムネイルの下側に出る */
+.headline {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px; padding: 28px 14px 11px;
+  background: linear-gradient(180deg, transparent, rgba(7,9,13,.92) 26px, rgba(7,9,13,.97)); color: var(--text); font-size: 14px; font-weight: 700; line-height: 1.45;
+  text-align: left; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s;
+}
+.card:hover .headline, .thumb-cover:focus-visible .headline { opacity: 1; transform: none; }

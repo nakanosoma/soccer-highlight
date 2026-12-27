@@ -194,7 +194,8 @@ function buildMatches(): MatchView[] {
     const firstAt = list.map((p) => p.video.publishedAt).sort()[0];
     // 公開より後に取り込んだ動画もあるため、新着の印は「サイトに載った日時」で判定する
     const addedAt = list.map((p) => p.video.addedAt ?? p.video.publishedAt).sort()[0];
-    const headline = [...new Set(list.map((p) => p.headline).filter(Boolean))].join(' ／ ');
+    const headlines = [...new Set(list.map((p) => p.headline).filter(Boolean))];
+    const headline = headlines.join(' ／ ');
     const home = teamView(primary.home, women, national, primary.competitionId);
     const away = teamView(primary.away, women, national, primary.competitionId);
 
@@ -242,6 +243,7 @@ function buildMatches(): MatchView[] {
       primary: videoView(primary),
       alternates: list.slice(1).map(videoView),
       jp: [...jp.values()],
+      headlines,
     });
   }
 

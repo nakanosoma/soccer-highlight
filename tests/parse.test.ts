@@ -166,3 +166,9 @@ test('見出しと対戦カードの間の区切りが抜けたタイトル', ()
   assert.deepEqual([p.home, p.away, p.competitionId, p.round.label], ['ヴァランシエンヌ', 'リール', 'coupedefrance', 'ラウンド64']);
   assert.match(p.headline, /上田綺世/);
 });
+
+test('見出し: 選手同士の「vs」は対戦カードと区別し、「試合後INT付き」は含めない', () => {
+  assert.equal(parseVideo(v('【田中碧 vs 前田大然🇯🇵日本人対決が実現 | リーズ v イプスウィッチ｜ショートハイライト】プレミアリーグ2026/27 第14節'))!.headline, '田中碧 vs 前田大然日本人対決が実現');
+  assert.equal(parseVideo(v('【🇯🇵佐藤龍之介がフル出場｜🎙️試合後INT付き｜タベルネス v バレンシア｜ショートハイライト】コパ・デル・レイ26/27 1回戦'))!.headline, '佐藤龍之介がフル出場');
+  assert.equal(parseVideo(v('【リヴァプール v リーズ｜ハイライト】プレミアリーグ2026/27 第15節'))!.headline, '');
+});

@@ -19,6 +19,7 @@ const otherJp = m.jp.filter((p) => p.team === null);
       <img class="thumb-img" alt="" src={`https://i.ytimg.com/vi/${m.primary.id}/mqdefault.jpg`} loading="lazy" decoding="async" />
       <span class="watched-badge">視聴済み</span>
       <span class="play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      {m.headlines.length > 0 && <span class="headline">{m.headlines.map((h) => <span>{h}</span>)}</span>}
     </button>
   </div>
   <div class="card-body">
