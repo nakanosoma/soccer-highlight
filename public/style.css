@@ -332,10 +332,25 @@ body.jp-only .round-group.no-jp, body.jp-only .comp-section.no-jp, body.jp-only 
 .standings .num { text-align: center; padding-left: 8px; padding-right: 8px; }
 /* 新着の枠はホバー中も消さない（ホバーの影と重ねる） */
 .new-item.unseen .card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 14px 34px rgba(0,0,0,.5), 0 0 24px var(--accent-bg-2); }
-/* 動画タイトルの見出し: カードのどこかにカーソルを乗せると、サムネイルの下側に出る */
-.headline {
-  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px; padding: 28px 14px 11px;
-  background: linear-gradient(180deg, transparent, rgba(7,9,13,.92) 26px, rgba(7,9,13,.97)); color: var(--text); font-size: 14px; font-weight: 700; line-height: 1.45;
-  text-align: left; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s;
+/* 動画タイトルの見出し: 結果が分かることがあるので、右下の「見出し」ボタンに乗せる・押したときだけ出す */
+.hl-btn {
+  position: absolute; z-index: 3; right: 10px; bottom: 10px; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.6;
+  background: rgba(7,9,13,.8); color: var(--text-2); border: 1px solid var(--border-strong);
 }
-.card:hover .headline, .thumb-cover:focus-visible .headline { opacity: 1; transform: none; }
+.hl-btn[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.headline {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px; padding: 26px 14px 44px;
+  background: linear-gradient(180deg, transparent, rgba(7,9,13,.92) 24px, rgba(7,9,13,.97)); color: var(--text); font-size: 14px; font-weight: 700; line-height: 1.45;
+  text-align: left; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s;
+}
+.hl-btn[aria-expanded="true"] + .headline { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) {
+  .hl-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  /* 通り過ぎただけでは出ないよう、少し待ってから出す */
+  .hl-btn:hover + .headline { opacity: 1; visibility: visible; transform: none; transition-delay: .15s; }
+}
+/* 指で押しやすいように、見た目より広く反応させる（押し間違えて再生されるのを防ぐ） */
+@media (hover: none) {
+  .hl-btn { font-size: 12px; padding: 5px 14px; }
+  .hl-btn::before { content: ''; position: absolute; inset: -10px; }
+}

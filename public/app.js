@@ -182,6 +182,16 @@
     if (a === 'play' && card) play(card);
     if (a === 'sort') sortGroup(btn);
   });
+  // 見出し（結果が分かることがある）: ボタンを押すと開閉。ほかの場所を押すと閉じる
+  const closeHeadlines = (except) => $$('.hl-btn[aria-expanded="true"]').forEach((b) => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  // iPhone は余白を押しても click が届かないので、閉じる方は pointerdown で受ける
+  document.addEventListener('pointerdown', (e) => closeHeadlines(e.target.closest('.hl-btn')));
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.hl-btn');
+    if (!btn) return;
+    closeHeadlines(btn);
+    btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+  });
   // ---- お気に入りのチーム（このブラウザ内のみ）: ☆ボタンで登録・解除 ----
   const FAV = 'favTeams';
   const loadFav = () => { try { return JSON.parse(store.get(FAV) || '[]'); } catch { return []; } };
