@@ -59,9 +59,9 @@
      "won": 8,
      "drawn": 6,
      "lost": 4,
-     "gf": 25,
+     "gf": 27,
      "ga": 14,
-     "gd": 11,
+     "gd": 13,
      "pts": 30,
      "code": "LEE",
      "title": "Leeds United FC",
@@ -156,8 +156,8 @@
      "drawn": 7,
      "lost": 5,
      "gf": 23,
-     "ga": 20,
-     "gd": 3,
+     "ga": 22,
+     "gd": 1,
      "pts": 25,
      "code": "HUL",
      "title": "Hull City AFC",
@@ -1487,7 +1487,7 @@
      "title": "Le Mans FC",
      "qid": "Q210864",
      "name": "ルマン",
-     "logo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
+     "logo": "https://crests.football-data.org/535.png"
     },
     {
      "pos": 14,
