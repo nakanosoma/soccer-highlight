@@ -102,15 +102,15 @@
    "qid": "Q856619",
    "label": "FC東京",
    "en": "FC Tokyo",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/9dqjaw1590071011.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "FC町田ゼルビア": {
    "qid": "Q1366905",
    "label": "FC町田ゼルビア",
    "en": "FC Machida Zelvia",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/99zl6k1590070905.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "HEBCハンブルク": {
    "qid": null,
@@ -121,20 +121,20 @@
    "qid": "Q216032",
    "label": "KRCヘンク",
    "en": "K.R.C. Genk",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/ijp86h1788968480.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "KVCウェステルロー": {
    "qid": "Q849544",
    "label": "KVCウェステルロー",
    "en": "K.V.C. Westerlo",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/xrxtrq1447620014.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "Kリーグ選抜": {
    "qid": null,
    "label": "Kリーグ選抜",
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "LASK": {
    "qid": "Q392310",
@@ -305,7 +305,7 @@
   "PRKスヴァイリエン": {
    "qid": null,
    "label": "PRKスヴァイリエン",
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "PSVアイントホーフェン": {
    "qid": "Q11938",
@@ -335,8 +335,8 @@
    "qid": "Q536651",
    "label": "RAALラ・ルヴィエール",
    "en": "RAAL La Louvière",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:39.622Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/n64osu1787378903.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "RBライプツィヒ": {
    "qid": "Q702455",
@@ -370,8 +370,8 @@
    "qid": "Q3029309",
    "label": "V・ファーレン長崎",
    "en": "V-Varen Nagasaki",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/e/e5/V-Varen_Nagasaki_logo.svg/120px-V-Varen_Nagasaki_logo.svg.png",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "VfBシュトゥットガルト": {
    "qid": "Q4512",
@@ -583,8 +583,8 @@
    "qid": "Q791164",
    "label": "アビスパ福岡",
    "en": "Avispa Fukuoka",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/g14m751590070801.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "アラベス": {
    "qid": "Q223620",
@@ -596,7 +596,7 @@
   "アル・ウラー": {
    "qid": null,
    "label": "アル・ウラー",
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "アルトグリーニッケ": {
    "qid": null,
@@ -635,8 +635,8 @@
    "qid": "Q187528",
    "label": "RSCアンデルレヒト",
    "en": "R.S.C. Anderlecht",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/auindn1771129464.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "アンドラ": {
    "qid": "Q1386854",
@@ -677,8 +677,8 @@
    "qid": "Q844271",
    "label": "ヴィッセル神戸",
    "en": "Vissel Kobe",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/2axjch1578239819.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ヴィレムII": {
    "qid": "Q332664",
@@ -711,7 +711,7 @@
   "ウニヴェルシタテア・クラヨヴァ": {
    "qid": null,
    "label": "ウニヴェルシタテア・クラヨヴァ",
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ウニオン": {
    "qid": "Q211401",
@@ -867,8 +867,8 @@
    "qid": "Q738423",
    "label": "ガンバ大阪",
    "en": "Gamba Osaka",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/tq9edk1638813311.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "カンブール": {
    "qid": "Q875120",
@@ -963,8 +963,8 @@
    "qid": "Q618620",
    "label": "KVコルトレイク",
    "en": "K.V. Kortrijk",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/ssvvtu1447618084.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "コンアン・ハノイ": {
    "qid": "Q116196832",
@@ -1024,8 +1024,8 @@
    "qid": "Q630279",
    "label": "サンフレッチェ広島",
    "en": "Sanfrecce Hiroshima",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/gsgkxj1590068965.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ジェノア": {
    "qid": "Q2074",
@@ -1038,8 +1038,8 @@
    "qid": "Q646204",
    "label": "ジェフユナイテッド市原・千葉",
    "en": "JEF United Chiba",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/no15iq1590070851.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "シャフタール・ドネツク": {
    "qid": "Q172969",
@@ -1059,8 +1059,8 @@
    "qid": "Q19585",
    "label": "シャルルロワSC",
    "en": "Royal Charleroi S.C.",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/xai3my1774152125.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ショット・マインツ": {
    "qid": null,
@@ -1085,8 +1085,8 @@
    "qid": "Q138248",
    "label": "シント＝トロイデンVV",
    "en": "Sint-Truidense V.V.",
-   "logo": null,
-   "checkedAt": "2026-12-15T02:41:34.337Z"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/60/Sint-Truidense_VV_logo.svg/120px-Sint-Truidense_VV_logo.svg.png",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "スウォンジー": {
    "qid": "Q18659",
@@ -1106,8 +1106,8 @@
    "qid": "Q190561",
    "label": "スタンダール・リエージュ",
    "en": "Standard Liège",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/0ynlvb1771130035.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ストラスブール": {
    "qid": "Q126334",
@@ -1148,8 +1148,8 @@
    "qid": "Q376635",
    "label": "SVズルテ・ワレヘム",
    "en": "S.V. Zulte Waregem",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/67/Zulte-Waregem_logo.svg/120px-Zulte-Waregem_logo.svg.png",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "スロヴァン・ブラチスラヴァ": {
    "qid": "Q192253",
@@ -1169,8 +1169,8 @@
    "qid": "Q364698",
    "label": "サークル・ブルッヘ",
    "en": "Cercle Brugge K.S.V.",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/0v6uv41656017321.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "セルタ": {
    "qid": "Q8749",
@@ -1183,8 +1183,8 @@
    "qid": "Q855809",
    "label": "セレッソ大阪",
    "en": "Cerezo Osaka",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/a7oyde1706245108.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "タベルネス": {
    "qid": null,
@@ -1290,7 +1290,7 @@
   "トレエンセ": {
    "qid": null,
    "label": "トレエンセ",
-   "checkedAt": "2026-12-15T02:41:34.337Z"
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "トロワ": {
    "qid": "Q501693",
@@ -1483,8 +1483,8 @@
    "qid": "Q595489",
    "label": "ファジアーノ岡山FC",
    "en": "Fagiano Okayama",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/ts5p221590070816.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "フィオレンティーナ": {
    "qid": "Q2052",
@@ -1609,8 +1609,8 @@
    "qid": "Q509170",
    "label": "ワースラント＝ベフェレン",
    "en": "Sportkring Beveren",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/w40kf11657733729.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ヘメリンゲン": {
    "qid": null,
@@ -1628,13 +1628,13 @@
    "qid": "Q18232",
    "label": "KAAヘント",
    "en": "KAA Gent",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/48e27o1750703124.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ボードー/グリムト": {
    "qid": null,
    "label": "ボードー/グリムト",
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ポートFC": {
    "qid": "Q580378",
@@ -1745,8 +1745,8 @@
    "qid": "Q113000",
    "label": "KVメヘレン",
    "en": "KV Mechelen",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/sxsxpt1447618693.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "モナコ": {
    "qid": "Q180305",
@@ -1923,8 +1923,8 @@
    "qid": "Q916199",
    "label": "OHルーヴェン",
    "en": "Oud-Heverlee Leuven",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/OH_LEUVEN.png/120px-OH_LEUVEN.png",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ルートン": {
    "qid": "Q18520",
@@ -2012,8 +2012,8 @@
    "qid": "Q732002",
    "label": "ロイヤル・アントワープFC",
    "en": "Royal Antwerp F.C.",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/gawwcf1691182178.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "ロイヤル・ユニオン・サン＝ジロワーズ": {
    "qid": "Q196160",
@@ -2033,8 +2033,8 @@
    "qid": "Q1668203",
    "label": "ロンメルSK",
    "en": "Lommel SK",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/gj2c1v1658141968.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "上海申花": {
    "qid": "Q725367",
@@ -2047,8 +2047,8 @@
    "qid": "Q1047535",
    "label": "京都サンガF.C.",
    "en": "Kyoto Sanga FC",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/5akmlf1590070888.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "全北": {
    "qid": "Q483152",
@@ -2073,8 +2073,8 @@
    "qid": "Q249662",
    "label": "名古屋グランパス",
    "en": "Nagoya Grampus",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/a1ucr01706244426.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "坂元 日本人対決が実現": {
    "qid": null,
@@ -2092,50 +2092,50 @@
    "qid": "Q874016",
    "label": "川崎フロンターレ",
    "en": "Kawasaki Frontale",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/c6pot51578239112.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "東京ヴェルディ": {
    "qid": "Q620499",
    "label": "東京ヴェルディ1969",
    "en": "Tokyo Verdy",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/9dqjaw1590071011.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "柏レイソル": {
    "qid": "Q844931",
    "label": "柏レイソル",
    "en": "Kashiwa Reysol",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/mwnejb1578238986.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "横浜F・マリノス": {
    "qid": "Q854932",
    "label": "横浜F・マリノス",
    "en": "Yokohama F. Marinos",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/rgeshm1578240000.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "横浜Fマリノス": {
    "qid": "Q854932",
    "label": "横浜F・マリノス",
    "en": "Yokohama F. Marinos",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/rgeshm1578240000.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "水戸ホーリーホック": {
    "qid": "Q1060184",
    "label": "水戸ホーリーホック",
    "en": "Mito HollyHock",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/i3km591590070924.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "浦和レッズ": {
    "qid": "Q218883",
    "label": "浦和レッドダイヤモンズ",
    "en": "Urawa Red Diamonds",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/ce3lhk1578239741.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "浦項スティーラーズ": {
    "qid": "Q169985",
@@ -2148,8 +2148,8 @@
    "qid": "Q823384",
    "label": "清水エスパルス",
    "en": "Shimizu S-Pulse",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/60/Shimizu_S-Pulse_logo.svg/120px-Shimizu_S-Pulse_logo.svg.png",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   },
   "田中": {
    "qid": null,
@@ -2165,8 +2165,8 @@
    "qid": "Q16932",
    "label": "鹿島アントラーズ",
    "en": "Kashima Antlers",
-   "logo": null,
-   "checkedAt": "2026-12-15T04:27:08.279Z"
+   "logo": "https://r2.thesportsdb.com/images/media/team/badge/2s8ady1578238881.png/small",
+   "checkedAt": "2026-12-29T05:18:25.415Z"
   }
  }
 }
