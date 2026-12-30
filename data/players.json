@@ -1147,6 +1147,17 @@
    "until": null
   },
   {
+   "player": "佐藤龍之介",
+   "playerTitle": "佐藤龍之介",
+   "clubTitle": "CDエルデンセ",
+   "clubName": "CDエルデンセ",
+   "country": "スペイン",
+   "league": "セグンダ・ディビシオン",
+   "clubQid": "Q600232",
+   "since": "2026-12-30T14:17:37.507Z",
+   "until": null
+  },
+  {
    "player": "中野桂太",
    "playerTitle": "中野桂太",
    "clubTitle": "CEエウロパB",
@@ -1463,7 +1474,7 @@
    "league": "プリメーラ・ディビシオン",
    "clubQid": "Q10333",
    "since": null,
-   "until": null
+   "until": "2026-12-30T14:17:37.507Z"
   },
   {
    "player": "島野美央",
