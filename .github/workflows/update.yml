@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # 通知の送信を頼むときに、このリポジトリからの依頼だと証明するため
 
 concurrency:
   group: update
@@ -50,3 +51,5 @@ jobs:
           else
             echo "変更なし"
           fi
+      - name: 新しい動画の通知を送る（公開を待ってから）
+        run: npx tsx scripts/push-notify.ts

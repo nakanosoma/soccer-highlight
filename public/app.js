@@ -213,6 +213,7 @@
     favs = isFav(slug) ? favs.filter((f) => f.slug !== slug) : [...favs, { slug, name: b.dataset.favName, logo: b.dataset.favLogo || '' }];
     store.set(FAV, JSON.stringify(favs));
     paintFav();
+    document.dispatchEvent(new Event('favchange')); // 通知の対象も合わせる（push.js）
   }, true);
   paintFav();
 

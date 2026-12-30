@@ -1,0 +1,46 @@
+---
+// 通知の設定画面（ヘッダーの🔔から開く）。中の切り替えは public/push.js
+---
+<dialog class="push-dialog" id="pushDialog" aria-labelledby="pushTitle">
+  <div class="push-head">
+    <h2 id="pushTitle">通知の設定</h2>
+    <button type="button" class="push-close" id="pushClose" aria-label="閉じる">×</button>
+  </div>
+  <p class="push-lead">新しいハイライトが載ったら、サイトを開いていなくてもお知らせします。</p>
+
+  <div class="push-ios" id="pushIos" hidden>
+    <p class="push-warn"><strong><span data-ios-name>iPhone</span>では、このサイトを「ホーム画面に追加」しないと通知を使えません。</strong></p>
+    <ol>
+      <li>Safariの共有ボタン <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H5v10h14V11h-2"/></svg> を押す（見当たらないときは「…」の中）</li>
+      <li>「<b>ホーム画面に追加</b>」を選ぶ</li>
+      <li>ホーム画面にできたアイコンからサイトを開く</li>
+      <li>右上の 🔔 をもう一度押して登録する</li>
+    </ol>
+    <p class="push-note">LINEやXなどの中で開いている場合は、先にSafariで開き直してください。お気に入りは、ホーム画面から開いたあとに登録し直す必要があります。</p>
+  </div>
+
+  <p class="push-warn" id="pushBlocked" hidden></p>
+
+  <form id="pushForm" hidden>
+    <fieldset>
+      <legend>知らせる試合</legend>
+      <label><input type="radio" name="target" value="all" /> すべての試合</label>
+      <label><input type="radio" name="target" value="jp" /> 日本人選手がいるチーム</label>
+      <label><input type="radio" name="target" value="fav" /> お気に入りのチーム<span class="push-count" id="pushFavCount"></span></label>
+      <p class="push-note" id="pushNoFav" hidden>お気に入りのチームがまだありません。チームページや順位表の ☆ で登録すると、その試合だけ届きます。</p>
+    </fieldset>
+    <fieldset>
+      <legend>通知しない時間帯</legend>
+      <label><input type="checkbox" id="pushQuiet" /> 時間帯を決めて通知を止める</label>
+      <div class="push-times" id="pushTimes">
+        <input type="time" id="pushFrom" aria-label="開始" required /> 〜 <input type="time" id="pushTo" aria-label="終了" required />
+      </div>
+      <p class="push-note">日本時間です。この間に載った試合は、終わったあとの更新でまとめてお知らせします。</p>
+    </fieldset>
+    <div class="push-actions">
+      <button type="submit" class="push-main" id="pushSave">通知を受け取る</button>
+      <button type="button" class="push-off" id="pushOff" hidden>通知を解除</button>
+    </div>
+  </form>
+  <p class="push-status" id="pushStatus" role="status" aria-live="polite"></p>
+</dialog>

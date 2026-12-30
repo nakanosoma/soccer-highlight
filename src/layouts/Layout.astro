@@ -1,6 +1,7 @@
 ---
 import { SITE_NAME } from '../lib/config';
 import { PLAYERS_UPDATED, VIDEOS_UPDATED } from '../lib/build';
+import PushDialog from '../components/PushDialog.astro';
 
 interface Props { title?: string; description?: string }
 const { title, description = '欧州サッカー・Jリーグ・CL などの公式ハイライト動画を、大会・節ごとに一覧できます。日本人選手の所属・出場もひと目でわかります。' } = Astro.props;
@@ -24,6 +25,8 @@ const fmt = (iso: string) => iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOS
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=block" />
     <meta name="theme-color" content="#07090d" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
@@ -31,7 +34,10 @@ const fmt = (iso: string) => iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOS
       <a class="brand" href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5l-2.5 4M8 10L3.5 8.5"/></svg><span class="brand-text"><span class="brand-en"><span class="hide-sm">Match </span><b>Highlights</b></span><span class="brand-ja">{SITE_NAME}</span></span></a>
       <div class="header-tools">
         <label class="jp-toggle"><input type="checkbox" id="jpOnly" /><span>日本人<span class="hide-sm">所属チーム</span>のみ</span></label>
-        <a href="/players/">日本人選手一覧</a>
+        <a href="/players/"><span class="hide-sm">日本人</span>選手一覧</a>
+        <button class="bell" type="button" id="pushOpen" aria-label="通知の設定" title="通知の設定" aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
       </div>
     </header>
     <main>
@@ -42,6 +48,8 @@ const fmt = (iso: string) => iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOS
       <p>日本人選手の所属は Wikipedia の情報をもとに自動更新しています（{PLAYERS_UPDATED}）。順位表・ロゴ: Football data provided by the <a href="https://www.football-data.org/" target="_blank" rel="noopener">Football-Data.org</a> API / Wikipedia / TheSportsDB。動画更新: {fmt(updated)}</p>
       <p>このサイトは YouTube API サービスを利用しています。利用には <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 利用規約</a> が適用されます。<a href="/privacy/">プライバシーポリシー</a></p>
     </footer>
+    <PushDialog />
     <script is:inline src="/app.js" defer></script>
+    <script is:inline src="/push.js" defer></script>
   </body>
 </html>
