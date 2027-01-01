@@ -55,6 +55,22 @@
     },
     {
      "pos": 4,
+     "played": 19,
+     "won": 9,
+     "drawn": 6,
+     "lost": 4,
+     "gf": 30,
+     "ga": 14,
+     "gd": 16,
+     "pts": 33,
+     "code": "LEE",
+     "title": "Leeds United FC",
+     "qid": "Q1128631",
+     "name": "リーズ",
+     "logo": "https://crests.football-data.org/341.png"
+    },
+    {
+     "pos": 5,
      "played": 18,
      "won": 9,
      "drawn": 6,
@@ -68,22 +84,6 @@
      "qid": "Q1130849",
      "name": "リヴァプール",
      "logo": "https://crests.football-data.org/64.png"
-    },
-    {
-     "pos": 5,
-     "played": 18,
-     "won": 8,
-     "drawn": 6,
-     "lost": 4,
-     "gf": 27,
-     "ga": 14,
-     "gd": 13,
-     "pts": 30,
-     "code": "LEE",
-     "title": "Leeds United FC",
-     "qid": "Q1128631",
-     "name": "リーズ",
-     "logo": "https://crests.football-data.org/341.png"
     },
     {
      "pos": 6,
@@ -215,13 +215,13 @@
     },
     {
      "pos": 14,
-     "played": 18,
+     "played": 19,
      "won": 4,
      "drawn": 7,
-     "lost": 7,
+     "lost": 8,
      "gf": 18,
-     "ga": 25,
-     "gd": -7,
+     "ga": 28,
+     "gd": -10,
      "pts": 19,
      "code": "EVE",
      "title": "Everton FC",
@@ -1487,7 +1487,7 @@
      "title": "Le Mans FC",
      "qid": "Q210864",
      "name": "ルマン",
-     "logo": "https://crests.football-data.org/535.png"
+     "logo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
     },
     {
      "pos": 14,
